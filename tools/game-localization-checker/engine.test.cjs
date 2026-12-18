@@ -8,6 +8,30 @@ function compare(a,b,options) {
   return L.analyze({name:'en',rows:rows(a)},[{name:'target',rows:rows(b)}],options);
 }
 const codes = result => result.findings.map(x=>x.code);
+test('Godot contexts distinguish identical source keys and still catch true duplicates',()=>{
+  const table=L.parseCSV('en,?context,fr\nLetter,Alphabet,Lettre\nLetter,Message,Courrier\n');
+  const check=t=>L.analyze({name:'en',rows:L.csvRows(t,0,0)},[{name:'fr',rows:L.csvRows(t,0,2)}],{unchanged:false});
+  assert.equal(check(table).errors,0);
+  assert.notEqual(L.csvRows(table,0,0)[0].key,L.csvRows(table,0,0)[1].key);
+  const duplicate=L.parseCSV('en,?context,fr\nLetter,Alphabet,Lettre\nLetter,Alphabet,Autre\n');
+  assert.ok(codes(check(duplicate)).includes('duplicate_key'));
+  const spaces=L.parseCSV('en,?context,fr\n Letter,Alphabet,Lettre\n,Message,Courrier\n');
+  assert.ok(codes(check(spaces)).includes('space_key'));
+  assert.ok(codes(check(spaces)).includes('blank_key'));
+  const placeholders=L.parseCSV('en,?context,fr\nHP: %d,HUD,PV : %s\n');
+  assert.ok(codes(check(placeholders)).includes('placeholders'));
+});
+test('CSV mappings reject unsupported plural rows and invalid context columns',()=>{
+  const plural=L.parseCSV('en,?plural,fr\nOne,Many,Un\n');
+  assert.throws(()=>L.csvRows(plural,0,2),/\?plural/);
+  const context=L.parseCSV('en,?context,fr\nLetter,Alphabet,Lettre\n');
+  assert.throws(()=>L.csvRows(context,1,2),/\?context/);
+  assert.throws(()=>L.csvRows(context,0,1),/\?context/);
+  const duplicate=L.parseCSV('en,?context,?context,fr\nLetter,A,B,Lettre\n');
+  assert.throws(()=>L.csvRows(duplicate,0,3),/\?context/);
+  const plain=L.parseCSV('key,en,fr\nx,Hello,Bonjour\n');
+  assert.deepEqual(L.csvRows(plain,0,2),[{key:'x',value:'Bonjour',line:2}]);
+});
 test('CSV handles BOM, CRLF, quoted delimiters and multiline values',()=>{
   const x=L.parseCSV('\uFEFFkeys,en,fr\r\nhello,"Hello, ""friend""\r\nagain","Salut"\r\nnext,A,B\r\n');
   assert.deepEqual(x.headers,['keys','en','fr']);

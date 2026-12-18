@@ -67,3 +67,18 @@ test('flat JSON dictionaries use the same baseline and regression gate', t => {
   assert.equal(run('json-project.json', 'json-baseline.json').status, 1);
   assert.match(fs.readFileSync(path.join(root, 'outputs'), 'utf8'), /new-errors=1\n/);
 });
+
+test('Godot contextual keys can also be the source and detect new errors', t => {
+  const { root, run } = fixture(t);
+  for (const name of ['godot-context.csv','godot-context.json'])
+    fs.copyFileSync(path.join(__dirname, 'examples', name), path.join(root, name));
+  const snapshot = spawnSync(process.execPath, [path.join(__dirname, 'check.cjs'), 'snapshot',
+    path.join(root, 'godot-context.json'), path.join(root, 'context-baseline.json')], { encoding:'utf8' });
+  assert.equal(snapshot.status, 0, snapshot.stderr);
+  assert.equal(run('godot-context.json', 'context-baseline.json').status, 0);
+  fs.writeFileSync(path.join(root, 'godot-context.csv'), 'en,?context,fr\nLetter,Alphabet,Lettre\nLetter,Message,Courrier %s\n');
+  assert.equal(run('godot-context.json', 'context-baseline.json').status, 1);
+  assert.match(fs.readFileSync(path.join(root, 'outputs'), 'utf8'), /new-errors=1\n/);
+  fs.writeFileSync(path.join(root, 'godot-context.csv'), 'en,?plural,fr\nOne,Many,Un\n');
+  assert.equal(run('godot-context.json', 'context-baseline.json').status, 2);
+});

@@ -21,7 +21,7 @@
       limitExplain:'ICU plural/select and some Smart Format strings are marked for manual review. This check cannot judge translation quality. No file contents are uploaded or saved by this tool.',
       guideLink:'Read the Godot and Unity workflow guide →',feedbackLink:'Share feedback about this checker →',privacy:'Privacy policy',contact:'Contact',
       loaded:'Table ready. Review the column mapping.',readError:'Could not read this file.',tooLarge:'File exceeds the 3 MB limit.',
-      noCsv:'Read a CSV table first.',badMapping:'Select different key and source columns, and at least one target.',tooMany:'Select at most 16 target languages.',
+      noCsv:'Read a CSV table first.',badMapping:'Select a key, a source and at least one target. The key may also be the source.',tooMany:'Select at most 16 target languages.',
       needJson:'Enter both JSON objects first.',parseError:'Format error',checking:'Checking locally…',done:'Check complete.',noFindings:'No findings in this view.',
       truncated:'Only the first 5,000 findings are available in the report. Errors are listed first. Split large tables to review the rest.',
       page:'Page',of:'of',error:'Error',warning:'Warning',source:'Source',fileLoaded:'File loaded locally.',workerError:'The check could not finish.',
@@ -51,7 +51,7 @@
       limitExplain:'ICU 复数、选择和部分 Smart Format 字符串会标为手工复核。此工具无法判断翻译质量，也不会上传或保存文件内容。',
       guideLink:'阅读 Godot 与 Unity 工作流程指南 →',feedbackLink:'反馈此检查器的问题或建议 →',privacy:'隐私政策',contact:'联系',
       loaded:'表格已读取，请检查列映射。',readError:'无法读取此文件。',tooLarge:'文件超过 3 MB 限制。',
-      noCsv:'请先读取 CSV 表格。',badMapping:'请选择不同的键列、源语言列以及至少一种目标语言。',tooMany:'最多选择 16 种目标语言。',
+      noCsv:'请先读取 CSV 表格。',badMapping:'请选择键列、源语言列和至少一种目标语言。键列也可以作为源语言。',tooMany:'最多选择 16 种目标语言。',
       needJson:'请先填写两个 JSON 对象。',parseError:'格式错误',checking:'正在本地检查…',done:'检查完成。',noFindings:'当前筛选下没有问题。',
       truncated:'报告最多包含前 5,000 项，优先列出错误。请拆分大表以查看其余问题。',
       page:'第',of:'页，共',error:'错误',warning:'警告',source:'源语言',fileLoaded:'文件已在本地读取。',workerError:'检查未能完成。',
@@ -110,6 +110,7 @@
     const o=document.createElement('option');o.value=String(value);o.textContent=label;select.append(o);
   }
   function defaultSource(headers,key) {
+    if(/^(?:en(?:[-_][a-z]+)?|english(?:\s*\(en(?:[-_][a-z]+)?\))?)$/i.test(headers[key])) return key;
     let i=headers.findIndex((x,n)=>n!==key && /^(?:en(?:[-_][a-z]+)?|english(?:\s*\(en(?:[-_][a-z]+)?\))?)$/i.test(x));
     if(i<0) i=headers.findIndex((x,n)=>n!==key && !/^(?:id|key id|\?context|\?plural|_.*)$/i.test(x) && !/comment|note/i.test(x));
     return i;
@@ -159,7 +160,7 @@
     invalidate();const selected=new Set(Array.from($('target-cols').querySelectorAll('input:checked'),x=>Number(x.value)));
     renderTargets(selected);status('loaded');
   };
-  const godot='keys,en,zh_CN,fr\nmenu.play,Play,开始,Jouer\nquest.reward,You found {count} coins.,你找到了 {count} 枚金币。,Vous avez trouvé des pièces.\nui.health,HP: %d,生命：%s,PV : %d\nui.color,<b>Ready</b>,<b>准备</b>,Prêt\n';
+  const godot='en,?context,zh_CN,fr\nLetter,Alphabet,字母,Lettre\nLetter,Message,信件,Courrier\nYou found {count} coins.,Reward,你找到了金币。,Vous avez trouvé des pièces.\nHP: %d,HUD,生命：%s,PV : %d\n';
   const unity='Key,Id,English (en),French (fr),French (fr) Comments\nmenu.play,1,Play,Jouer,Button\nitem.count,2,Items: {0},Objets : {1},Count\nui.warning,3,"<color=#ff0000>Warning</color>",Attention,Alert\n';
   $('sample-godot').onclick=()=>{$('delimiter').value='auto';$('csv-text').value=godot;readCSV(godot);};
   $('sample-unity').onclick=()=>{$('delimiter').value='auto';$('csv-text').value=unity;readCSV(unity);};
@@ -193,9 +194,9 @@
     if(!state.table){status('noCsv',true);return null;}
     const key=Number($('key-col').value), source=Number($('source-col').value);
     const selected=Array.from($('target-cols').querySelectorAll('input:checked'),x=>Number(x.value));
-    if(key===source||source<0||!selected.length){status('badMapping',true);return null;}
+    if(!Number.isInteger(key)||key<0||!Number.isInteger(source)||source<0||!selected.length){status('badMapping',true);return null;}
     if(selected.length>16){status('tooMany',true);return null;}
-    const rows=col=>state.table.records.map(r=>({key:r.cells[key],value:r.cells[col],line:r.line}));
+    const rows=col=>LocCheck.csvRows(state.table,key,col);
     return {source:{name:columnName(source),rows:rows(source)},targets:selected.map(i=>({name:columnName(i),rows:rows(i)}))};
   }
   function jsonInput() {

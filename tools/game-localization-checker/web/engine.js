@@ -70,6 +70,21 @@
     }
     return { headers, records, separator: sep };
   }
+  function csvRows(table, keyIndex, valueIndex) {
+    const { headers, records } = table;
+    if (headers.some(h => /^\?plural$/i.test(h)))
+      throw new Error('Godot ?plural rows are not supported yet. / 暂不支持 Godot ?plural 复数行，请先使用不含复数行的表格。');
+    const contexts = headers.flatMap((h, i) => /^\?context$/i.test(h) ? [i] : []);
+    if (contexts.length > 1 || (contexts.length && (keyIndex !== 0 || contexts[0] === 0 || valueIndex === contexts[0])))
+      throw new Error('Godot ?context requires the first column as key and a separate context column. / 请将首列映射为键，保留独立的 ?context 列。');
+    const context = contexts.length ? contexts[0] : -1;
+    return records.map(row => {
+      const rawKey = row.cells[keyIndex];
+      if (context < 0) return { key: rawKey, value: row.cells[valueIndex], line: row.line };
+      return { key: rawKey.trim() ? JSON.stringify([rawKey, row.cells[context]]) : '',
+        rawKey, value: row.cells[valueIndex], line: row.line };
+    });
+  }
   function parseJSON(raw) {
     const input = clean(raw); let p = 0, line = 1; const rows = [];
     function ws() {
@@ -208,8 +223,9 @@
     function index(rows, locale) {
       const map = new Map(), duplicates = new Set();
       for (const row of rows) {
-        if (!row.key.trim()) { issue('error', 'blank_key', row.key, locale, row.line); continue; }
-        if (row.key !== row.key.trim()) issue('warning', 'space_key', row.key, locale, row.line);
+        const rawKey = row.rawKey ?? row.key;
+        if (!rawKey.trim()) { issue('error', 'blank_key', row.key, locale, row.line); continue; }
+        if (rawKey !== rawKey.trim()) issue('warning', 'space_key', row.key, locale, row.line);
         if (map.has(row.key)) {
           if (!duplicates.has(row.key)) issue('error', 'duplicate_key', row.key, locale, map.get(row.key).line);
           issue('error', 'duplicate_key', row.key, locale, row.line); duplicates.add(row.key);
@@ -255,5 +271,5 @@
     if (/^[\s\u0000-\u001f]*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
-  return { parseCSV, parseJSON, analyze, csvCell, detectDelimiter, tokens, tags };
+  return { parseCSV, csvRows, parseJSON, analyze, csvCell, detectDelimiter, tokens, tags };
 });

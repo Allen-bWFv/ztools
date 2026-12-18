@@ -20,6 +20,8 @@ The first example has five known errors in its baseline. The repaired example re
 
 Copy `examples/before.json` and edit the file path and column names. For separate dictionaries use `{"format":"json","sourceFile":"en.json","targets":{"zh-CN":"zh-CN.json"}}`. Paths in the configuration are relative to that configuration file. Each input is limited to 3 MB, and reports with over 5,000 findings must be split.
 
+For Godot 4.6 CSV files with `?context`, the first column is the key and may also be the source language. The checker identifies entries by both key and context. Try `examples/godot-context.json`. Godot `?plural` tables are rejected until plural-aware checking is available. Context and plural formats are described in the [Godot documentation](https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_spreadsheets.html).
+
 Review the current findings before creating a baseline. The snapshot command refuses to overwrite a file. Only add `--accept-current-errors` after reviewing the existing errors. Commit the reviewed baseline with the project, and review any later baseline changes.
 
 ```sh

@@ -22,7 +22,7 @@ function run(configFile) {
     if (typeof cfg.file !== 'string' || typeof cfg.key !== 'string' || typeof cfg.source !== 'string' ||
         !Array.isArray(cfg.targets) || !cfg.targets.length || cfg.targets.length > 16 ||
         cfg.targets.some(x => typeof x !== 'string' || !x)) throw Error('Invalid CSV mapping');
-    const names = [cfg.key, cfg.source, ...cfg.targets];
+    const names = [cfg.key, ...(cfg.source === cfg.key ? [] : [cfg.source]), ...cfg.targets];
     if (new Set(names).size !== names.length) throw Error('Mapped columns must be distinct');
     const table = L.parseCSV(readText(path.resolve(root, cfg.file)));
     for (const name of names) {
@@ -31,10 +31,11 @@ function run(configFile) {
     const keyIndex = table.headers.indexOf(cfg.key);
     function column(name) {
       const col = table.headers.indexOf(name);
-      return { name, rows: table.records.map(r => ({ key:r.cells[keyIndex], value:r.cells[col], line:r.line })) };
+      return { name, rows: L.csvRows(table, keyIndex, col) };
     }
     source = column(cfg.source); targets = cfg.targets.map(column);
     schema = { format:'csv', key:cfg.key, source:cfg.source, targets:cfg.targets, options };
+    if (table.headers.some(h => /^\?context$/i.test(h))) schema.context = '?context';
   } else {
     if (typeof cfg.sourceFile !== 'string' || !cfg.targets || Array.isArray(cfg.targets) ||
         typeof cfg.targets !== 'object') throw Error('Invalid JSON mapping');

@@ -18,6 +18,8 @@ node --test action.test.cjs engine.test.cjs
 
 复制 `examples/before.json`，修改翻译表路径及列名。独立字典可使用 `{"format":"json","sourceFile":"en.json","targets":{"zh-CN":"zh-CN.json"}}`。配置中的路径相对于配置文件。每个输入最大 3 MB，超过 5,000 条问题时需要拆分检查。
 
+Godot 4.6 CSV 的 `?context` 表以首列为键，首列也可以作为源语言。检查器用键和上下文共同区分条目。可试用 `examples/godot-context.json`。含 `?plural` 的表暂不支持，会明确拒绝检查。格式说明见 [Godot 文档](https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_spreadsheets.html)。
+
 先核对现有问题，再运行 `node check.cjs snapshot project.json baseline.json`。已有错误需显式添加 `--accept-current-errors`，基线文件不会被覆盖。之后运行 `node check.cjs check project.json baseline.json`。
 
 ## GitHub Actions
