@@ -36,7 +36,7 @@ jobs:
         run: test "$NEW_ERRORS" = 0 && test "$RESOLVED" = 5
       - name: Test the documented pinned action
         id: pinned
-        uses: Allen-bWFv/ztools/tools/game-localization-checker@c03bda149c7ade61603fca7309647d0797433831
+        uses: Allen-bWFv/ztools/tools/game-localization-checker@2d46172ed7d018513d30ad25d39a21cba7aa7c56
         with:
           config: tools/game-localization-checker/examples/repaired.json
           baseline: tools/game-localization-checker/examples/baseline.json

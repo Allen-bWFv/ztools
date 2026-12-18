@@ -28,7 +28,7 @@ Godot 4.6 CSV 的 `?context` 表以首列为键，首列也可以作为源语言
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-- uses: Allen-bWFv/ztools/tools/game-localization-checker@c03bda149c7ade61603fca7309647d0797433831
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@2d46172ed7d018513d30ad25d39a21cba7aa7c56
   with:
     config: localization/project.json
     baseline: localization/baseline.json
