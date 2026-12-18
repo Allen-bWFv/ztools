@@ -67,6 +67,18 @@ test('escaped square brackets do not become unclosed tags',()=>{
   assert.equal(L.tags('[[[b]text[/b]').broken,false);
   assert.ok(L.tags('[b]text').broken);
 });
+
+test('reviews TextMesh Pro sprite and link identifiers without comparing styling',()=>{
+  const review=(a,b)=>compare([['x',a]],[['x',b]]);
+  assert.ok(codes(review('<sprite name="coin">','<sprite name="heart">')).includes('rich_identity'));
+  assert.ok(codes(review('<link="quest_1">Go</link>','<link=quest_2>去</link>')).includes('rich_identity'));
+  assert.equal(review('<link="quest_1">Go</link>','<link=quest_1>去</link>').warnings,0);
+  assert.equal(review('<sprite=01>','<sprite index=1 tint=1>').warnings,0);
+  assert.equal(review('<sprite="ui" name="coin">','<sprite="ui" name="coin" color=#fff>').warnings,0);
+  assert.ok(codes(review('<sprite="ui" index=1>','<sprite="other" index=1>')).includes('rich_identity'));
+  assert.equal(review('<b>Hi</b>','<b>你好</b>').warnings,0);
+  assert.ok(codes(review('<sprite name="coin">','')).includes('empty_value'));
+});
 test('identical text can be suppressed and exports neutralize formulas',()=>{
   assert.equal(compare([['a','Brand']], [['a','Brand']],{unchanged:false}).warnings,0);
   assert.equal(L.csvCell('=1+1'),'"\'=1+1"');

@@ -143,8 +143,26 @@
   const angle = new Set('b i u s color size font link sprite br mark nobr sub sup voffset indent align rotate alpha material space'.split(' '));
   const square = new Set('b i u s color size font url center left right indent outline_size lang'.split(' '));
   const voids = new Set(['sprite', 'br', 'space']);
+  function tagIdentity(name, tail) {
+    // TextMesh Pro uses link IDs and sprite names/indices as runtime identifiers.
+    // Ignore styling attributes and normalize the documented sprite shorthand.
+    const value = m => m ? (m[1] ?? m[2] ?? m[3]) : null;
+    const direct = value(tail.match(/^\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/]+))/));
+    if (name === 'link') return direct === null ? null : 'link:' + JSON.stringify(direct);
+    if (name !== 'sprite') return null;
+    const attrs = {};
+    const re = /(?:^|\s)(name|index)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/]+))/gi;
+    for (const m of tail.matchAll(re)) attrs[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4];
+    if (attrs.index !== undefined && /^\d+$/.test(attrs.index)) attrs.index = attrs.index.replace(/^0+(?=\d)/, '');
+    if (direct !== null) {
+      if (!Object.keys(attrs).length && /^\d+$/.test(direct)) attrs.index = direct.replace(/^0+(?=\d)/, '');
+      else attrs.asset = direct;
+    }
+    if (!Object.keys(attrs).length) return null;
+    return 'sprite:' + JSON.stringify([attrs.asset ?? null, attrs.name ?? null, attrs.index ?? null]);
+  }
   function tags(value) {
-    const entries = [], stack = []; let broken = false;
+    const entries = [], identities = [], stack = []; let broken = false;
     const re = /<\/?[A-Za-z][\w-]*[^<>]*>|\[\/?[A-Za-z][\w-]*(?:=[^\]\n]*)?\]/g;
     for (const m of value.matchAll(re)) {
       const raw = m[0], kind = raw[0] === '<' ? 'angle' : 'square';
@@ -160,13 +178,17 @@
       if (!(kind === 'angle' ? angle : square).has(name)) continue;
       if (tail && !/^[\s=/]/.test(match[3])) continue;
       const id = kind + ':' + name, closing = !!match[1];
+      if (kind === 'angle' && !closing && (name === 'sprite' || name === 'link')) {
+        const identity = tagIdentity(name, match[3]);
+        if (identity !== null) identities.push(identity);
+      }
       if (closing) {
         entries.push(id + ':close');
         if (stack.pop() !== id) broken = true;
       } else if ((kind === 'angle' && voids.has(name)) || tail.endsWith('/')) entries.push(id + ':single');
       else { entries.push(id + ':open'); stack.push(id); }
     }
-    return { list: entries.sort(), broken: broken || stack.length > 0 };
+    return { list: entries.sort(), identities: identities.sort(), broken: broken || stack.length > 0 };
   }
   function difference(a, b) {
     const counts = new Map();
@@ -217,6 +239,10 @@
         else {
           const d = difference(at.list, bt.list);
           if (d.missing.length || d.extra.length) issue('error', 'rich_tags', key, target.name, other.line, d);
+          else {
+            const ids = difference(at.identities, bt.identities);
+            if (ids.missing.length || ids.extra.length) issue('warning', 'rich_identity', key, target.name, other.line, ids);
+          }
         }
       }
       for (const [key, row] of dst.map) if (!src.map.has(key)) issue('warning', 'extra_key', key, target.name, row.line);
