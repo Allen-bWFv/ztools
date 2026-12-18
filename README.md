@@ -6,6 +6,8 @@
 
 ## 游戏本地化表检查
 
+Godot 用户可以下载 [EasyFunny Localization QA 插件](https://easyfunny.fun/game-localization-checker/godot-addon/#zh)，在编辑器内离线检查 CSV 和版本变化。[安装说明](addons/easyfunny_localization_qa/README.zh-CN.md)和源码均在插件目录，目录独立采用 MIT 许可证。已在 Godot 4.6.3 中测试。
+
 [EasyFunny 游戏本地化检查器](https://easyfunny.fun/game-localization-checker/?utm_source=ztools_localization&lang=zh)可比较 CSV 或两个扁平 JSON 文件，定位缺失键、空翻译、常见占位符和富文本标签问题。文件内容在浏览器内处理。
 
 也可直接打开 [ZTools GitHub Pages 浏览器版](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/)。
