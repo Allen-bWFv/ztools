@@ -29,11 +29,11 @@ The CLI prints individual findings locally. Baselines contain hashes of error id
 
 ## GitHub Actions
 
-Check out the repository before this step. Replace `main` with a reviewed full commit SHA for production use. Set paths relative to the checked-out workspace.
+Check out the repository before this step. The example pins a reviewed commit. Set paths relative to the checked-out workspace and review any version upgrade.
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-- uses: Allen-bWFv/ztools/tools/game-localization-checker@main
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@b93a27731ad95060ad0b076bbe0fdd32425aae48
   id: localization
   with:
     config: localization/project.json

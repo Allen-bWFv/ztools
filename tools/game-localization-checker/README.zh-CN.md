@@ -20,11 +20,11 @@ node --test action.test.cjs engine.test.cjs
 
 ## GitHub Actions
 
-先检出项目，再调用以下步骤。正式使用时建议将 `main` 固定为审核过的完整提交 SHA。
+先检出项目，再调用以下步骤。示例已固定到完整提交 SHA，升级前请审核变更。
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-- uses: Allen-bWFv/ztools/tools/game-localization-checker@main
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@b93a27731ad95060ad0b076bbe0fdd32425aae48
   with:
     config: localization/project.json
     baseline: localization/baseline.json
