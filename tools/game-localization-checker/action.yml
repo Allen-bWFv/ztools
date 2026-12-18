@@ -1,0 +1,21 @@
+name: Game localization regression check
+description: Check local CSV or flat JSON translations for new structural errors.
+inputs:
+  config:
+    description: Path to the project JSON file inside the checked-out workspace.
+    required: true
+  baseline:
+    description: Path to a reviewed baseline JSON file inside the workspace.
+    required: true
+outputs:
+  errors:
+    description: Total current structural errors.
+  warnings:
+    description: Total current warnings.
+  new-errors:
+    description: Errors not present in the reviewed baseline.
+  resolved-errors:
+    description: Baseline errors no longer present.
+runs:
+  using: node24
+  main: action.cjs

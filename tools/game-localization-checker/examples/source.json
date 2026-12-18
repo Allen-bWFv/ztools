@@ -1,0 +1,6 @@
+{
+  "menu.play": "Play",
+  "quest.coins": "Found {count} coins.",
+  "ui.hp": "HP: %d",
+  "ui.ready": "<b>Ready</b>"
+}

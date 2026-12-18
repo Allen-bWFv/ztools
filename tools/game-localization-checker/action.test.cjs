@@ -1,0 +1,54 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+function fixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'localization-action-test-'));
+  for (const name of ['before.csv','after.csv','project.json','repaired.json','baseline.json'])
+    fs.copyFileSync(path.join(__dirname, 'examples', name), path.join(root, name));
+  t.after(() => {
+    for (const name of fs.readdirSync(root)) fs.unlinkSync(path.join(root, name));
+    fs.rmdirSync(root);
+  });
+  const run = (config, baseline = 'baseline.json') => spawnSync(process.execPath, [path.join(__dirname, 'action.cjs')], {
+    encoding: 'utf8', env: { ...process.env, GITHUB_WORKSPACE: root, INPUT_CONFIG: config,
+      INPUT_BASELINE: baseline, GITHUB_OUTPUT: path.join(root, 'outputs'), GITHUB_STEP_SUMMARY: path.join(root, 'summary') },
+  });
+  return { root, run };
+}
+
+test('repaired files pass and expose counts without source text', t => {
+  const { root, run } = fixture(t);
+  const result = run('repaired.json');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(fs.readFileSync(path.join(root, 'outputs'), 'utf8'), /new-errors=0\n/);
+  assert.match(fs.readFileSync(path.join(root, 'outputs'), 'utf8'), /resolved-errors=5\n/);
+  assert.doesNotMatch(result.stdout, /QUEST_COINS|找到|MENU_PLAY/);
+  assert.match(fs.readFileSync(path.join(root, 'summary'), 'utf8'), /5 resolved errors/);
+});
+
+test('new errors fail and do not print project keys or strings', t => {
+  const { root, run } = fixture(t);
+  const snapshot = spawnSync(process.execPath, [path.join(__dirname, 'check.cjs'), 'snapshot',
+    path.join(root, 'repaired.json'), path.join(root, 'clean.json')], { encoding: 'utf8' });
+  assert.equal(snapshot.status, 0, snapshot.stderr);
+  const result = run('project.json', 'clean.json');
+  assert.equal(result.status, 1);
+  assert.match(fs.readFileSync(path.join(root, 'outputs'), 'utf8'), /new-errors=5\n/);
+  assert.doesNotMatch(result.stdout + result.stderr, /QUEST_COINS|找到|MENU_PLAY/);
+});
+
+test('invalid and out-of-workspace paths fail without disclosing paths', t => {
+  const { root, run } = fixture(t);
+  fs.writeFileSync(path.join(root, 'escape.json'), JSON.stringify({ format: 'csv', file: '../private.csv',
+    key: 'key', source: 'en', targets: ['fr'] }));
+  for (const config of ['escape.json', '../private.json', 'missing.json']) {
+    const result = run(config);
+    assert.equal(result.status, 2);
+    assert.doesNotMatch(result.stdout + result.stderr, /private|missing\.json/);
+  }
+});

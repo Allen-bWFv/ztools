@@ -1,0 +1,35 @@
+# 游戏本地化回归检查
+
+这个工具在本地比较 CSV、TSV 或扁平 JSON 翻译表，检查缺失键、重复键、空值、常见占位符和支持的富文本标签。已有问题可以写入经人工审核的基线，之后新增错误会使检查失败。工具不修改翻译，也不上传文件。
+
+## 快速体验
+
+命令行需要 Node.js 18 或更新版本。进入本目录后运行。
+
+```sh
+node check.cjs check examples/before.json examples/baseline.json
+node check.cjs check examples/repaired.json examples/baseline.json
+node --test action.test.cjs engine.test.cjs
+```
+
+示例基线包含 5 个已知错误。修复版消除了这 5 个错误，保留 2 个文本未变化的提示。新错误返回 1，输入或基线无效返回 2。详细结果仅由本地命令行输出。
+
+复制 `examples/before.json`，修改翻译表路径及列名。独立字典可使用 `{"format":"json","sourceFile":"en.json","targets":{"zh-CN":"zh-CN.json"}}`。配置中的路径相对于配置文件。每个输入最大 3 MB，超过 5,000 条问题时需要拆分检查。
+
+先核对现有问题，再运行 `node check.cjs snapshot project.json baseline.json`。已有错误需显式添加 `--accept-current-errors`，基线文件不会被覆盖。之后运行 `node check.cjs check project.json baseline.json`。
+
+## GitHub Actions
+
+先检出项目，再调用以下步骤。正式使用时建议将 `main` 固定为审核过的完整提交 SHA。
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@main
+  with:
+    config: localization/project.json
+    baseline: localization/baseline.json
+```
+
+工作流输出只包含数量，详细问题请在本地检查。该步骤拒绝工作区以外的路径。工具无法判断译文质量、复数语义或游戏内排版，相关问题仍需人工核对。
+
+更多说明见 [英文文档](README.md)。需要定制报告与复检配置可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_localization&lang=zh#zh)，服务需先商定范围和价格。

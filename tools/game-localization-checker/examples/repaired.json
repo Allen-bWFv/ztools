@@ -1,0 +1,10 @@
+{
+  "format": "csv",
+  "file": "after.csv",
+  "key": "key",
+  "source": "en",
+  "targets": [
+    "zh-CN",
+    "fr"
+  ]
+}

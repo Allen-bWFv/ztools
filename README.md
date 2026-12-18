@@ -21,6 +21,8 @@ quest.reward,Found {count} coins.,找到金币。
 
 详细步骤见 [Godot 与 Unity 中文指南](https://easyfunny.fun/game-localization-checker/guide/#zh)。需要带问题说明和离线复检配置的团队可查看[检查服务说明](https://easyfunny.fun/game-localization-checker/review/#zh)。
 
+需要在项目构建时阻止新增错误，可以使用[离线命令行与 GitHub Action](tools/game-localization-checker/README.zh-CN.md)。示例包含已知问题基线、修复前后数据及测试。
+
 ## 待完善
 
 - 计算两点之间距离
