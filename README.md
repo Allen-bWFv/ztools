@@ -31,6 +31,8 @@ quest.reward,Found {count} coins.,找到金币。
 
 需要在项目构建时阻止新增错误，可以使用[离线命令行与 GitHub Action](tools/game-localization-checker/README.zh-CN.md)。示例包含已知问题基线、修复前后数据及测试。
 
+字体覆盖检查器可按主字体和备用字体定位翻译中的缺字，并导出键和行号。[在线使用](https://easyfunny.fun/game-font-coverage/) · [源码与测试](tools/game-font-coverage/README.zh-CN.md)。
+
 ## 待完善
 
 - 计算两点之间距离
