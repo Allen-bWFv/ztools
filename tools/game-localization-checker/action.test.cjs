@@ -8,7 +8,7 @@ const { spawnSync } = require('node:child_process');
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'localization-action-test-'));
-  for (const name of ['before.csv','after.csv','project.json','repaired.json','baseline.json'])
+  for (const name of ['before.csv','after.csv','project.json','repaired.json','baseline.json','source.json','zh-CN.json'])
     fs.copyFileSync(path.join(__dirname, 'examples', name), path.join(root, name));
   t.after(() => {
     for (const name of fs.readdirSync(root)) fs.unlinkSync(path.join(root, name));
@@ -51,4 +51,19 @@ test('invalid and out-of-workspace paths fail without disclosing paths', t => {
     assert.equal(result.status, 2);
     assert.doesNotMatch(result.stdout + result.stderr, /private|missing\.json/);
   }
+});
+
+test('flat JSON dictionaries use the same baseline and regression gate', t => {
+  const { root, run } = fixture(t);
+  fs.writeFileSync(path.join(root, 'json-project.json'), JSON.stringify({ format: 'json',
+    sourceFile: 'source.json', targets: { 'zh-CN': 'zh-CN.json' } }));
+  const snapshot = spawnSync(process.execPath, [path.join(__dirname, 'check.cjs'), 'snapshot',
+    path.join(root, 'json-project.json'), path.join(root, 'json-baseline.json'), '--accept-current-errors'], { encoding: 'utf8' });
+  assert.equal(snapshot.status, 0, snapshot.stderr);
+  assert.equal(run('json-project.json', 'json-baseline.json').status, 0);
+  const target = JSON.parse(fs.readFileSync(path.join(root, 'zh-CN.json'), 'utf8'));
+  delete target['menu.play'];
+  fs.writeFileSync(path.join(root, 'zh-CN.json'), JSON.stringify(target));
+  assert.equal(run('json-project.json', 'json-baseline.json').status, 1);
+  assert.match(fs.readFileSync(path.join(root, 'outputs'), 'utf8'), /new-errors=1\n/);
 });
