@@ -20,7 +20,9 @@ test('Pages contains its local assets and a distinct review link', () => {
   assert.ok(html.includes('connect-src \'none\''));
   const app=fs.readFileSync(path.join(web,'app.js'),'utf8');
   const worker=fs.readFileSync(path.join(web,'worker.js'),'utf8');
-  for (const asset of ['engine.js','app.js']) assert.ok(html.includes(asset+'?v=20261218-release'));
+  assert.ok(html.includes('engine.js?v=20261218-release'));
+  assert.ok(html.includes('app.js?v=20261218-sample'));
+  assert.ok(html.includes('id="sample-release"'));
   assert.ok(app.includes('worker.js?v=20261218-release'));
   assert.ok(worker.includes('engine.js?v=20261218-release'));
 });

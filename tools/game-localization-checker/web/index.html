@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://easyfunny.fun/game-localization-checker/">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./engine.js?v=20261218-release"></script>
-  <script defer src="./app.js?v=20261218-release"></script>
+  <script defer src="./app.js?v=20261218-sample"></script>
 </head>
 <body>
   <header class="site-header"><div class="shell header-inner">
@@ -35,7 +35,7 @@
         <label id="csv-drop" class="drop" for="csv-file"><span class="drop-icon" aria-hidden="true">↑</span><strong data-i18n="chooseCsv">Choose or drop a CSV file</strong><small data-i18n="fileLimit">UTF-8 text · up to 3 MB per file</small></label>
         <input id="csv-file" class="file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
         <details id="csv-paste" class="paste"><summary data-i18n="pasteCsv">Or paste CSV text</summary><label for="csv-text" data-i18n="csvText">CSV text</label><textarea id="csv-text" rows="6" spellcheck="false" maxlength="3000000" placeholder="key,en,zh-CN"></textarea><button id="read-csv" type="button" class="secondary" data-i18n="readTable">Read table</button></details>
-        <div class="examples"><span data-i18n="examples">Try a sample</span><button id="sample-godot" type="button" class="link-button">Godot CSV</button><button id="sample-unity" type="button" class="link-button">Unity CSV</button></div>
+        <div class="examples"><span data-i18n="examples">Try a sample</span><button id="sample-godot" type="button" class="link-button">Godot CSV</button><button id="sample-unity" type="button" class="link-button">Unity CSV</button><button id="sample-release" type="button" class="link-button" data-i18n="releaseSample">Release comparison</button></div>
         <div id="mapping" hidden>
           <div class="mapping-head"><strong data-i18n="mapping">Map columns</strong><label class="separator-label"><span data-i18n="separator">Delimiter</span><select id="delimiter"><option value="auto" data-i18n="auto">Auto</option><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab</option></select></label></div>
           <div class="fields"><label><span data-i18n="keyCol">Key column</span><select id="key-col"></select></label><label><span data-i18n="sourceCol">Source language</span><select id="source-col"></select></label></div>

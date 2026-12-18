@@ -10,7 +10,7 @@
       chooseCsv:'Choose or drop a CSV file',fileLimit:'UTF-8 text · up to 3 MB per file',pasteCsv:'Or paste CSV text',csvText:'CSV text',readTable:'Read table',
       previousTitle:'Compare with a previous CSV (optional)',previousHelp:'Use the same key and language headers in both releases. Changed source text with an unchanged translation is flagged for review.',
       previousFile:'Choose previous CSV',previousText:'Or paste previous CSV text',previousLoading:'Reading the previous CSV locally…',clearPrevious:'Clear previous CSV',
-      examples:'Try a sample',mapping:'Map columns',separator:'Delimiter',auto:'Auto',keyCol:'Key column',sourceCol:'Source language',targets:'Target languages',
+      examples:'Try a sample',releaseSample:'Release comparison',releaseLoaded:'Both sample releases are ready. Run the check to review changes.',mapping:'Map columns',separator:'Delimiter',auto:'Auto',keyCol:'Key column',sourceCol:'Source language',targets:'Target languages',
       preview:'First rows',jsonHelp:'Compare two flat JSON objects with string values. Nested objects and arrays are not supported.',
       chooseSource:'Choose source JSON',chooseTarget:'Choose target JSON',dropHint:'or drop a file here',sourceText:'Source JSON',targetText:'Target JSON',
       jsonSample:'Load JSON sample',localeName:'Target language label',options:'Check options',unchangedOption:'Flag text identical to the source as a review warning',
@@ -43,7 +43,7 @@
       chooseCsv:'选择或拖入 CSV 文件',fileLimit:'UTF-8 文本 · 每个文件最多 3 MB',pasteCsv:'或粘贴 CSV 文本',csvText:'CSV 文本',readTable:'读取表格',
       previousTitle:'对比上一版 CSV（可选）',previousHelp:'两版使用相同的键列和语言列名。源文已修改但译文未变时会提示人工复核。',
       previousFile:'选择上一版 CSV',previousText:'或粘贴上一版 CSV 文本',previousLoading:'正在本地读取上一版 CSV…',clearPrevious:'清除上一版 CSV',
-      examples:'试用示例',mapping:'映射列',separator:'分隔符',auto:'自动',keyCol:'键列',sourceCol:'源语言',targets:'目标语言',
+      examples:'试用示例',releaseSample:'版本对比',releaseLoaded:'两版示例已就绪。点击检查以查看变化。',mapping:'映射列',separator:'分隔符',auto:'自动',keyCol:'键列',sourceCol:'源语言',targets:'目标语言',
       preview:'前几行',jsonHelp:'比较两个值为字符串的扁平 JSON 对象。暂不支持嵌套对象和数组。',
       chooseSource:'选择源 JSON',chooseTarget:'选择目标 JSON',dropHint:'或将文件拖到这里',sourceText:'源 JSON',targetText:'目标 JSON',
       jsonSample:'加载 JSON 示例',localeName:'目标语言名称',options:'检查选项',unchangedOption:'将与源文本相同的内容标为待复核',
@@ -170,6 +170,12 @@
   const unity='Key,Id,English (en),French (fr),French (fr) Comments\nmenu.play,1,Play,Jouer,Button\nitem.count,2,Items: {0},Objets : {1},Count\nui.warning,3,"<color=#ff0000>Warning</color>",Attention,Alert\n';
   $('sample-godot').onclick=()=>{resetPrevious();$('delimiter').value='auto';$('csv-text').value=godot;readCSV(godot);};
   $('sample-unity').onclick=()=>{resetPrevious();$('delimiter').value='auto';$('csv-text').value=unity;readCSV(unity);};
+  $('sample-release')?.addEventListener('click',()=>{
+    const current='key,en,fr\nmenu.shop,Item shop,Boutique\nmenu.play,Play now,Jouer maintenant\nmenu.settings,Settings,Paramètres\n';
+    const previous='key,en,fr\nmenu.shop,Shop,Boutique\nmenu.play,Play,Jouer\n';
+    resetPrevious();$('delimiter').value='auto';$('csv-text').value=current;readCSV(current);
+    $('previous-text').value=previous;$('previous-panel').open=true;status('releaseLoaded');
+  });
   $('sample-json').onclick=()=>{
     invalidate();$('source-text').value=JSON.stringify({'menu.play':'Play','quest.coins':'Found {count} coins.','ui.hp':'HP: %d','ui.ready':'<b>Ready</b>'},null,2);
     $('target-text').value=JSON.stringify({'menu.play':'开始','quest.coins':'找到金币。','ui.hp':'生命：%s','ui.ready':'准备','extra.key':'额外'},null,2);
