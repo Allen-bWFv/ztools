@@ -85,6 +85,22 @@
         rawKey, value: row.cells[valueIndex], line: row.line };
     });
   }
+  function previousCSV(current, previous, keyIndex, sourceIndex, targetIndices) {
+    const selected = [keyIndex, sourceIndex, ...targetIndices];
+    const indices = new Map();
+    for (const index of selected) {
+      const name = current.headers[index];
+      const matches = previous.headers.flatMap((h, i) => h === name ? [i] : []);
+      if (current.headers.filter(h => h === name).length !== 1 || matches.length !== 1)
+        throw new Error('Previous CSV needs the same unique mapped headers. / 上一版 CSV 必须包含相同且唯一的映射列名。');
+      indices.set(index, matches[0]);
+    }
+    const contextual = table => table.headers.some(h => /^\?context$/i.test(h));
+    if (contextual(current) !== contextual(previous))
+      throw new Error('Both releases must use the same ?context format. / 两版 CSV 的 ?context 格式必须一致。');
+    const column = index => ({ name: current.headers[index], rows: csvRows(previous, indices.get(keyIndex), indices.get(index)) });
+    return { source: column(sourceIndex), targets: targetIndices.map(column) };
+  }
   function parseJSON(raw) {
     const input = clean(raw); let p = 0, line = 1; const rows = [];
     function ws() {
@@ -233,15 +249,35 @@
       }
       return { map, duplicates };
     }
+    function priorIndex(rows) {
+      const map = new Map();
+      for (const row of rows) {
+        if (!(row.rawKey ?? row.key).trim() || map.has(row.key))
+          throw new Error('Previous CSV has blank or duplicate keys. / 上一版 CSV 含空键或重复键，请先修正。');
+        map.set(row.key, row);
+      }
+      return map;
+    }
+    const previous = options.previous;
+    const oldSource = previous ? priorIndex(previous.source.rows) : null;
+    const oldTargets = previous ? new Map(previous.targets.map(t => [t.name, priorIndex(t.rows)])) : null;
+    const preview = value => value.length > 160 ? value.slice(0, 160) + '…' : value;
     const src = index(source.rows, source.name);
     for (const target of targets) {
       const dst = index(target.rows, target.name);
+      const oldTarget = oldTargets && oldTargets.get(target.name);
+      if (previous && !oldTarget) throw new Error('Previous target is missing. / 上一版缺少目标语言列。');
       for (const [key, row] of src.map) {
         if (src.duplicates.has(key) || dst.duplicates.has(key)) continue;
         const other = dst.map.get(key);
         if (!other) { issue('error', 'missing_key', key, target.name, '', {}); continue; }
         if (!other.value.trim() && row.value.trim()) { issue('error', 'empty_value', key, target.name, other.line); continue; }
         if (!row.value.trim()) { issue('warning', 'source_empty', key, source.name, row.line); continue; }
+        const before = oldSource && oldSource.get(key), translated = oldTarget && oldTarget.get(key);
+        if (before && translated && before.value.trim() && translated.value.trim() &&
+            before.value !== row.value && translated.value === other.value)
+          issue('warning', 'source_changed', key, target.name, other.line,
+            { previousSource: preview(before.value), currentSource: preview(row.value) });
         if (options.unchanged !== false && row.value === other.value && /[\p{L}]/u.test(row.value))
           issue('warning', 'unchanged', key, target.name, other.line);
         const a = tokens(row.value, !!options.doubleBraces), b = tokens(other.value, !!options.doubleBraces);
@@ -271,5 +307,5 @@
     if (/^[\s\u0000-\u001f]*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
-  return { parseCSV, csvRows, parseJSON, analyze, csvCell, detectDelimiter, tokens, tags };
+  return { parseCSV, csvRows, previousCSV, parseJSON, analyze, csvCell, detectDelimiter, tokens, tags };
 });

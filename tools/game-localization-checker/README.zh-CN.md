@@ -20,6 +20,8 @@ node --test action.test.cjs engine.test.cjs
 
 Godot 4.6 CSV 的 `?context` 表以首列为键，首列也可以作为源语言。检查器用键和上下文共同区分条目。可试用 `examples/godot-context.json`。含 `?plural` 的表暂不支持，会明确拒绝检查。格式说明见 [Godot 文档](https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_spreadsheets.html)。
 
+CSV 项目可选填 `previousFile` 对比上一版。两版需使用相同且唯一的映射列名及稳定键。源文变化而非空译文未变时会提示人工复核。`check` 在 `sourceChanges` 中给出源文预览，警告不会导致工作流失败。若源文本身作为键，改动后无法匹配。可试用 `examples/release-project.json` 并按下方命令创建基线。浏览器也支持上一版 CSV。暂不支持 JSON 版本对比。
+
 先核对现有问题，再运行 `node check.cjs snapshot project.json baseline.json`。已有错误需显式添加 `--accept-current-errors`，基线文件不会被覆盖。之后运行 `node check.cjs check project.json baseline.json`。
 
 ## GitHub Actions

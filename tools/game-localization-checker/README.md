@@ -22,6 +22,8 @@ Copy `examples/before.json` and edit the file path and column names. For separat
 
 For Godot 4.6 CSV files with `?context`, the first column is the key and may also be the source language. The checker identifies entries by both key and context. Try `examples/godot-context.json`. Godot `?plural` tables are rejected until plural-aware checking is available. Context and plural formats are described in the [Godot documentation](https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_spreadsheets.html).
 
+For release comparison, optionally set `previousFile` in a CSV project. Both files must use the same unique mapped headers and stable keys. The checker warns when source text changes and a nonempty translation remains unchanged. `check` includes these warnings in `sourceChanges` with source previews. They are review items and do not fail the action. Text used as the key cannot be matched after it changes. Try `examples/release-project.json` and create a baseline with the snapshot command below. The browser also accepts a previous CSV. Previous-release comparison is unavailable for JSON.
+
 Review the current findings before creating a baseline. The snapshot command refuses to overwrite a file. Only add `--accept-current-errors` after reviewing the existing errors. Commit the reviewed baseline with the project, and review any later baseline changes.
 
 ```sh

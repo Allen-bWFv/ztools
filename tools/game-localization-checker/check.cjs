@@ -17,7 +17,7 @@ function run(configFile) {
   const root = path.dirname(path.resolve(configFile)), cfg = readJSON(configFile);
   if (!cfg || !['csv','json'].includes(cfg.format)) throw Error('format must be csv or json');
   const options = { unchanged: cfg.options?.unchanged !== false, doubleBraces: !!cfg.options?.doubleBraces };
-  let source, targets, schema;
+  let source, targets, schema, previous;
   if (cfg.format === 'csv') {
     if (typeof cfg.file !== 'string' || typeof cfg.key !== 'string' || typeof cfg.source !== 'string' ||
         !Array.isArray(cfg.targets) || !cfg.targets.length || cfg.targets.length > 16 ||
@@ -36,7 +36,14 @@ function run(configFile) {
     source = column(cfg.source); targets = cfg.targets.map(column);
     schema = { format:'csv', key:cfg.key, source:cfg.source, targets:cfg.targets, options };
     if (table.headers.some(h => /^\?context$/i.test(h))) schema.context = '?context';
+    if (cfg.previousFile !== undefined) {
+      if (typeof cfg.previousFile !== 'string' || !cfg.previousFile) throw Error('Invalid previousFile');
+      const old = L.parseCSV(readText(path.resolve(root, cfg.previousFile)));
+      previous = L.previousCSV(table, old, keyIndex, table.headers.indexOf(cfg.source), cfg.targets.map(n => table.headers.indexOf(n)));
+      schema.previous = true;
+    }
   } else {
+    if (cfg.previousFile !== undefined) throw Error('previousFile is supported for CSV only');
     if (typeof cfg.sourceFile !== 'string' || !cfg.targets || Array.isArray(cfg.targets) ||
         typeof cfg.targets !== 'object') throw Error('Invalid JSON mapping');
     const entries = Object.entries(cfg.targets);
@@ -46,9 +53,9 @@ function run(configFile) {
     targets = entries.map(([name,file]) => ({ name, rows:L.parseJSON(readText(path.resolve(root, file))) }));
     schema = { format:'json', targets:entries.map(([name])=>name), options };
   }
-  const result = L.analyze(source, targets, options);
+  const result = L.analyze(source, targets, { ...options, previous });
   if (result.truncated) throw Error('More than 5,000 findings. Split the input before comparing baselines.');
-  return { schema:hash(schema), result };
+  return { schema:hash(schema), result, comparePrevious:!!previous };
 }
 function countErrors(findings) {
   const counts = {};
@@ -83,8 +90,10 @@ function main(args) {
     else introduced.push(f);
   }
   const resolved = Object.values(remaining).reduce((sum,n)=>sum + (Number.isInteger(n) && n > 0 ? n : 0), 0);
-  process.stdout.write(JSON.stringify({ errors:current.result.errors, warnings:current.result.warnings,
-    newErrors:introduced.length, resolvedErrors:resolved, introduced }, null, 2) + '\n');
+  const report = { errors:current.result.errors, warnings:current.result.warnings,
+    newErrors:introduced.length, resolvedErrors:resolved, introduced };
+  if (current.comparePrevious) report.sourceChanges = current.result.findings.filter(f => f.code === 'source_changed');
+  process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   if (introduced.length) process.exitCode = 1;
 }
 try { main(process.argv.slice(2)); }

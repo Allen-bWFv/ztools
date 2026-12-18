@@ -32,6 +32,21 @@ test('CSV mappings reject unsupported plural rows and invalid context columns',(
   const plain=L.parseCSV('key,en,fr\nx,Hello,Bonjour\n');
   assert.deepEqual(L.csvRows(plain,0,2),[{key:'x',value:'Bonjour',line:2}]);
 });
+test('release comparison flags only unchanged translations for edited source keys',()=>{
+  const current=L.parseCSV('key,en,fr\nshop,Item shop,Boutique\nplay,Play now,Jouer maintenant\nnew,New,Nouveau\nempty,New text,\n');
+  const old=L.parseCSV('fr,key,en\nBoutique,shop,Shop\nJouer,play,Play\nAncien,removed,Old\n,empty,Old text\n');
+  const columns=t=>({source:{name:'en',rows:L.csvRows(t,0,1)},targets:[{name:'fr',rows:L.csvRows(t,0,2)}]});
+  const data=columns(current), previous=L.previousCSV(current,old,0,1,[2]);
+  const result=L.analyze(data.source,data.targets,{previous,unchanged:false});
+  const changes=result.findings.filter(f=>f.code==='source_changed');
+  assert.deepEqual(changes.map(f=>f.key),['shop']);
+  assert.deepEqual(changes[0].detail,{previousSource:'Shop',currentSource:'Item shop'});
+  const duplicate=L.parseCSV('key,en,fr\nshop,Shop,Boutique\nshop,Store,Boutique\n');
+  assert.throws(()=>L.analyze(data.source,data.targets,{previous:L.previousCSV(current,duplicate,0,1,[2])}),/duplicate keys/);
+  assert.throws(()=>L.previousCSV(current,L.parseCSV('key,en,de\nx,A,B\n'),0,1,[2]),/headers/);
+  const context=L.parseCSV('key,?context,en,fr\nx,A,New,Nouveau\nx,B,New,Autre\n');
+  assert.throws(()=>L.previousCSV(context,L.parseCSV('key,en,fr\nx,Old,Nouveau\n'),0,2,[3]),/context/);
+});
 test('CSV handles BOM, CRLF, quoted delimiters and multiline values',()=>{
   const x=L.parseCSV('\uFEFFkeys,en,fr\r\nhello,"Hello, ""friend""\r\nagain","Salut"\r\nnext,A,B\r\n');
   assert.deepEqual(x.headers,['keys','en','fr']);

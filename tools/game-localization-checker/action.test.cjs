@@ -82,3 +82,24 @@ test('Godot contextual keys can also be the source and detect new errors', t => 
   fs.writeFileSync(path.join(root, 'godot-context.csv'), 'en,?plural,fr\nOne,Many,Un\n');
   assert.equal(run('godot-context.json', 'context-baseline.json').status, 2);
 });
+
+test('optional previous CSV produces private review warnings and cannot escape the workspace', t => {
+  const { root, run } = fixture(t);
+  fs.writeFileSync(path.join(root, 'current.csv'), 'key,en,fr\nshop,Item shop,Boutique\n');
+  fs.writeFileSync(path.join(root, 'previous.csv'), 'key,en,fr\nshop,Shop,Boutique\n');
+  const config = { format:'csv',file:'current.csv',previousFile:'previous.csv',key:'key',source:'en',targets:['fr'] };
+  const configPath=path.join(root,'release.json'), baseline=path.join(root,'release-baseline.json');
+  fs.writeFileSync(configPath,JSON.stringify(config));
+  const cli=(...args)=>spawnSync(process.execPath,[path.join(__dirname,'check.cjs'),...args],{encoding:'utf8'});
+  const snapshot=cli('snapshot',configPath,baseline);
+  assert.equal(snapshot.status,0,snapshot.stderr);
+  const report=cli('check',configPath,baseline);
+  assert.equal(report.status,0,report.stderr);
+  assert.equal(JSON.parse(report.stdout).sourceChanges[0].detail.previousSource,'Shop');
+  const action=run('release.json','release-baseline.json');
+  assert.equal(action.status,0,action.stderr);
+  assert.doesNotMatch(action.stdout+action.stderr,/Item shop|Boutique/);
+  assert.match(fs.readFileSync(path.join(root,'outputs'),'utf8'),/new-errors=0\n/);
+  config.previousFile='../outside.csv';fs.writeFileSync(configPath,JSON.stringify(config));
+  assert.equal(run('release.json','release-baseline.json').status,2);
+});

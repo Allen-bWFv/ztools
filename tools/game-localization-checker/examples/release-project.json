@@ -1,0 +1,8 @@
+{
+  "format": "csv",
+  "file": "release-current.csv",
+  "previousFile": "release-previous.csv",
+  "key": "key",
+  "source": "en",
+  "targets": ["fr"]
+}

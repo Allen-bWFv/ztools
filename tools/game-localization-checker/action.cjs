@@ -24,7 +24,10 @@ function main() {
   const baseline = checkedFile(root, root, process.env.INPUT_BASELINE);
   const cfg = JSON.parse(fs.readFileSync(config, 'utf8'));
   const base = path.dirname(config);
-  if (cfg.format === 'csv') checkedFile(root, base, cfg.file);
+  if (cfg.format === 'csv') {
+    checkedFile(root, base, cfg.file);
+    if (cfg.previousFile !== undefined) checkedFile(root, base, cfg.previousFile);
+  }
   else if (cfg.format === 'json' && cfg.targets && !Array.isArray(cfg.targets) && typeof cfg.targets === 'object' && Object.keys(cfg.targets).length <= 16) {
     checkedFile(root, base, cfg.sourceFile);
     for (const file of Object.values(cfg.targets)) checkedFile(root, base, file);

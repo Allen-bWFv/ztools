@@ -1,4 +1,4 @@
-importScripts('./engine.js');
+importScripts('./engine.js?v=20261218-release');
 self.onmessage = function (event) {
   try {
     const x = event.data;

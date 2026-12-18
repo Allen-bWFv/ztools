@@ -8,6 +8,8 @@
       pill1:'CSV & flat JSON',pill2:'Multiple locales',pill3:'Files stay on this device',step1:'STEP 01',inputTitle:'Choose your input',
       clear:'Clear all',csvTab:'CSV table',jsonTab:'Two JSON files',csvHelp:'Use a table with a key column and one column per language. Choose the columns after reading the table.',
       chooseCsv:'Choose or drop a CSV file',fileLimit:'UTF-8 text · up to 3 MB per file',pasteCsv:'Or paste CSV text',csvText:'CSV text',readTable:'Read table',
+      previousTitle:'Compare with a previous CSV (optional)',previousHelp:'Use the same key and language headers in both releases. Changed source text with an unchanged translation is flagged for review.',
+      previousFile:'Choose previous CSV',previousText:'Or paste previous CSV text',previousLoading:'Reading the previous CSV locally…',clearPrevious:'Clear previous CSV',
       examples:'Try a sample',mapping:'Map columns',separator:'Delimiter',auto:'Auto',keyCol:'Key column',sourceCol:'Source language',targets:'Target languages',
       preview:'First rows',jsonHelp:'Compare two flat JSON objects with string values. Nested objects and arrays are not supported.',
       chooseSource:'Choose source JSON',chooseTarget:'Choose target JSON',dropHint:'or drop a file here',sourceText:'Source JSON',targetText:'Target JSON',
@@ -30,6 +32,7 @@
       source_empty:'Source text is empty. Review the reference.',unchanged:'Text matches the source. This may be intentional.',
       placeholders:'Placeholder counts or types differ.',broken_tags:'Unbalanced or incorrectly nested supported tags.',
       rich_tags:'Supported rich-text tags differ.',rich_identity:'TextMesh Pro sprite or link identifiers differ. Check whether this is intentional.',manual_format:'Plural, select or mixed printf formatting needs manual review.',
+      source_changed:'Source changed while the translation stayed the same. Review the translation.',previousSource:'Previous source',currentSource:'Current source',
       missing:'Missing',extra:'Extra',reportName:'localization-check-report.csv'
     },
     zh: {
@@ -38,6 +41,8 @@
       pill1:'CSV 与扁平 JSON',pill2:'多语言',pill3:'文件仅留在本机',step1:'步骤 01',inputTitle:'选择输入',
       clear:'全部清除',csvTab:'CSV 表格',jsonTab:'两个 JSON 文件',csvHelp:'使用包含键列和各语言列的表格，读取后选择对应列。',
       chooseCsv:'选择或拖入 CSV 文件',fileLimit:'UTF-8 文本 · 每个文件最多 3 MB',pasteCsv:'或粘贴 CSV 文本',csvText:'CSV 文本',readTable:'读取表格',
+      previousTitle:'对比上一版 CSV（可选）',previousHelp:'两版使用相同的键列和语言列名。源文已修改但译文未变时会提示人工复核。',
+      previousFile:'选择上一版 CSV',previousText:'或粘贴上一版 CSV 文本',previousLoading:'正在本地读取上一版 CSV…',clearPrevious:'清除上一版 CSV',
       examples:'试用示例',mapping:'映射列',separator:'分隔符',auto:'自动',keyCol:'键列',sourceCol:'源语言',targets:'目标语言',
       preview:'前几行',jsonHelp:'比较两个值为字符串的扁平 JSON 对象。暂不支持嵌套对象和数组。',
       chooseSource:'选择源 JSON',chooseTarget:'选择目标 JSON',dropHint:'或将文件拖到这里',sourceText:'源 JSON',targetText:'目标 JSON',
@@ -60,10 +65,11 @@
       source_empty:'源文本为空，请检查参考文本。',unchanged:'与源文本相同，可能是有意保留。',
       placeholders:'占位符数量或类型不一致。',broken_tags:'支持的标签未闭合或嵌套不正确。',
       rich_tags:'支持的富文本标签不一致。',rich_identity:'TextMesh Pro 图标或链接标识不同，请确认是否有意修改。',manual_format:'复数、选择或混合 printf 格式需要手工复核。',
+      source_changed:'源文已修改但译文未变，请复核译文。',previousSource:'上一版源文',currentSource:'当前源文',
       missing:'缺少',extra:'多出',reportName:'localization-check-report.csv'
     }
   };
-  const state = { lang:'en',mode:'csv',raw:'',table:null,result:null,page:0,worker:null,loadId:0,status:null };
+  const state = { lang:'en',mode:'csv',raw:'',table:null,result:null,page:0,worker:null,loadId:0,previousLoadId:0,previousLoading:false,previousError:'',status:null };
   const t = key => words[state.lang][key] || key;
   function status(key, bad=false, detail='') {
     state.status = key ? {key,bad,detail} : null;
@@ -94,8 +100,8 @@
   }
   $('csv-tab').onclick=()=>changeMode('csv'); $('json-tab').onclick=()=>changeMode('json');
   function clearAll() {
-    state.loadId++; invalidate(); state.raw=''; state.table=null;
-    for(const id of ['csv-file','source-file','target-file','csv-text','source-text','target-text','search']) $(id).value='';
+    state.loadId++;resetPrevious();invalidate();state.raw='';state.table=null;
+    for(const id of ['csv-file','source-file','target-file','previous-file','csv-text','previous-text','source-text','target-text','search']) if($(id)) $(id).value='';
     $('source-file-name').textContent=t('dropHint'); $('target-file-name').textContent=t('dropHint');
     $('locale-name').value='Target'; $('mapping').hidden=true; $('delimiter').value='auto';
     $('filter').value='all'; $('unchanged').checked=true; $('double').checked=false; status('');
@@ -162,8 +168,8 @@
   };
   const godot='en,?context,zh_CN,fr\nLetter,Alphabet,字母,Lettre\nLetter,Message,信件,Courrier\nYou found {count} coins.,Reward,你找到了金币。,Vous avez trouvé des pièces.\nHP: %d,HUD,生命：%s,PV : %d\n';
   const unity='Key,Id,English (en),French (fr),French (fr) Comments\nmenu.play,1,Play,Jouer,Button\nitem.count,2,Items: {0},Objets : {1},Count\nui.warning,3,"<color=#ff0000>Warning</color>",Attention,Alert\n';
-  $('sample-godot').onclick=()=>{$('delimiter').value='auto';$('csv-text').value=godot;readCSV(godot);};
-  $('sample-unity').onclick=()=>{$('delimiter').value='auto';$('csv-text').value=unity;readCSV(unity);};
+  $('sample-godot').onclick=()=>{resetPrevious();$('delimiter').value='auto';$('csv-text').value=godot;readCSV(godot);};
+  $('sample-unity').onclick=()=>{resetPrevious();$('delimiter').value='auto';$('csv-text').value=unity;readCSV(unity);};
   $('sample-json').onclick=()=>{
     invalidate();$('source-text').value=JSON.stringify({'menu.play':'Play','quest.coins':'Found {count} coins.','ui.hp':'HP: %d','ui.ready':'<b>Ready</b>'},null,2);
     $('target-text').value=JSON.stringify({'menu.play':'开始','quest.coins':'找到金币。','ui.hp':'生命：%s','ui.ready':'准备','extra.key':'额外'},null,2);
@@ -190,14 +196,38 @@
   }
   for(const id of ['source-text','target-text','locale-name','unchanged','double']) $(id).addEventListener('input',()=>{invalidate();status('');});
   $('csv-text').addEventListener('input',()=>{invalidate();state.raw='';state.table=null;$('mapping').hidden=true;status('');});
+  function resetPrevious() {
+    state.previousLoadId++;state.previousLoading=false;state.previousError='';
+    if($('previous-file')) $('previous-file').value='';
+    if($('previous-text')) $('previous-text').value='';
+  }
+  $('clear-previous')?.addEventListener('click',()=>{resetPrevious();invalidate();status('');});
+  $('previous-text')?.addEventListener('input',()=>{
+    state.previousLoadId++;state.previousLoading=false;state.previousError='';$('previous-file').value='';invalidate();status('');
+  });
+  $('previous-file')?.addEventListener('change',async()=>{
+    const file=$('previous-file').files[0];if(!file)return;
+    const id=++state.previousLoadId;state.previousLoading=false;state.previousError='';$('previous-text').value='';invalidate();
+    if(file.size>3000000){state.previousError='tooLarge';status('tooLarge',true);return;}
+    state.previousLoading=true;status('previousLoading');
+    try {
+      const raw=await file.text();if(id!==state.previousLoadId)return;
+      $('previous-text').value=raw;state.previousLoading=false;status('fileLoaded');
+    } catch(_) {if(id===state.previousLoadId){state.previousLoading=false;state.previousError='readError';status('readError',true);}}
+  });
   function csvInput() {
     if(!state.table){status('noCsv',true);return null;}
+    if(state.previousLoading){status('previousLoading',true);return null;}
+    if(state.previousError){status(state.previousError,true);return null;}
     const key=Number($('key-col').value), source=Number($('source-col').value);
     const selected=Array.from($('target-cols').querySelectorAll('input:checked'),x=>Number(x.value));
     if(!Number.isInteger(key)||key<0||!Number.isInteger(source)||source<0||!selected.length){status('badMapping',true);return null;}
     if(selected.length>16){status('tooMany',true);return null;}
     const rows=col=>LocCheck.csvRows(state.table,key,col);
-    return {source:{name:columnName(source),rows:rows(source)},targets:selected.map(i=>({name:columnName(i),rows:rows(i)}))};
+    const input={source:{name:columnName(source),rows:rows(source)},targets:selected.map(i=>({name:columnName(i),rows:rows(i)}))};
+    const old=$('previous-text')?.value||'';
+    if(old.trim()) input.previous=LocCheck.previousCSV(state.table,LocCheck.parseCSV(old),key,source,selected);
+    return input;
   }
   function jsonInput() {
     const a=$('source-text').value,b=$('target-text').value;
@@ -208,7 +238,8 @@
     invalidate();let input;
     try {input=state.mode==='csv'?csvInput():jsonInput();}catch(error){technicalError(error);return;}
     if(!input)return;
-    input.options={unchanged:$('unchanged').checked,doubleBraces:$('double').checked};
+    input.options={unchanged:$('unchanged').checked,doubleBraces:$('double').checked,previous:input.previous};
+    delete input.previous;
     status('checking');
     function finish(result) {
       stopWorker();state.result=result;state.page=0;$('filter').value='all';$('search').value='';
@@ -220,7 +251,7 @@
       setTimeout(()=>{try{finish(LocCheck.analyze(input.source,input.targets,input.options));}catch(_){status('workerError',true);}},0);
     }
     try {
-      const worker=new Worker('./worker.js');state.worker=worker;
+      const worker=new Worker('./worker.js?v=20261218-release');state.worker=worker;
       worker.onmessage=e=>{if(e.data.result)finish(e.data.result);else{stopWorker();status('workerError',true,e.data.error);}};
       worker.onerror=e=>{e.preventDefault();fallback();};worker.postMessage(input);
     } catch(_){fallback();}
@@ -249,6 +280,7 @@
     let s=t(f.code);
     if(f.detail && (f.detail.missing||[]).length) s+=' '+t('missing')+': '+f.detail.missing.map(tokenLabel).join(', ')+'.';
     if(f.detail && (f.detail.extra||[]).length) s+=' '+t('extra')+': '+f.detail.extra.map(tokenLabel).join(', ')+'.';
+    if(f.code==='source_changed') s+=' '+t('previousSource')+': '+f.detail.previousSource+' · '+t('currentSource')+': '+f.detail.currentSource;
     return s;
   }
   function filtered() {
