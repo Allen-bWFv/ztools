@@ -2,6 +2,8 @@
 
 Run a local structural check on game translation exports. The optional GitHub Action compares current errors with a reviewed baseline so existing issues do not block every build. It supports CSV/TSV tables and separate flat JSON dictionaries. It makes no network requests and does not modify translations.
 
+Try the [browser version on GitHub Pages](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/). Files are processed locally in the browser. Run `node sync-web.cjs` after changing the CLI engine, then run the tests to verify both copies match.
+
 ## Try the examples
 
 Node.js 18 or newer is required for the CLI. The GitHub Action uses Node.js 24. From this directory:

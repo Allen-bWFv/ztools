@@ -2,6 +2,8 @@
 
 这个工具在本地比较 CSV、TSV 或扁平 JSON 翻译表，检查缺失键、重复键、空值、常见占位符和支持的富文本标签。已有问题可以写入经人工审核的基线，之后新增错误会使检查失败。工具不修改翻译，也不上传文件。
 
+可直接使用 [GitHub Pages 浏览器版](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/)。文件在浏览器内处理。修改命令行检查引擎后，运行 `node sync-web.cjs` 并执行测试，保持两份引擎一致。
+
 ## 快速体验
 
 命令行需要 Node.js 18 或更新版本。进入本目录后运行。
