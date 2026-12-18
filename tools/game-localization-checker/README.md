@@ -44,4 +44,4 @@ Outputs are `errors`, `warnings`, `new-errors` and `resolved-errors`. New errors
 
 The checker covers missing and duplicate keys, empty values, common placeholders, and supported rich-text tags. It does not assess translation quality, plural semantics or in-game layout. Review warnings and custom formats manually.
 
-中文说明见 [README.zh-CN.md](README.zh-CN.md)。需要定制问题报告和复检配置的团队可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_localization#zh)。服务需先商定范围和价格。
+中文说明见 [README.zh-CN.md](README.zh-CN.md)。需要定制问题报告和复检配置的团队可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_ci&lang=zh#zh)。服务需先商定范围和价格。

@@ -32,4 +32,4 @@ node --test action.test.cjs engine.test.cjs
 
 工作流输出只包含数量，详细问题请在本地检查。该步骤拒绝工作区以外的路径。工具无法判断译文质量、复数语义或游戏内排版，相关问题仍需人工核对。
 
-更多说明见 [英文文档](README.md)。需要定制报告与复检配置可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_localization&lang=zh#zh)，服务需先商定范围和价格。
+更多说明见 [英文文档](README.md)。需要定制报告与复检配置可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_ci&lang=zh#zh)，服务需先商定范围和价格。
