@@ -1,7 +1,28 @@
-# ztools
-日常工具
+# ZTools
 
-[todo]
-计算两点之间距离
-多边形面积
-线长度
+日常地理、开发和数据处理工具导航。[打开在线导航](https://allen-bwfv.github.io/ztools/)。
+
+在本地预览导航时，可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
+
+## 游戏本地化表检查
+
+[EasyFunny 游戏本地化检查器](https://easyfunny.fun/game-localization-checker/?utm_source=ztools_localization&lang=zh)可比较 CSV 或两个扁平 JSON 文件，定位缺失键、空翻译、常见占位符和富文本标签问题。文件内容在浏览器内处理。
+
+可以先将以下示例粘贴到 CSV 输入区，读取表格并选择 `en` 为源语言、`zh_CN` 为目标语言。
+
+```csv
+keys,en,zh_CN
+menu.play,Play,开始
+hud.hp,HP: %d,生命：%s
+quest.reward,Found {count} coins.,找到金币。
+```
+
+示例会报告两处占位符错误。将 `%s` 改为 `%d`，并在任务奖励译文中补回 `{count}` 后重新检查，即可核对修复结果。工具无法判断译文的语言质量或游戏内排版。
+
+详细步骤见 [Godot 与 Unity 中文指南](https://easyfunny.fun/game-localization-checker/guide/#zh)。需要带问题说明和离线复检配置的团队可查看[检查服务说明](https://easyfunny.fun/game-localization-checker/review/#zh)。
+
+## 待完善
+
+- 计算两点之间距离
+- 多边形面积
+- 线长度
