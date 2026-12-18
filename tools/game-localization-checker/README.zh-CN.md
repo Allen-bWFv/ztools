@@ -24,7 +24,7 @@ node --test action.test.cjs engine.test.cjs
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-- uses: Allen-bWFv/ztools/tools/game-localization-checker@b93a27731ad95060ad0b076bbe0fdd32425aae48
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@c03bda149c7ade61603fca7309647d0797433831
   with:
     config: localization/project.json
     baseline: localization/baseline.json
