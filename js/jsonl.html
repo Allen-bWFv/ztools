@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON 逐行格式化工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-family: 'Courier New', Consolas, monospace;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        button {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .result-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .result-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #ece8fb;
+            color: #5b4bb0;
+        }
+
+        .badge-idle {
+            background: #eee;
+            color: #888;
+        }
+
+        .badge-ok {
+            background: #e3f1ff;
+            color: #1d63b8;
+        }
+
+        .badge-error {
+            background: #fdecec;
+            color: #c0392b;
+        }
+
+        #metaInfo {
+            font-size: 0.82rem;
+            color: #777;
+            font-family: 'Courier New', Consolas, monospace;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .result-actions button {
+            padding: 7px 16px;
+            font-size: 0.85rem;
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+            background: #f8f9fa;
+            border: 1px solid #ececec;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            max-height: 480px;
+            overflow: auto;
+        }
+
+        pre.error {
+            background: #fdecec;
+            border: 1px solid #f5c6c6;
+            border-left: 4px solid #c0392b;
+        }
+
+        code {
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #2b2f38;
+            white-space: pre;
+        }
+
+        code:empty::before {
+            content: '格式化结果将显示在这里…';
+            color: #999;
+        }
+
+        .tok-key { color: #7c3aed; }
+        .tok-string { color: #15803d; }
+        .tok-number { color: #c2410c; }
+        .tok-bool { color: #dc2626; }
+        .tok-null { color: #6b7280; }
+
+        pre.error code {
+            color: #c0392b;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 16px 12px; }
+            .card { padding: 20px 14px; }
+            .result-bar { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JSON 逐行格式化工具</h1>
+
+        <div class="card">
+            <div class="card-title">输入文本</div>
+            <textarea id="input" rows="6"
+                placeholder='粘贴 JSON 文本，每行一条（如 {"adapter":"base","model":"Qwen4-35B-A3B","response":"\u662f","thinking_mode":false}），粘贴后自动格式化'></textarea>
+            <div class="button-row">
+                <button id="formatBtn">格式化</button>
+                <button id="clearBtn" class="secondary">清空</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">格式化结果</div>
+            <div class="result-bar">
+                <div class="result-status">
+                    <span id="statusBadge" class="badge badge-idle">待格式化</span>
+                    <span id="metaInfo"></span>
+                </div>
+                <div class="result-actions">
+                    <button id="copyBtn" class="secondary" disabled>复制</button>
+                    <button id="downloadBtn" class="secondary" disabled>下载</button>
+                </div>
+            </div>
+            <pre id="resultPre"><code id="resultCode"></code></pre>
+        </div>
+    </div>
+
+    <script>
+        var input = document.getElementById('input');
+        var resultPre = document.getElementById('resultPre');
+        var resultCode = document.getElementById('resultCode');
+        var statusBadge = document.getElementById('statusBadge');
+        var metaInfo = document.getElementById('metaInfo');
+        var copyBtn = document.getElementById('copyBtn');
+        var downloadBtn = document.getElementById('downloadBtn');
+        var formatBtn = document.getElementById('formatBtn');
+        var clearBtn = document.getElementById('clearBtn');
+
+        var lastResult = null;
+        var debounceTimer = null;
+
+        function tryParse(text) {
+            try {
+                return { ok: true, value: JSON.parse(text) };
+            } catch (e) {
+                return { ok: false, error: e };
+            }
+        }
+
+        // JSON.parse 可能产出 null/字符串/数字等原始值，只有对象和数组才当作一条记录
+        function isJsonContainer(v) {
+            return v !== null && typeof v === 'object';
+        }
+
+        // 纯函数：返回 { output, count, isSingle }；空输入返回 null；非法输入抛 Error（message 为中文）
+        function format(raw) {
+            if (!raw || !raw.trim()) {
+                return null;
+            }
+
+            // 整段文本本身就是一个 JSON（含已缩进的多行 JSON 或数组）
+            var whole = tryParse(raw.trim());
+            if (whole.ok && isJsonContainer(whole.value)) {
+                var wholeCount = Array.isArray(whole.value) ? whole.value.length : 1;
+                return {
+                    output: JSON.stringify(whole.value, null, 2),
+                    count: wholeCount,
+                    isSingle: true
+                };
+            }
+
+            // 否则按行解析（NDJSON）
+            var lines = raw.split(/\r?\n/);
+            var blocks = [];
+            var count = 0;
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i].trim();
+                if (!line) {
+                    continue;
+                }
+                var res = tryParse(line);
+                if (!res.ok) {
+                    console.warn('line ' + (i + 1) + ' parse failed:', res.error);
+                    throw new Error('第 ' + (i + 1) + ' 行不是合法的 JSON。');
+                }
+                if (!isJsonContainer(res.value)) {
+                    throw new Error('第 ' + (i + 1) + ' 行不是 JSON 对象或数组。');
+                }
+                blocks.push(JSON.stringify(res.value, null, 2));
+                count += Array.isArray(res.value) ? res.value.length : 1;
+            }
+
+            if (blocks.length === 0) {
+                return null;
+            }
+
+            return {
+                output: blocks.join('\n\n'),
+                count: count,
+                isSingle: blocks.length === 1
+            };
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/[&<>]/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+            });
+        }
+
+        // 先转义再单次替换着色，避免字符串内部被二次匹配，杜绝 XSS
+        function highlightJson(json) {
+            return escapeHtml(json).replace(
+                /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
+                function (match, str, colon) {
+                    if (str !== undefined) {
+                        return colon
+                            ? '<span class="tok-key">' + str + '</span>' + colon
+                            : '<span class="tok-string">' + str + '</span>';
+                    }
+                    if (match === 'true' || match === 'false') {
+                        return '<span class="tok-bool">' + match + '</span>';
+                    }
+                    if (match === 'null') {
+                        return '<span class="tok-null">null</span>';
+                    }
+                    return '<span class="tok-number">' + match + '</span>';
+                }
+            );
+        }
+
+        function resetOutput() {
+            lastResult = null;
+            resultPre.classList.remove('error');
+            resultCode.textContent = '';
+            metaInfo.textContent = '';
+            statusBadge.textContent = '待格式化';
+            statusBadge.className = 'badge badge-idle';
+            copyBtn.disabled = true;
+            downloadBtn.disabled = true;
+        }
+
+        function renderError(message) {
+            lastResult = null;
+            resultPre.classList.add('error');
+            resultCode.textContent = message;
+            metaInfo.textContent = '';
+            statusBadge.textContent = '错误';
+            statusBadge.className = 'badge badge-error';
+            copyBtn.disabled = true;
+            downloadBtn.disabled = true;
+        }
+
+        function renderResult(r) {
+            lastResult = r;
+            resultPre.classList.remove('error');
+            resultCode.innerHTML = highlightJson(r.output);
+            statusBadge.textContent = '已格式化';
+            statusBadge.className = 'badge badge-ok';
+            metaInfo.textContent = '共 ' + r.count + ' 条记录';
+            copyBtn.disabled = false;
+            downloadBtn.disabled = false;
+        }
+
+        function runFormat() {
+            try {
+                var r = format(input.value);
+                if (r === null) {
+                    resetOutput();
+                    return;
+                }
+                renderResult(r);
+            } catch (e) {
+                console.warn('format failed:', e);
+                renderError(e && e.message ? e.message : '格式化失败，请检查输入。');
+            }
+        }
+
+        input.addEventListener('input', function () {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(runFormat, 300);
+        });
+
+        formatBtn.addEventListener('click', function () {
+            clearTimeout(debounceTimer);
+            runFormat();
+        });
+
+        clearBtn.addEventListener('click', function () {
+            input.value = '';
+            clearTimeout(debounceTimer);
+            resetOutput();
+            input.focus();
+        });
+
+        copyBtn.addEventListener('click', function () {
+            if (!lastResult) {
+                return;
+            }
+            var text = lastResult.output;
+            var done = function () {
+                var old = copyBtn.textContent;
+                copyBtn.textContent = '已复制 ✓';
+                setTimeout(function () { copyBtn.textContent = old; }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {
+                    fallbackCopy(text, done);
+                });
+            } else {
+                fallbackCopy(text, done);
+            }
+        });
+
+        function fallbackCopy(text, done) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                if (document.execCommand('copy')) {
+                    done();
+                } else {
+                    renderError('复制失败，请手动选择文本复制。');
+                }
+            } catch (e) {
+                renderError('复制失败，请手动选择文本复制。');
+            }
+            document.body.removeChild(ta);
+        }
+
+        downloadBtn.addEventListener('click', function () {
+            if (!lastResult) {
+                return;
+            }
+            var isJson = lastResult.isSingle;
+            var blob = new Blob([lastResult.output], {
+                type: (isJson ? 'application/json' : 'text/plain') + ';charset=utf-8'
+            });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'format-result.' + (isJson ? 'json' : 'txt');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        // 暴露纯函数供自动化验证
+        window.__format = format;
+    </script>
+</body>
+</html>
