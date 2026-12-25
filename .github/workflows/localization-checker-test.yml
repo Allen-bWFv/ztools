@@ -1,0 +1,47 @@
+name: Test localization checker
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/game-localization-checker/**'
+      - '.github/workflows/localization-checker-test.yml'
+  pull_request:
+    paths:
+      - 'tools/game-localization-checker/**'
+      - '.github/workflows/localization-checker-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Run unit tests
+        run: node --test tools/game-localization-checker/*.test.cjs
+      - name: Run the action on the repaired example
+        id: gate
+        uses: ./tools/game-localization-checker
+        with:
+          config: tools/game-localization-checker/examples/repaired.json
+          baseline: tools/game-localization-checker/examples/baseline.json
+      - name: Verify the action outputs
+        env:
+          NEW_ERRORS: ${{ steps.gate.outputs['new-errors'] }}
+          RESOLVED: ${{ steps.gate.outputs['resolved-errors'] }}
+        run: test "$NEW_ERRORS" = 0 && test "$RESOLVED" = 5
+      - name: Test the documented pinned action
+        id: pinned
+        uses: Allen-bWFv/ztools/tools/game-localization-checker@53e9f09ce89b9dfc9ef32fd6397914f316ead8fd
+        with:
+          config: tools/game-localization-checker/examples/repaired.json
+          baseline: tools/game-localization-checker/examples/baseline.json
+      - name: Verify the pinned action outputs
+        env:
+          NEW_ERRORS: ${{ steps.pinned.outputs['new-errors'] }}
+          RESOLVED: ${{ steps.pinned.outputs['resolved-errors'] }}
+        run: test "$NEW_ERRORS" = 0 && test "$RESOLVED" = 5

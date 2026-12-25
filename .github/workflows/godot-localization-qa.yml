@@ -1,0 +1,40 @@
+name: Test Godot localization QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'addons/easyfunny_localization_qa/**'
+      - 'tools/godot-localization-qa/**'
+      - '.github/workflows/godot-localization-qa.yml'
+  pull_request:
+    paths:
+      - 'addons/easyfunny_localization_qa/**'
+      - 'tools/godot-localization-qa/**'
+      - '.github/workflows/godot-localization-qa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download and verify Godot 4.6.3
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -LfsS --retry 3 -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip
+          echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  godot.zip" | sha256sum -c -
+          unzip -q godot.zip
+      - name: Test the checker and editor dock
+        run: |
+          export XDG_DATA_HOME="$RUNNER_TEMP/godot-data" XDG_CONFIG_HOME="$RUNNER_TEMP/godot-config" XDG_CACHE_HOME="$RUNNER_TEMP/godot-cache"
+          godot="$RUNNER_TEMP/Godot_v4.6.3-stable_linux.x86_64"
+          python3 tools/godot-localization-qa/test_package.py
+          python3 tools/godot-localization-qa/package.py "$RUNNER_TEMP/qa.zip"
+          python3 tools/godot-localization-qa/build_test_project.py "$RUNNER_TEMP/qa-project" --archive "$RUNNER_TEMP/qa.zip"
+          "$godot" --headless --path "$RUNNER_TEMP/qa-project" --script res://test_checker.gd 2>&1 | tee "$RUNNER_TEMP/qa-test.log"
+          grep -q '0 failures' "$RUNNER_TEMP/qa-test.log"
+          "$godot" --headless --editor --path "$RUNNER_TEMP/qa-project" --quit-after 600 2>&1 | tee "$RUNNER_TEMP/qa-editor.log"
+          grep -q 'Localization QA editor integration: passed' "$RUNNER_TEMP/qa-editor.log"
+          if grep -E 'SCRIPT ERROR|ERROR:|FAIL:' "$RUNNER_TEMP/qa-test.log" "$RUNNER_TEMP/qa-editor.log"; then exit 1; fi

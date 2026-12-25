@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Game Localization Checker · CSV &amp; JSON | EasyFunny</title>
+  <meta name="description" content="Check Godot and Unity translation tables for missing keys, empty translations, broken tags and mismatched placeholders. CSV and flat JSON files stay in your browser.">
+  <link rel="canonical" href="https://easyfunny.fun/game-localization-checker/">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js?v=20261218-release"></script>
+  <script defer src="./app.js?v=20261218-sample"></script>
+</head>
+<body>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="https://easyfunny.fun/" aria-label="EasyFunny home"><span class="brand-mark" aria-hidden="true">eF</span> EasyFunny</a>
+    <div class="header-actions"><a href="https://easyfunny.fun/game-localization-checker/guide/" data-i18n="guide">Workflow guide</a><button id="language" class="quiet" type="button" aria-label="Switch language">中文</button></div>
+  </div></header>
+  <main class="shell">
+    <div class="breadcrumb"><a href="../../../" data-i18n="home">Home</a><span aria-hidden="true"> / </span><span data-i18n="toolName">Localization checker</span></div>
+    <section class="hero">
+      <div><div class="eyebrow"><span class="dot"></span><span data-i18n="localBadge">LOCAL BROWSER TOOL</span></div>
+        <h1 data-i18n="title">Game Localization Checker</h1>
+        <p class="lead" data-i18n="lead">Compare translation tables before importing them into your game. Find missing keys, placeholder mismatches and broken rich-text tags.</p>
+        <div class="pills"><span data-i18n="pill1">CSV &amp; flat JSON</span><span data-i18n="pill2">Multiple locales</span><span data-i18n="pill3">Files stay on this device</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-line"><span>{</span> player <span>}</span></div><div class="art-line art-good"><b>✓</b> {count}</div><div class="art-line art-warn"><b>!</b> {cuont}</div></div>
+    </section>
+    <section class="workspace" aria-labelledby="input-title">
+      <div class="section-head"><div><div class="eyebrow" data-i18n="step1">STEP 01</div><h2 id="input-title" data-i18n="inputTitle">Choose your input</h2></div><button class="quiet" id="clear" type="button" data-i18n="clear">Clear all</button></div>
+      <div class="tabs" role="group" aria-label="Input format"><button id="csv-tab" class="tab active" type="button" aria-pressed="true" data-i18n="csvTab">CSV table</button><button id="json-tab" class="tab" type="button" aria-pressed="false" data-i18n="jsonTab">Two JSON files</button></div>
+      <div id="csv-panel">
+        <p class="muted" data-i18n="csvHelp">Use a table with a key column and one column per language. Choose the columns after reading the table.</p>
+        <label id="csv-drop" class="drop" for="csv-file"><span class="drop-icon" aria-hidden="true">↑</span><strong data-i18n="chooseCsv">Choose or drop a CSV file</strong><small data-i18n="fileLimit">UTF-8 text · up to 3 MB per file</small></label>
+        <input id="csv-file" class="file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+        <details id="csv-paste" class="paste"><summary data-i18n="pasteCsv">Or paste CSV text</summary><label for="csv-text" data-i18n="csvText">CSV text</label><textarea id="csv-text" rows="6" spellcheck="false" maxlength="3000000" placeholder="key,en,zh-CN"></textarea><button id="read-csv" type="button" class="secondary" data-i18n="readTable">Read table</button></details>
+        <div class="examples"><span data-i18n="examples">Try a sample</span><button id="sample-godot" type="button" class="link-button">Godot CSV</button><button id="sample-unity" type="button" class="link-button">Unity CSV</button><button id="sample-release" type="button" class="link-button" data-i18n="releaseSample">Release comparison</button></div>
+        <div id="mapping" hidden>
+          <div class="mapping-head"><strong data-i18n="mapping">Map columns</strong><label class="separator-label"><span data-i18n="separator">Delimiter</span><select id="delimiter"><option value="auto" data-i18n="auto">Auto</option><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab</option></select></label></div>
+          <div class="fields"><label><span data-i18n="keyCol">Key column</span><select id="key-col"></select></label><label><span data-i18n="sourceCol">Source language</span><select id="source-col"></select></label></div>
+          <fieldset><legend data-i18n="targets">Target languages</legend><div id="target-cols" class="checks"></div></fieldset>
+          <div class="preview-wrap"><table id="preview"><caption data-i18n="preview">First rows</caption><thead></thead><tbody></tbody></table></div>
+        </div>
+        <details class="paste" id="previous-panel"><summary data-i18n="previousTitle">Compare with a previous CSV (optional)</summary>
+          <p class="muted" data-i18n="previousHelp">Use the same key and language headers in both releases. Changed source text with an unchanged translation is flagged for review.</p>
+          <label for="previous-file" data-i18n="previousFile">Choose previous CSV</label><input id="previous-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+          <label for="previous-text" data-i18n="previousText">Or paste previous CSV text</label><textarea id="previous-text" rows="5" spellcheck="false" maxlength="3000000" placeholder="key,en,fr"></textarea>
+          <button id="clear-previous" class="quiet" type="button" data-i18n="clearPrevious">Clear previous CSV</button>
+        </details>
+      </div>
+      <div id="json-panel" hidden>
+        <p class="muted" data-i18n="jsonHelp">Compare two flat JSON objects with string values. Nested objects and arrays are not supported.</p>
+        <div class="json-grid">
+          <div><label class="drop compact" id="source-drop" for="source-file"><strong data-i18n="chooseSource">Choose source JSON</strong><small id="source-file-name" data-i18n="dropHint">or drop a file here</small></label><input id="source-file" class="file-input" type="file" accept=".json,application/json"><label for="source-text" data-i18n="sourceText">Source JSON</label><textarea id="source-text" rows="7" maxlength="3000000" spellcheck="false" placeholder='{"menu.play":"Play"}'></textarea></div>
+          <div><label class="drop compact" id="target-drop" for="target-file"><strong data-i18n="chooseTarget">Choose target JSON</strong><small id="target-file-name" data-i18n="dropHint">or drop a file here</small></label><input id="target-file" class="file-input" type="file" accept=".json,application/json"><label for="target-text" data-i18n="targetText">Target JSON</label><textarea id="target-text" rows="7" maxlength="3000000" spellcheck="false" placeholder='{"menu.play":"开始"}'></textarea></div>
+        </div>
+        <div class="examples"><button id="sample-json" type="button" class="link-button" data-i18n="jsonSample">Load JSON sample</button></div>
+        <label class="name-field"><span data-i18n="localeName">Target language label</span><input id="locale-name" type="text" maxlength="60" value="Target"></label>
+      </div>
+      <fieldset class="options"><legend data-i18n="options">Check options</legend>
+        <label><input id="unchanged" type="checkbox" checked><span data-i18n="unchangedOption">Flag text identical to the source as a review warning</span></label>
+        <label><input id="double" type="checkbox"><span data-i18n="doubleOption">Treat {{name}} as a placeholder</span></label>
+      </fieldset>
+      <div class="run-row"><button id="run" class="primary" type="button" data-i18n="run">Check translations</button><span id="status" role="status" aria-live="polite"></span></div>
+    </section>
+    <section id="results" class="workspace results" hidden aria-labelledby="results-title">
+      <div class="section-head"><div><div class="eyebrow" data-i18n="step2">STEP 02</div><h2 id="results-title" data-i18n="resultsTitle">Review findings</h2></div><button id="export" class="secondary" type="button" data-i18n="export">Download CSV report</button></div>
+      <div class="stats"><div><b id="stat-errors">0</b><span data-i18n="errors">Errors</span></div><div><b id="stat-warnings">0</b><span data-i18n="warnings">Warnings</span></div><div><b id="stat-total">0</b><span data-i18n="findings">Findings</span></div></div>
+      <div class="filter-row"><label><span data-i18n="filter">Show</span><select id="filter"><option value="all" data-i18n="all">All findings</option><option value="error" data-i18n="errors">Errors</option><option value="warning" data-i18n="warnings">Warnings</option></select></label><label><span data-i18n="search">Search key or language</span><input id="search" type="search" maxlength="100"></label></div>
+      <p id="limit-note" class="muted" hidden></p>
+      <div class="table-scroll"><table class="findings-table"><thead><tr><th data-i18n="severity">Severity</th><th data-i18n="key">Key</th><th data-i18n="languageCol">Language</th><th data-i18n="line">Line</th><th data-i18n="issue">Issue</th></tr></thead><tbody id="finding-body"></tbody></table></div>
+      <div class="pagination"><button id="prev" class="quiet" type="button" data-i18n="prev">Previous</button><span id="page-label"></span><button id="next" class="quiet" type="button" data-i18n="next">Next</button></div>
+    </section>
+    <section class="explain"><h2 data-i18n="howTitle">What the checker looks for</h2>
+      <div class="explain-grid"><article><h3 data-i18n="check1">Table integrity</h3><p data-i18n="desc1">Missing, extra and duplicate keys, empty translations and whitespace around keys.</p></article><article><h3 data-i18n="check2">Placeholders</h3><p data-i18n="desc2">Compares named or numbered braces and common printf types. Positional printf arguments can be reordered using explicit indexes.</p></article><article><h3 data-i18n="check3">Rich text</h3><p data-i18n="desc3">Checks common tag names and nesting. TextMesh Pro sprite and link IDs are flagged for review. Other attributes need manual review.</p></article></div>
+      <p class="muted" data-i18n="limitExplain">ICU plural/select and some Smart Format strings are marked for manual review. This check cannot judge translation quality. No file contents are uploaded or saved by this tool.</p>
+      <a class="guide-link" href="https://easyfunny.fun/game-localization-checker/guide/" data-i18n="guideLink">Read the Godot and Unity workflow guide →</a>
+      <p class="feedback-link"><a href="https://easyfunny.fun/game-localization-checker/godot-addon/">Godot editor addon · Godot 编辑器插件 →</a></p>
+      <p class="feedback-link"><a href="https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_pages">Request a scoped review · 申请付费复核 →</a></p>
+      <p class="feedback-link"><a href="https://easyfunny.fun/feedback/#submit-title" data-i18n="feedbackLink">Share feedback about this checker →</a></p>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span>EasyFunny</span><a href="https://easyfunny.fun/privacy-policy.html" data-i18n="privacy">Privacy policy</a><a href="https://easyfunny.fun/contact/" data-i18n="contact">Contact</a></div></footer>
+</body>
+</html>

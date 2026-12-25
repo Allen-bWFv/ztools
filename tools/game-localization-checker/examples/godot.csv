@@ -1,0 +1,4 @@
+keys,en,zh_CN,fr,_note
+MENU_PLAY,Play,开始,Jouer,Main menu
+QUEST_COINS,You found {count} coins.,你找到了 {count} 枚金币。,Vous avez trouvé des pièces.,Quest result
+UI_HP,HP: %d,生命：%s,PV : %d,Status

@@ -1,0 +1,7 @@
+{
+  "format": "csv",
+  "file": "godot-context.csv",
+  "key": "en",
+  "source": "en",
+  "targets": ["fr"]
+}

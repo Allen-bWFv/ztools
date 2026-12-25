@@ -1,0 +1,10 @@
+key,en,zh-CN,fr
+MENU_PLAY,Play,开始,Jouer
+MENU_QUIT,Quit,退出,Quitter
+QUEST_COINS,You found {count} coins.,找到了 {count} 枚金币。,Vous avez trouvé {count} pièces.
+HUD_HP,HP: %d,生命：%d,PV : %d
+UI_ALERT,<b>Warning</b>,<b>警告</b>,<b>Alerte</b>
+SAVE_OK,Game saved.,游戏已保存。,Partie enregistrée.
+ITEM_NAME,Item: {name},道具：{name},Objet : {name}
+LEVEL_START,Level {level},关卡 {level},Niveau {level}
+STUDIO,EasyFunny,EasyFunny,EasyFunny

@@ -1,7 +1,40 @@
-# ztools
-日常工具
+# ZTools
 
-[todo]
-计算两点之间距离
-多边形面积
-线长度
+日常地理、开发和数据处理工具导航。[打开在线导航](https://allen-bwfv.github.io/ztools/)。
+
+在本地预览导航时，可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
+
+## 游戏本地化表检查
+
+[下载 Godot 插件 1.0.0 稳定版](https://github.com/Allen-bWFv/ztools/releases/tag/godot-localization-qa-v1.0.0) · [SHA-256 校验](https://github.com/Allen-bWFv/ztools/releases/download/godot-localization-qa-v1.0.0/easyfunny-localization-qa-1.0.0.zip.sha256)
+
+Godot 用户可以下载 [EasyFunny Localization QA 插件](https://easyfunny.fun/game-localization-checker/godot-addon/#zh)，在编辑器内离线检查 CSV 和版本变化。[安装说明](addons/easyfunny_localization_qa/README.zh-CN.md)和源码均在插件目录，目录独立采用 MIT 许可证。已在 Godot 4.6.3 中测试。
+
+[EasyFunny 游戏本地化检查器](https://easyfunny.fun/game-localization-checker/?utm_source=ztools_localization&lang=zh)可比较 CSV 或两个扁平 JSON 文件，定位缺失键、空翻译、常见占位符和富文本标签问题。文件内容在浏览器内处理。
+
+也可直接打开 [ZTools GitHub Pages 浏览器版](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/)。
+
+可以先将以下示例粘贴到 CSV 输入区，读取表格并选择 `en` 为源语言、`zh_CN` 为目标语言。
+
+```csv
+keys,en,zh_CN
+menu.play,Play,开始
+hud.hp,HP: %d,生命：%s
+quest.reward,Found {count} coins.,找到金币。
+```
+
+示例会报告两处占位符错误。将 `%s` 改为 `%d`，并在任务奖励译文中补回 `{count}` 后重新检查，即可核对修复结果。工具无法判断译文的语言质量或游戏内排版。
+
+点击浏览器版的「版本对比」示例，再点击检查，可看到源文修改而译文未变的复核提示。Godot 的 `?context` 表也可按键与上下文区分条目。
+
+详细步骤见 [Godot 与 Unity 中文指南](https://easyfunny.fun/game-localization-checker/guide/#zh)。需要带问题说明和离线复检配置的团队可查看[检查服务说明](https://easyfunny.fun/game-localization-checker/review/#zh)。
+
+需要在项目构建时阻止新增错误，可以使用[离线命令行与 GitHub Action](tools/game-localization-checker/README.zh-CN.md)。示例包含已知问题基线、修复前后数据及测试。
+
+字体覆盖检查器可按主字体和备用字体定位翻译中的缺字，并导出键和行号。[在线使用](https://easyfunny.fun/game-font-coverage/) · [源码与测试](tools/game-font-coverage/README.zh-CN.md)。
+
+## 待完善
+
+- 计算两点之间距离
+- 多边形面积
+- 线长度

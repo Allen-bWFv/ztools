@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check game translation text against an ordered chain of local TTF and OTF fonts. Find missing characters and fallback dependencies by CSV key and language.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://easyfunny.fun/game-font-coverage/">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./coverage.js"></script>
+  <script defer src="./app.js"></script>
+  <title>Game Font Coverage Checker | EasyFunny</title>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="https://easyfunny.fun/"><span class="mark" aria-hidden="true">EF</span> EasyFunny</a>
+      <nav aria-label="Navigation">
+        <a href="https://easyfunny.fun/game-localization-checker/" data-i18n="checker">Localization checker</a>
+        <button id="language" class="small" type="button" lang="zh-CN">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">GAME LOCALIZATION · FONT QA</p>
+      <h1 data-i18n="title">Game Font Coverage Checker</h1>
+      <p class="intro" data-i18n="intro">Find characters your shipped fonts cannot map, and see which ones depend on a fallback. Check a translation table or paste text entirely on your device.</p>
+      <div class="badges"><span data-i18n="private">Local processing</span><span data-i18n="chain">Ordered font chain</span><span data-i18n="exportable">CSV report</span></div>
+    </section>
+    <section class="panel" aria-labelledby="font-title">
+      <div class="heading"><div><p class="eyebrow">01</p><h2 id="font-title" data-i18n="fonts">Choose your fonts</h2></div>
+        <button id="sample" class="secondary" type="button" data-i18n="sample">Load working example</button></div>
+      <p class="muted" data-i18n="fontHelp">Select the primary font first, then any fallback fonts in the order your game tries them. TTF and OTF files up to 64 MB each are supported.</p>
+      <div class="font-grid">
+        <label class="file-card"><strong data-i18n="primary">Primary font</strong><input id="font0" type="file" accept=".ttf,.otf"><small id="font-name0" data-i18n="required">Required</small></label>
+        <label class="file-card"><strong data-i18n="fallback1">Fallback 1</strong><input id="font1" type="file" accept=".ttf,.otf"><small id="font-name1" data-i18n="optional">Optional</small></label>
+        <label class="file-card"><strong data-i18n="fallback2">Fallback 2</strong><input id="font2" type="file" accept=".ttf,.otf"><small id="font-name2" data-i18n="optional">Optional</small></label>
+        <label class="file-card"><strong data-i18n="fallback3">Fallback 3</strong><input id="font3" type="file" accept=".ttf,.otf"><small id="font-name3" data-i18n="optional">Optional</small></label>
+      </div>
+      <p id="sample-note" class="notice" hidden data-i18n="sampleNote">Example fonts are tiny synthetic test fixtures. They demonstrate mapping only and are unsuitable for game art.</p>
+    </section>
+    <section class="panel" aria-labelledby="text-title">
+      <p class="eyebrow">02</p><h2 id="text-title" data-i18n="text">Add translation text</h2>
+      <fieldset class="mode"><legend class="sr" data-i18n="inputMode">Input mode</legend>
+        <label><input type="radio" name="mode" value="csv" checked><span data-i18n="csv">CSV table</span></label>
+        <label><input type="radio" name="mode" value="text"><span data-i18n="plain">Plain text</span></label>
+      </fieldset>
+      <div id="csv-panel">
+        <label class="field"><span data-i18n="csvFile">Choose a UTF-8 CSV or TSV file</span><input id="csv-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label>
+        <label class="field"><span data-i18n="csvPaste">Or paste a table with a header row</span><textarea id="csv-text" rows="5" maxlength="2097152" spellcheck="false" placeholder="key,en,fr,ja"></textarea></label>
+        <div class="selectors">
+          <label class="field"><span data-i18n="keyColumn">Key column</span><select id="key-column" disabled><option>—</option></select></label>
+          <label class="field"><span data-i18n="textColumn">Text column</span><select id="text-column" disabled><option>—</option></select></label>
+        </div>
+        <p class="muted" data-i18n="csvHelp">The first row must contain unique column names. Choose one language or all non-key columns. Comma, tab and semicolon separators are detected automatically.</p>
+      </div>
+      <div id="plain-panel" hidden>
+        <label class="field"><span data-i18n="plainPaste">Paste text to check</span><textarea id="plain-text" rows="6" maxlength="2097152" spellcheck="false"></textarea></label>
+      </div>
+      <div class="actions"><button id="run" class="primary" type="button" data-i18n="run">Check coverage</button>
+        <button id="clear" class="quiet" type="button" data-i18n="clear">Clear inputs</button></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" class="panel" hidden aria-labelledby="results-title">
+      <div class="heading"><div><p class="eyebrow">03</p><h2 id="results-title" data-i18n="results">Coverage report</h2></div>
+        <button id="export" class="secondary" type="button" data-i18n="export">Download full CSV</button></div>
+      <div class="stats">
+        <div><b id="unique">0</b><span data-i18n="unique">Unique characters</span></div>
+        <div><b id="missing">0</b><span data-i18n="missing">Missing from chain</span></div>
+        <div><b id="fallback">0</b><span data-i18n="usedFallback">Using a fallback</span></div>
+      </div>
+      <p id="summary" class="muted"></p>
+      <div class="selectors">
+        <label class="field"><span data-i18n="filter">Show</span><select id="filter">
+          <option value="issues" data-i18n="issues">Missing and fallback</option>
+          <option value="missing" data-i18n="missingOnly">Missing only</option>
+          <option value="all" data-i18n="all">All characters</option>
+        </select></label>
+        <label class="field"><span data-i18n="search">Search character, code point or key</span><input id="search" type="search" maxlength="100"></label>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="character">Character</th><th>Unicode</th><th data-i18n="language">Language</th><th data-i18n="provider">First font</th><th data-i18n="count">Count</th><th data-i18n="locations">Sample keys and lines</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="pager"><button id="prev" class="quiet" type="button" data-i18n="prev">Previous</button><span id="page"></span><button id="next" class="quiet" type="button" data-i18n="next">Next</button></div>
+    </section>
+    <section class="explain">
+      <h2 data-i18n="interpret">How to use the result</h2>
+      <div class="explain-grid">
+        <article><h3 data-i18n="missing">Missing from chain</h3><p data-i18n="missingHelp">No selected font maps this character to a nonzero glyph. Add a suitable font or review the text before shipping.</p></article>
+        <article><h3 data-i18n="usedFallback">Using a fallback</h3><p data-i18n="fallbackHelp">A later font contains the character. Check that your game actually configures that fallback and that its appearance fits.</p></article>
+        <article><h3 data-i18n="limits">What this cannot prove</h3><p data-i18n="limitsHelp">Character maps do not verify shaping, variation sequences, ligatures, visual quality, layout, or runtime font selection. Control, spacing and variation-selector characters are skipped. Test representative screens in your engine.</p></article>
+      </div>
+      <div class="walkthrough">
+        <h3 data-i18n="exampleTitle">Reproduce one finding</h3>
+        <p data-i18n="exampleHelp">Load the working example and filter to missing characters. The Japanese menu text contains ぶ (U+3076), which neither example font maps. The character 遊 (U+904A) is supplied by the fallback. Use the key and line to locate the string, then check the same screen with the fonts configured in your game.</p>
+        <p><a href="https://docs.godotengine.org/en/stable/tutorials/ui/gui_using_fonts.html" data-i18n="godotGuide">Godot documentation on font fallbacks →</a></p>
+      </div>
+      <p><a href="https://easyfunny.fun/game-localization-checker/guide/" data-i18n="guide">Read the localization workflow guide →</a></p>
+      <p><a href="https://easyfunny.fun/game-localization-checker/review/" data-i18n="review">Ask about a project-specific structural review →</a></p>
+      <p class="muted" data-i18n="privacy">Files remain in this browser session. The tool does not upload or save them. The example is downloaded only when you choose it.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><span>EasyFunny</span><a href="https://easyfunny.fun/privacy-policy.html" data-i18n="policy">Privacy policy</a></div></footer>
+</body>
+</html>
