@@ -216,7 +216,7 @@
       if (closing) {
         entries.push(id + ':close');
         if (stack.pop() !== id) broken = true;
-      } else if ((kind === 'angle' && voids.has(name)) || tail.endsWith('/')) entries.push(id + ':single');
+      } else if (kind === 'angle' && (voids.has(name) || tail.endsWith('/'))) entries.push(id + ':single');
       else { entries.push(id + ':open'); stack.push(id); }
     }
     return { list: entries.sort(), identities: identities.sort(), broken: broken || stack.length > 0 };

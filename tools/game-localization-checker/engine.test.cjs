@@ -99,6 +99,13 @@ test('checks supported rich text and nesting without interpreting markup',()=>{
   assert.equal(compare([['a','[b]Hi[/b]']], [['a','[b]Salut[/b]']]).errors,0);
   assert.equal(compare([['a','<sprite name="x">']], [['a','<sprite name="x">']]).errors,0);
 });
+test('BBCode links with a trailing slash still require a closing tag', () => {
+  const source = '[url=https://example.com/guide/][b]Guide[/b][/url]';
+  const target = '[url=https://example.com/guide/][b]Guide du jeu[/b][/url]';
+  assert.equal(compare([['guide', source]], [['guide', target]]).errors, 0);
+  const unclosed = target.replace('[/url]', '');
+  assert.ok(codes(compare([['guide', source]], [['guide', unclosed]])).includes('broken_tags'));
+});
 test('escaped square brackets do not become unclosed tags',()=>{
   const r=compare([['a','Hold [accent][[B][] and drag']], [['a','按住 [accent][[B][] 拖动']]);
   assert.equal(r.errors,0);

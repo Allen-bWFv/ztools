@@ -257,7 +257,7 @@
       setTimeout(()=>{try{finish(LocCheck.analyze(input.source,input.targets,input.options));}catch(_){status('workerError',true);}},0);
     }
     try {
-      const worker=new Worker('./worker.js?v=20261218-release');state.worker=worker;
+      const worker=new Worker('./worker.js?v=20261225-bbcode');state.worker=worker;
       worker.onmessage=e=>{if(e.data.result)finish(e.data.result);else{stopWorker();status('workerError',true,e.data.error);}};
       worker.onerror=e=>{e.preventDefault();fallback();};worker.postMessage(input);
     } catch(_){fallback();}
