@@ -39,7 +39,7 @@ Check out the repository before this step. The example pins a reviewed commit. S
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-- uses: Allen-bWFv/ztools/tools/game-localization-checker@53e9f09ce89b9dfc9ef32fd6397914f316ead8fd
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@b14b39ed9901bc27cbc3e8469f05fba8f70fa818
   id: localization
   with:
     config: localization/project.json
@@ -50,4 +50,6 @@ Outputs are `errors`, `warnings`, `new-errors` and `resolved-errors`. New errors
 
 The checker covers missing and duplicate keys, empty values, common placeholders, and supported rich-text tags. Changes to TextMesh Pro sprite and link identifiers are reported for review. It does not assess translation quality, plural semantics or in-game layout. Review warnings and custom formats manually.
 
-中文说明见 [README.zh-CN.md](README.zh-CN.md)。需要定制问题报告和复检配置的团队可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_ci&lang=zh#zh)。服务需先商定范围和价格。
+If you need a pre-release review, [send a private inquiry to EasyFunny](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_ci#inquiry). Include the export format, approximate number of source keys, and target languages. We agree on scope and price before work begins.
+
+中文说明见 [README.zh-CN.md](README.zh-CN.md)。

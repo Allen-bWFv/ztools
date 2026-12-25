@@ -30,7 +30,7 @@ CSV 项目可选填 `previousFile` 对比上一版。两版需使用相同且唯
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-- uses: Allen-bWFv/ztools/tools/game-localization-checker@53e9f09ce89b9dfc9ef32fd6397914f316ead8fd
+- uses: Allen-bWFv/ztools/tools/game-localization-checker@b14b39ed9901bc27cbc3e8469f05fba8f70fa818
   with:
     config: localization/project.json
     baseline: localization/baseline.json
