@@ -1,0 +1,5 @@
+key,source,target
+menu.play,Start a new game.,开始新游戏。
+quest.reward,You earned 20 coins.,大门将在黎明时打开。
+gate.open,The gate opens at dawn.,你获得了 20 枚金币。
+hud.health,Health: {value},生命值：{value}

@@ -10,6 +10,10 @@
 
 [Signal Harbor UI Kit](https://easyfunny.fun/signal-harbor-ui-kit/?utm_source=ztools_signal_harbor)另行提供界面源码包和授权咨询。
 
+## 本地化语义复核
+
+[本地模型复核工具](tools/localization-semantic-review/README.md) 可提示疑似译文串行、占位符和数字变化。[网页预览](https://easyfunny.fun/localization-semantic-review/)会将提交的文本发送至本站处理，请勿输入机密信息。
+
 ## 游戏本地化表检查
 
 [Godot CSV 备注列实测与离线复现](tools/godot-csv-import-lab/README.md) · [双语图文指南](https://easyfunny.fun/godot-csv-import-notes/)

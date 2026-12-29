@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review possible translation row mix-ups with a local multilingual embedding model and structural checks.">
+  <link rel="canonical" href="https://easyfunny.fun/localization-semantic-review/">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <title>Localization Semantic Review | EasyFunny</title>
+</head>
+<body>
+  <main>
+    <a href="/game-localization-checker/">← Localization tools</a>
+    <header>
+      <p class="eyebrow">Translation QA · Free preview</p>
+      <h1>Localization Semantic Review</h1>
+      <p>Find translation rows worth a closer look. The local multilingual model compares each source with the target rows in your sample. Structural checks also flag changed placeholders and numbers.</p>
+    </header>
+    <section class="notice" aria-label="Privacy and limitations">
+      <strong>Before you analyze</strong>
+      <p>Only the source and target text you submit are sent to this site's server for local model processing. Do not submit confidential or personal data. This preview does not intentionally save your text. Infrastructure logs may contain request metadata.</p>
+      <p>Suggestions are review hints, not a translation quality score. The model can miss errors and suggest false matches. Review every result in context.</p>
+    </section>
+    <section>
+      <h2>Review a small sample</h2>
+      <p>Paste CSV with <code>source,target</code> columns and an optional <code>key</code> column. Use up to 8 rows, 300 characters per cell. Quoted CSV fields are supported.</p>
+      <label for="file">Or open a CSV file locally</label>
+      <input id="file" type="file" accept=".csv,text/csv">
+      <label for="csv">CSV sample</label>
+      <textarea id="csv" rows="10" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="analyze" type="button">Analyze sample</button>
+        <button id="example" type="button">Restore example</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" hidden>
+      <h2>Review findings</h2>
+      <div id="findings"></div>
+    </section>
+    <footer>
+      <p>Need a scoped structural review and regression check? <a href="/game-localization-checker/review/">See the paid review pilot and sample report</a>.</p>
+      <p><a href="/privacy-policy.html">Site privacy information</a></p>
+    </footer>
+  </main>
+</body>
+</html>
