@@ -1,0 +1,38 @@
+name: Publish Godot Localization QA 1.0.1
+
+on:
+  push:
+    tags:
+      - godot-localization-qa-v1.0.1
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'Allen-bWFv/ztools'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test and package the addon
+        run: |
+          set -euo pipefail
+          python3 tools/godot-localization-qa/test_package.py
+          zip="$RUNNER_TEMP/easyfunny-localization-qa-1.0.1.zip"
+          python3 tools/godot-localization-qa/package.py "$zip"
+          cd "$RUNNER_TEMP"
+          sha256sum easyfunny-localization-qa-1.0.1.zip > easyfunny-localization-qa-1.0.1.zip.sha256
+      - name: Publish the verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/easyfunny-localization-qa-1.0.1.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" \
+            --verify-tag --title 'EasyFunny Localization QA 1.0.1' \
+            --notes-file tools/godot-localization-qa/release-1.0.1.md
