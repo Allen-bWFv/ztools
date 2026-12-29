@@ -4,6 +4,12 @@
 
 在本地预览导航时，可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
 
+## Godot 任务表检查器
+
+[离线任务表检查器](tools/godot-mission-catalog-check/README.md)检查 JSON 必填字段和重复 ID，附带示例及测试。独立工具采用 MIT 许可。
+
+[Signal Harbor UI Kit](https://easyfunny.fun/signal-harbor-ui-kit/?utm_source=ztools_signal_harbor)另行提供界面源码包和授权咨询。
+
 ## 游戏本地化表检查
 
 [Godot CSV 备注列实测与离线复现](tools/godot-csv-import-lab/README.md) · [双语图文指南](https://easyfunny.fun/godot-csv-import-notes/)

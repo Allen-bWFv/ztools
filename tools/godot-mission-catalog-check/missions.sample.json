@@ -1,0 +1,5 @@
+[
+  {"id":"shoal_beacon","code":"H-014","zone":"North shoal","title":"Relight the shoal beacon","description":"A maintenance beacon has stopped broadcasting its position. Restore its signal before the next survey convoy arrives.","duration":"12 min","risk":"Low"},
+  {"id":"tidal_survey","code":"H-027","zone":"Outer channel","title":"Map the tidal channel","description":"Collect depth readings along the marked channel and return a clean survey record to the harbor office.","duration":"20 min","risk":"Medium"},
+  {"id":"relay_watch","code":"H-031","zone":"East relay","title":"Inspect the relay line","description":"Follow the relay stations and identify the source of the intermittent signal drop.","duration":"16 min","risk":"Medium"}
+]
