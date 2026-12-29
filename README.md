@@ -47,3 +47,7 @@ quest.reward,Found {count} coins.,找到金币。
 - 计算两点之间距离
 - 多边形面积
 - 线长度
+
+## Godot Signal Harbor 示例
+
+[Briefing Starter](examples/signal-harbor-briefing-starter/README.md) 是可运行的 MIT 示例，包含三份任务、JSON 数据、键盘操作和冒烟测试。

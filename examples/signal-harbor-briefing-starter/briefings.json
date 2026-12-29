@@ -1,0 +1,5 @@
+[
+  {"id":"H-027","title":"Map the tidal channel","sector":"Outer channel","duration":"20 min","description":"Collect depth readings along the marked channel and return a clean survey record to the harbor office."},
+  {"id":"H-031","title":"Inspect the western beacon","sector":"West shoal","duration":"15 min","description":"Check the beacon's signal interval against the station log and report any discrepancy before dusk."},
+  {"id":"H-044","title":"Verify the supply manifest","sector":"Inner quay","duration":"10 min","description":"Compare the incoming crate seals with the manifest and record any missing or duplicate entries."}
+]
