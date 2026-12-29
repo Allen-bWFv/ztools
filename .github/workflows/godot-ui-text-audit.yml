@@ -1,0 +1,19 @@
+name: Godot UI text audit
+on:
+  push:
+    paths:
+      - 'tools/godot-ui-text-audit/**'
+      - '.github/workflows/godot-ui-text-audit.yml'
+  pull_request:
+    paths:
+      - 'tools/godot-ui-text-audit/**'
+      - '.github/workflows/godot-ui-text-audit.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m unittest discover -s tools/godot-ui-text-audit -v

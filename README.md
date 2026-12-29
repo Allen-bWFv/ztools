@@ -18,6 +18,8 @@
 
 [Godot CSV 备注列实测与离线复现](tools/godot-csv-import-lab/README.md) · [双语图文指南](https://easyfunny.fun/godot-csv-import-notes/)
 
+[Godot 界面文字离线扫描](tools/godot-ui-text-audit/README.md)列出需要人工复核的场景文字和脚本赋值，附带示例与测试。扫描不会修改项目。
+
 
 [下载 Godot 插件 1.0.1 稳定版](https://github.com/Allen-bWFv/ztools/releases/tag/godot-localization-qa-v1.0.1) · [SHA-256 校验](https://github.com/Allen-bWFv/ztools/releases/download/godot-localization-qa-v1.0.1/easyfunny-localization-qa-1.0.1.zip.sha256)
 

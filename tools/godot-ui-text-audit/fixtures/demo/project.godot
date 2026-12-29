@@ -1,0 +1,8 @@
+config_version=5
+
+[application]
+config/name="UI audit example"
+run/main_scene="res://menu.tscn"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
