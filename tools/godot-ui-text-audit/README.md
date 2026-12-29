@@ -2,6 +2,8 @@
 
 [中文说明](README.zh-CN.md) · [MIT license](LICENSE)
 
+[Download version 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/godot-ui-text-audit-v1.0.0)
+
 Find likely hardcoded UI strings before migrating a Godot project to translation keys. This offline Python tool reads `.gd` and `.tscn` files and produces a review list with locations, original text, reasons and suggested keys. It never edits the project or uploads files.
 
 ## Run

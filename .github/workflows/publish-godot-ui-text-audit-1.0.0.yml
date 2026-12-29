@@ -1,0 +1,38 @@
+name: Publish Godot UI text audit 1.0.0
+
+on:
+  push:
+    tags:
+      - godot-ui-text-audit-v1.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'Allen-bWFv/ztools'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package and verify
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/godot-ui-text-audit-1.0.0.zip"
+          python3 tools/godot-ui-text-audit/package.py "$zip"
+          python3 tools/godot-ui-text-audit/verify_package.py "$zip"
+          cd "$RUNNER_TEMP"
+          sha256sum godot-ui-text-audit-1.0.0.zip > godot-ui-text-audit-1.0.0.zip.sha256
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/godot-ui-text-audit-1.0.0.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" \
+            --verify-tag --title 'Godot UI text audit 1.0.0' \
+            --notes-file tools/godot-ui-text-audit/release-1.0.0.md

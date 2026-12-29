@@ -1,5 +1,7 @@
 # Godot 界面文字离线扫描
 
+[下载 1.0.0 发行包](https://github.com/Allen-bWFv/ztools/releases/tag/godot-ui-text-audit-v1.0.0) · [MIT 许可证](LICENSE)
+
 迁移到翻译键之前，可先列出场景和脚本中可能写死的界面文字。工具仅在本机读取 .gd 和 .tscn，不上传文件，也不修改项目。
 
 ## 使用
