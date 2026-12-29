@@ -1,0 +1,105 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "variants": {
+    "clean": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "translations": {
+        "de": {
+          "locale": "de",
+          "message": "Starten"
+        },
+        "en": {
+          "locale": "en",
+          "message": "Start"
+        }
+      },
+      "generated": [
+        "strings.de.translation",
+        "strings.en.translation"
+      ],
+      "import_error_count": 0
+    },
+    "notes_empty": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "translations": {
+        "de": {
+          "locale": "de",
+          "message": "Starten"
+        },
+        "en": {
+          "locale": "en",
+          "message": ""
+        }
+      },
+      "generated": [
+        "strings.de.translation",
+        "strings.en.translation"
+      ],
+      "import_error_count": 1
+    },
+    "notes_filled": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "translations": {
+        "de": {
+          "locale": "de",
+          "message": "Starten"
+        },
+        "en": {
+          "locale": "en",
+          "message": "Start"
+        },
+        "notes": {
+          "locale": "notes",
+          "message": "Menu label"
+        }
+      },
+      "generated": [
+        "strings.de.translation",
+        "strings.en.translation",
+        "strings.notes.translation"
+      ],
+      "import_error_count": 0
+    },
+    "comment_empty": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "translations": {
+        "de": {
+          "locale": "de",
+          "message": "Starten"
+        },
+        "en": {
+          "locale": "en",
+          "message": "Start"
+        }
+      },
+      "generated": [
+        "strings.de.translation",
+        "strings.en.translation"
+      ],
+      "import_error_count": 0
+    },
+    "comment_filled": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "translations": {
+        "de": {
+          "locale": "de",
+          "message": "Starten"
+        },
+        "en": {
+          "locale": "en",
+          "message": "Start"
+        }
+      },
+      "generated": [
+        "strings.de.translation",
+        "strings.en.translation"
+      ],
+      "import_error_count": 0
+    }
+  }
+}

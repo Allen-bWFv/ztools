@@ -12,3 +12,5 @@ Then run:
 The second command enables a test-only editor plugin that presses the sample and check buttons, verifies the findings, and exits. Look for Localization QA editor integration: passed. The test project must not already exist.
 
 The GitHub workflow downloads the official Linux build and verifies its SHA-256. The test harness is never copied into the distributed addon.
+
+For the separate engine-level CSV notes-column experiment, see the [five-case import lab](../godot-csv-import-lab/README.md).

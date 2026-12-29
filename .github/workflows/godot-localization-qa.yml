@@ -5,11 +5,13 @@ on:
     paths:
       - 'addons/easyfunny_localization_qa/**'
       - 'tools/godot-localization-qa/**'
+      - 'tools/godot-csv-import-lab/**'
       - '.github/workflows/godot-localization-qa.yml'
   pull_request:
     paths:
       - 'addons/easyfunny_localization_qa/**'
       - 'tools/godot-localization-qa/**'
+      - 'tools/godot-csv-import-lab/**'
       - '.github/workflows/godot-localization-qa.yml'
 
 permissions:
@@ -38,3 +40,10 @@ jobs:
           "$godot" --headless --editor --path "$RUNNER_TEMP/qa-project" --quit-after 600 2>&1 | tee "$RUNNER_TEMP/qa-editor.log"
           grep -q 'Localization QA editor integration: passed' "$RUNNER_TEMP/qa-editor.log"
           if grep -E 'SCRIPT ERROR|ERROR:|FAIL:' "$RUNNER_TEMP/qa-test.log" "$RUNNER_TEMP/qa-editor.log"; then exit 1; fi
+      - name: Reproduce the CSV import lab
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/godot-data" XDG_CONFIG_HOME="$RUNNER_TEMP/godot-config" XDG_CACHE_HOME="$RUNNER_TEMP/godot-cache"
+          godot="$RUNNER_TEMP/Godot_v4.6.3-stable_linux.x86_64"
+          python3 tools/godot-csv-import-lab/reproduce.py --godot "$godot" --output "$RUNNER_TEMP/import-lab" > "$RUNNER_TEMP/import-lab-report.json"
+          python3 tools/godot-csv-import-lab/verify_results.py "$RUNNER_TEMP/import-lab/results.json"
