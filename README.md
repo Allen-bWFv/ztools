@@ -1,3 +1,15 @@
+# Game localization tools
+
+Free browser tools for game developers
+
+- [CSV / JSON localization checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/) checks keys, placeholders and translation differences locally.
+- [Font glyph coverage](https://allen-bwfv.github.io/ztools/tools/game-font-coverage/) checks characters against font files in the browser.
+- [Godot localization QA plugin 1.0.1](https://github.com/Allen-bWFv/ztools/releases/tag/godot-localization-qa-v1.0.1) runs in the editor.
+- [Godot UI text audit 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/godot-ui-text-audit-v1.0.0) creates an offline review list from scenes and scripts.
+- [Godot CSV import guide and examples](https://easyfunny.fun/godot-csv-import-notes/) explains the tested import cases.
+
+The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these resources. Review the individual tool documentation for limitations and usage.
+
 # ZTools
 
 日常地理、开发和数据处理工具导航。[打开在线导航](https://allen-bwfv.github.io/ztools/)。
