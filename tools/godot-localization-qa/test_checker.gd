@@ -49,6 +49,14 @@ func _initialize() -> void:
 	check(not malformed.ok, "ragged CSV is rejected")
 	var repeated_header := Checker.read_table(fixture("header", "keys,en,EN\na,Hello,Bonjour\n"))
 	check(not repeated_header.ok, "duplicate headers are rejected")
+	var notes := Checker.read_table(fixture("notes", "keys,en,fr,notes\nshop,Item shop,Boutique,Menu heading\n"))
+	result = Checker.analyze(notes, 1)
+	check(result.ok and result.errors == 0 and result.warnings == 1
+		and result.findings[0].code == "unrecognized_header" and result.findings[0].row == 1
+		and result.findings[0].detail.contains("'notes'"), "unrecognized translator notes header is reported")
+	var comments := Checker.read_table(fixture("comments", "keys,?context,en,fr,_notes\nshop,menu,Item shop,Boutique,Menu heading\n"))
+	result = Checker.analyze(comments, 2)
+	check(result.ok and result.errors == 0 and result.warnings == 0, "comment and context headers are accepted")
 	var old_duplicate := Checker.read_table(fixture("old_duplicate", "keys,?context,en,fr\na,one,Hello,Bonjour\na,one,Hi,Salut\n"))
 	check(not Checker.analyze(current, 2, old_duplicate).ok, "ambiguous previous keys are rejected")
 	var old_missing := Checker.read_table(fixture("old_missing", "keys,?context,en,de\na,one,Hello,Hallo\n"))

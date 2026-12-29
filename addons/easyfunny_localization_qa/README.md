@@ -10,7 +10,7 @@ Choose a current CSV, optionally choose a previous CSV, select the source column
 
 ## Supported format
 
-The first column contains stable keys. Language columns use locale codes such as `en`, `fr`, and `zh_CN`. An optional `?context` column distinguishes repeated keys. The key column can also serve as the source language.
+The first column contains stable keys. Language columns use locale codes such as `en`, `fr`, and `zh_CN`. An optional `?context` column distinguishes repeated keys. The key column can also serve as the source language. The checker flags unrecognized column headers. Use names such as `_notes` for translator comments so Godot skips those columns during import. [Godot CSV format](https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_spreadsheets.html)
 
 ```csv
 keys,?context,en,fr

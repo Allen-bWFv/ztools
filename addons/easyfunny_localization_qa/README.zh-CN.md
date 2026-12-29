@@ -8,7 +8,7 @@
 
 ## 格式与范围
 
-第一列为稳定的翻译键。语言列使用 `en`、`fr`、`zh_CN` 等代码。可选的 `?context` 列用于区分相同键的不同上下文。源文也可以使用键列。
+第一列为稳定的翻译键。语言列使用 `en`、`fr`、`zh_CN` 等代码。可选的 `?context` 列用于区分相同键的不同上下文。源文也可以使用键列。译者备注列用以下划线开头的名称，如 `_notes`，供 Godot 在导入时跳过。检查器会提示无法识别的列名。[Godot CSV 格式说明](https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_spreadsheets.html)
 
 插件检查空键、重复键、空译文及常见花括号和 printf 占位符差异。提供上一版时，源文变化而译文保持不变会提示人工复核。
 

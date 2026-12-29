@@ -141,6 +141,13 @@ static func analyze(table: Dictionary, source: int, previous: Dictionary = {}) -
 		var bucket: Array = error_rows if severity == "error" else warning_rows
 		if bucket.size() < MAX_FINDINGS:
 			bucket.append({"severity": severity, "code": code, "key": key, "locale": locale, "row": row, "detail": detail})
+	for index in range(1, headers.size()):
+		var header: String = headers[index]
+		if index == context or languages.has(index) or header.begins_with("_"):
+			continue
+		warnings += 1
+		add.call("warning", "unrecognized_header", "", "", 1,
+			"Use a locale code for '%s', or prefix it with '_' if it contains comments." % header)
 	var counts := {}
 	for row in table.rows:
 		var cells: PackedStringArray = row.cells
