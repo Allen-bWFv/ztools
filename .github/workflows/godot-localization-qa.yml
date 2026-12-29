@@ -47,3 +47,11 @@ jobs:
           godot="$RUNNER_TEMP/Godot_v4.6.3-stable_linux.x86_64"
           python3 tools/godot-csv-import-lab/reproduce.py --godot "$godot" --output "$RUNNER_TEMP/import-lab" > "$RUNNER_TEMP/import-lab-report.json"
           python3 tools/godot-csv-import-lab/verify_results.py "$RUNNER_TEMP/import-lab/results.json"
+
+      - name: Reproduce plural and context lab
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/godot-data" XDG_CONFIG_HOME="$RUNNER_TEMP/godot-config" XDG_CACHE_HOME="$RUNNER_TEMP/godot-cache"
+          godot="$RUNNER_TEMP/Godot_v4.6.3-stable_linux.x86_64"
+          python3 tools/godot-csv-import-lab/plural/reproduce_plural.py --godot "$godot" --output "$RUNNER_TEMP/plural-lab" > "$RUNNER_TEMP/plural-report.json"
+          python3 tools/godot-csv-import-lab/plural/verify_plural.py "$RUNNER_TEMP/plural-lab/results.json"

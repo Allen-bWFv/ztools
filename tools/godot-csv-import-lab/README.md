@@ -37,3 +37,13 @@ The [Godot CSV documentation](https://docs.godotengine.org/en/stable/tutorials/i
 安装 Python 3 和 Godot 后运行上方命令。输出目录必须不存在。Windows 可使用 `py -3` 并传入 Godot 可执行文件的完整路径。检查生成的 `results.json` 和各项目的导入输出。
 
 [双语图文指南](https://easyfunny.fun/godot-csv-import-notes/#zh)提供修复步骤及离线插件入口。
+
+## Plural forms and contexts
+
+The [plural lab](plural/README.md) compares separate keys with ?plural,
+explicit rules and ?context. The pinned Godot 4.6.3 results cover English
+and Polish counts 0, 1, 2, 5, 12 and 22. The lab loads generated resources
+and checks runtime values.
+
+固定键的复数和上下文实测见 [plural 目录](plural/README.md)。
+[双语步骤](https://easyfunny.fun/godot-csv-import-notes/#plural-forms)包含结果表。

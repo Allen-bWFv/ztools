@@ -1,0 +1,129 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "variants": {
+    "separate_keys": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "result": {
+        "en": {
+          "door": "UI_OPEN",
+          "forms": {
+            "0": "ticket",
+            "1": "ticket",
+            "12": "ticket",
+            "2": "ticket",
+            "22": "ticket",
+            "5": "ticket"
+          },
+          "status": "UI_OPEN"
+        },
+        "pl": {
+          "door": "UI_OPEN",
+          "forms": {
+            "0": "bilet",
+            "1": "bilet",
+            "12": "bilet",
+            "2": "bilet",
+            "22": "bilet",
+            "5": "bilet"
+          },
+          "status": "UI_OPEN"
+        }
+      },
+      "import_errors": 0
+    },
+    "plural_column": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "result": {
+        "en": {
+          "door": "UI_OPEN",
+          "forms": {
+            "0": "tickets",
+            "1": "ticket",
+            "12": "tickets",
+            "2": "tickets",
+            "22": "tickets",
+            "5": "tickets"
+          },
+          "status": "UI_OPEN"
+        },
+        "pl": {
+          "door": "UI_OPEN",
+          "forms": {
+            "0": "biletów",
+            "1": "bilet",
+            "12": "biletów",
+            "2": "bilety",
+            "22": "bilety",
+            "5": "biletów"
+          },
+          "status": "UI_OPEN"
+        }
+      },
+      "import_errors": 0
+    },
+    "explicit_rules": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "result": {
+        "en": {
+          "door": "UI_OPEN",
+          "forms": {
+            "0": "tickets",
+            "1": "ticket",
+            "12": "tickets",
+            "2": "tickets",
+            "22": "tickets",
+            "5": "tickets"
+          },
+          "status": "UI_OPEN"
+        },
+        "pl": {
+          "door": "UI_OPEN",
+          "forms": {
+            "0": "biletów",
+            "1": "bilet",
+            "12": "biletów",
+            "2": "bilety",
+            "22": "bilety",
+            "5": "biletów"
+          },
+          "status": "UI_OPEN"
+        }
+      },
+      "import_errors": 0
+    },
+    "contexts": {
+      "import_exit": 0,
+      "run_exit": 0,
+      "result": {
+        "en": {
+          "door": "Open",
+          "forms": {
+            "0": "UI_TICKETS",
+            "1": "UI_TICKET",
+            "12": "UI_TICKETS",
+            "2": "UI_TICKETS",
+            "22": "UI_TICKETS",
+            "5": "UI_TICKETS"
+          },
+          "status": "Open"
+        },
+        "pl": {
+          "door": "Otwórz",
+          "forms": {
+            "0": "UI_TICKETS",
+            "1": "UI_TICKET",
+            "12": "UI_TICKETS",
+            "2": "UI_TICKETS",
+            "22": "UI_TICKETS",
+            "5": "UI_TICKETS"
+          },
+          "status": "Otwarty"
+        }
+      },
+      "import_errors": 0
+    }
+  }
+}
