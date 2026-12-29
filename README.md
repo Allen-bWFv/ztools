@@ -16,6 +16,10 @@ The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these r
 
 在本地预览导航时，可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
 
+## Creator sales CSV reconciliation
+
+Compare overlapping exports with [synthetic examples](examples/creator-csv-reconciliation/README.md). The [browser edition](https://easyfunny.fun/creator-csv-reconciler/?utm_source=ztools_creator_csv) processes up to two files locally. The separate offline edition is available by license inquiry.
+
 ## Godot 任务表检查器
 
 [离线任务表检查器](tools/godot-mission-catalog-check/README.md)检查 JSON 必填字段和重复 ID，附带示例及测试。独立工具采用 MIT 许可。
