@@ -16,6 +16,10 @@ The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these r
 
 在本地预览导航时，可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
 
+## Creator royalty splitting
+
+Allocate project proceeds by collaborator using the [local calculator](https://easyfunny.fun/creator-royalty-split/?utm_source=ztools_creator_royalty) and [synthetic CSV example](examples/creator-royalty-split/README.md).
+
 ## Creator sales CSV reconciliation
 
 Compare overlapping exports with [synthetic examples](examples/creator-csv-reconciliation/README.md). The [browser edition](https://easyfunny.fun/creator-csv-reconciler/?utm_source=ztools_creator_csv) processes up to two files locally. The separate offline edition is available by license inquiry.

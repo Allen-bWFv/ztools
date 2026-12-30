@@ -1,0 +1,6 @@
+project,currency,platform_net,extra_fees,collaborator,percent
+Moon Harbor,USD,120.00,3.50,Writer,40
+Moon Harbor,USD,120.00,3.50,Artist,60
+Paper Islands,USD,48.01,0,Writer,33.33
+Paper Islands,USD,48.01,0,Artist,33.33
+Paper Islands,USD,48.01,0,Composer,33.34
