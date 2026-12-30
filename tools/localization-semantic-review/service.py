@@ -12,6 +12,14 @@ TOKEN = re.compile(r'\{[A-Za-z_][\w.]*\}|%(?:\d+\$)?[sdif]')
 NUMBER = re.compile(r'(?<!\w)\d+(?:[.,]\d+)?(?!\w)')
 BUSY = threading.Lock()
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+# Keep translation text on loopback even when the environment defines a proxy.
+LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+
 
 def validate(data):
     if not isinstance(data, dict) or set(data) != {'pairs'}:
@@ -45,7 +53,7 @@ def analyze(pairs):
                           'truncate': False, 'options': {'num_thread': 1, 'num_ctx': 2048}}).encode()
     req = urllib.request.Request('http://127.0.0.1:11434/api/embed', data=payload,
                                  headers={'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=110) as response:
+    with LOCAL_HTTP.open(req, timeout=110) as response:
         vectors = json.load(response)['embeddings']
     if len(vectors) != len(texts):
         raise ValueError('invalid response')

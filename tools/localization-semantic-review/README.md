@@ -30,3 +30,12 @@ In the recorded run, 0 of 48 aligned rows received a cross-row hint. Of 48 delib
 ## License
 
 MIT for the code and sample in this directory. The model is distributed separately under its own terms.
+
+## Local batch release
+
+Download the [1.0.0 ZIP](https://github.com/Allen-bWFv/ztools/releases/tag/localization-semantic-review-v1.0.0).
+The package includes a batch CLI, tests, a synthetic sample and setup instructions.
+Run `python batch_review.py sample.csv --structure-only` for offline structural
+checks. With local Ollama and the model available, omit the flag for semantic
+hints within groups of up to eight rows. Cross-group swaps are not checked.
+Input files remain unchanged. See PACKAGE-README.md for limits and privacy.

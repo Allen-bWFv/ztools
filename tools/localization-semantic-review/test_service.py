@@ -4,6 +4,9 @@ import service
 
 
 class Tests(unittest.TestCase):
+    def test_local_client_refuses_redirects(self):
+        self.assertIsNone(service.NoRedirect().redirect_request(None, None, 302, '', {}, 'https://example.com'))
+
     def test_validation(self):
         valid = {'pairs': [{'source': 'Open', 'target': '打开'}]}
         self.assertEqual(len(service.validate(valid)), 1)
@@ -21,7 +24,7 @@ class Tests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self, *args): pass
         vectors = [[1, 0], [0, 1], [0, 1], [1, 0]]
-        with patch.object(service.urllib.request, 'urlopen', return_value=Response()), \
+        with patch.object(service.LOCAL_HTTP, 'open', return_value=Response()), \
              patch.object(service.json, 'load', return_value={'embeddings': vectors}):
             result = service.analyze(pairs)['results']
         self.assertEqual(result[0]['reasons'], ['placeholder_difference', 'number_difference', 'possible_row_mixup'])
@@ -32,7 +35,7 @@ class Tests(unittest.TestCase):
         class Response:
             def __enter__(self): return self
             def __exit__(self, *args): pass
-        with patch.object(service.urllib.request, 'urlopen', return_value=Response()), \
+        with patch.object(service.LOCAL_HTTP, 'open', return_value=Response()), \
              patch.object(service.json, 'load', return_value={'embeddings': [[1, 0], [0, 1]]}):
             self.assertEqual(service.analyze([{'source': 'a', 'target': 'b'}])['results'][0]['reasons'], [])
 

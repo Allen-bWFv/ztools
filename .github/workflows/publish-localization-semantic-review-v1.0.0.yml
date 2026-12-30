@@ -1,0 +1,32 @@
+name: Publish localization semantic review
+on:
+  push:
+    tags: [localization-semantic-review-v1.0.0]
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Allen-bWFv/ztools'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify and package
+        run: |
+          set -euo pipefail
+          cd tools/localization-semantic-review
+          python3 -B -m unittest discover -p 'test_*.py' -v
+          python3 -B package.py "$RUNNER_TEMP/localization-semantic-review-1.0.0.zip"
+          cd "$RUNNER_TEMP"
+          sha256sum localization-semantic-review-1.0.0.zip > localization-semantic-review-1.0.0.zip.sha256
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Allen-bWFv/ztools
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release create "$GITHUB_REF_NAME" localization-semantic-review-1.0.0.zip localization-semantic-review-1.0.0.zip.sha256 --verify-tag --title 'Localization Semantic Review 1.0.0' --notes-file "$GITHUB_WORKSPACE/tools/localization-semantic-review/release-1.0.0.md"
