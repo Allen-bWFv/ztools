@@ -66,6 +66,23 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
 <div id="results" hidden><div id="summary"></div><div id="table"></div>
 <button id="export" type="button" data-en="Export allocation CSV" data-zh="导出分账 CSV">Export allocation CSV</button></div>
 </section>
+<section class="panel" id="worked-example" aria-labelledby="worked-title">
+<h2 id="worked-title" data-en="Worked example: a refund and a new split" data-zh="分账算例：退款与比例变更">Worked example: a refund and a new split</h2>
+<p data-en="These fictional records match the Load synthetic example button. Moon Harbor receives USD 100.01 in January and records a USD 10.00 refund that month. Its January agreement assigns 60% to the writer and 40% to the artist. In February the agreement changes to 50% each." data-zh="以下虚构记录与“载入虚构示例”一致。Moon Harbor 一月收到 100.01 美元，同月记录退款 10.00 美元。一月约定作者占 60%、画师占 40%。二月起双方各占 50%。">These fictional records match the Load synthetic example button. Moon Harbor receives USD 100.01 in January and records a USD 10.00 refund that month. Its January agreement assigns 60% to the writer and 40% to the artist. In February the agreement changes to 50% each.</p>
+<div class="table-wrap"><table>
+<caption data-en="Expected allocations from the example" data-zh="示例的预期分账">Expected allocations from the example</caption>
+<thead><tr><th scope="col" data-en="Month" data-zh="月份">Month</th><th scope="col" data-en="Project" data-zh="项目">Project</th><th scope="col" data-en="Currency" data-zh="币种">Currency</th><th scope="col" data-en="Collaborator" data-zh="合作者">Collaborator</th><th scope="col" data-en="Allocation" data-zh="分配金额">Allocation</th></tr></thead>
+<tbody>
+<tr><td>2026-01</td><td>Moon Harbor</td><td>USD</td><td data-en="Writer" data-zh="作者">Writer</td><td>54.01</td></tr>
+<tr><td>2026-01</td><td>Moon Harbor</td><td>USD</td><td data-en="Artist" data-zh="画师">Artist</td><td>36.00</td></tr>
+<tr><td>2026-02</td><td>Moon Harbor</td><td>USD</td><td data-en="Writer" data-zh="作者">Writer</td><td>40.00</td></tr>
+<tr><td>2026-02</td><td>Moon Harbor</td><td>USD</td><td data-en="Artist" data-zh="画师">Artist</td><td>40.00</td></tr>
+<tr><td>2026-02</td><td>Paper Islands</td><td>EUR</td><td data-en="Composer" data-zh="作曲者">Composer</td><td>20.00</td></tr>
+</tbody></table></div>
+<p data-en="January totals USD 90.01. The extra cent goes to the writer after rounding, so the allocations still add up to 90.01. Paper Islands uses a separate EUR agreement. No exchange rate is applied." data-zh="一月净额为 90.01 美元。按分币舍入后，余下的一分分给作者，分配合计仍为 90.01。Paper Islands 使用独立的欧元约定，不进行汇率转换。">January totals USD 90.01. The extra cent goes to the writer after rounding, so the allocations still add up to 90.01. Paper Islands uses a separate EUR agreement. No exchange rate is applied.</p>
+<p data-en="If a refund arrives in a later month, the tool uses that later month's agreement. Review the contract manually if the refund must use the original sale's rate." data-zh="如果退款在之后的月份入账，工具使用入账月份的约定。若合同要求按原销售比例退款，请人工核对。">If a refund arrives in a later month, the tool uses that later month's agreement. Review the contract manually if the refund must use the original sale's rate.</p>
+</section>
+
 <p class="muted" data-en="This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money." data-zh="本工具不验证付款、不判断税务或合同义务、不兑换币种，也不转账。">This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money.</p>
 </main>
 <footer><a href="https://easyfunny.fun/creator-royalty-split/">Project split</a><a href="https://easyfunny.fun/privacy-policy.html">Privacy</a></footer>
