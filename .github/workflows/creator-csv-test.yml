@@ -18,7 +18,7 @@ jobs:
       matrix:
         node: [18, 24]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba80525da76410c181273ba90b1b
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9f5ce
         with:
           node-version: ${{ matrix.node }}
