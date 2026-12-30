@@ -11,4 +11,4 @@
 
 检查脚本验证字体链是否能提供指定字符。它不能证明浏览器渲染、排版或导出打包正确。
 
-[双语排查说明](https://easyfunny.fun/game-font-coverage/#web-font-title) · [Godot 官方字体文档](https://docs.godotengine.org/en/stable/tutorials/ui/gui_using_fonts.html)
+[双语排查说明](https://easyfunny.fun/game-font-coverage/?utm_source=ztools_font_fallback#web-font-title) · [Godot 官方字体文档](https://docs.godotengine.org/en/stable/tutorials/ui/gui_using_fonts.html)

@@ -4,7 +4,7 @@ Free browser tools for game developers
 
 - [CSV / JSON localization checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/) checks keys, placeholders and translation differences locally.
 - [Font glyph coverage](https://allen-bwfv.github.io/ztools/tools/game-font-coverage/) checks characters against font files in the browser.
-- [Godot Web font fallback demo](examples/godot-web-font-fallback/README.md) compares explicit font chains with a runnable scene and headless checks.
+- [Godot Web font fallback demo](examples/godot-web-font-fallback/README.md) ([guide](https://easyfunny.fun/game-font-coverage/?utm_source=ztools_font_fallback#web-font-title)) compares explicit font chains with a runnable scene and headless checks.
 - [Godot localization QA plugin 1.0.1](https://github.com/Allen-bWFv/ztools/releases/tag/godot-localization-qa-v1.0.1) runs in the editor.
 - [Godot UI text audit 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/godot-ui-text-audit-v1.0.0) creates an offline review list from scenes and scripts.
 - [Godot CSV import guide and examples](https://easyfunny.fun/godot-csv-import-notes/) explains the tested import cases.
