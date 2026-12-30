@@ -9,8 +9,8 @@
   <meta name="description" content="Check Godot and Unity translation tables for missing keys, empty translations, broken tags and mismatched placeholders. CSV and flat JSON files stay in your browser.">
   <link rel="canonical" href="https://easyfunny.fun/game-localization-checker/">
   <link rel="stylesheet" href="./style.css">
-  <script defer src="./engine.js?v=20261225-bbcode"></script>
-  <script defer src="./app.js?v=20261225-bbcode"></script>
+  <script defer src="./engine.js?v=20261230-renpy"></script>
+  <script defer src="./app.js?v=20261230-renpy"></script>
 </head>
 <body>
   <header class="site-header"><div class="shell header-inner">
@@ -60,6 +60,7 @@
       </div>
       <fieldset class="options"><legend data-i18n="options">Check options</legend>
         <label><input id="unchanged" type="checkbox" checked><span data-i18n="unchangedOption">Flag text identical to the source as a review warning</span></label>
+        <label><input id="renpy" type="checkbox"><span data-i18n="renpyOption">Ren’Py mode for [name] and simple expressions. Complex expressions and text tags need manual review.</span></label>
         <label><input id="double" type="checkbox"><span data-i18n="doubleOption">Treat {{name}} as a placeholder</span></label>
       </fieldset>
       <div class="run-row"><button id="run" class="primary" type="button" data-i18n="run">Check translations</button><span id="status" role="status" aria-live="polite"></span></div>

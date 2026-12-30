@@ -1,0 +1,13 @@
+{
+  "format": "csv",
+  "file": "renpy-repaired.csv",
+  "key": "key",
+  "source": "en",
+  "targets": [
+    "zh-CN"
+  ],
+  "options": {
+    "unchanged": false,
+    "renpy": true
+  }
+}

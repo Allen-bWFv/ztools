@@ -16,7 +16,7 @@ function hash(value) { return crypto.createHash('sha256').update(JSON.stringify(
 function run(configFile) {
   const root = path.dirname(path.resolve(configFile)), cfg = readJSON(configFile);
   if (!cfg || !['csv','json'].includes(cfg.format)) throw Error('format must be csv or json');
-  const options = { unchanged: cfg.options?.unchanged !== false, doubleBraces: !!cfg.options?.doubleBraces };
+  const options = { unchanged: cfg.options?.unchanged !== false, doubleBraces: !!cfg.options?.doubleBraces, ...(cfg.options?.renpy === true ? { renpy:true } : {}) };
   let source, targets, schema, previous;
   if (cfg.format === 'csv') {
     if (typeof cfg.file !== 'string' || typeof cfg.key !== 'string' || typeof cfg.source !== 'string' ||

@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const words = {
     en: {
-      guide:'Workflow guide',home:'Home',toolName:'Localization checker',localBadge:'LOCAL BROWSER TOOL',title:'Game Localization Checker',
+      reviewNextTitle:'Optional project review',reviewNextHelp:'For a reviewed report and one recheck, see the pilot scope and sample. Reference price US$29 for one export, up to 2,000 keys and two target languages. Scope and payment terms are agreed separately.',reviewNextLink:'View scope and request a review →',guide:'Workflow guide',home:'Home',toolName:'Localization checker',localBadge:'LOCAL BROWSER TOOL',title:'Game Localization Checker',
       lead:'Compare translation tables before importing them into your game. Find missing keys, placeholder mismatches and broken rich-text tags.',
       pill1:'CSV & flat JSON',pill2:'Multiple locales',pill3:'Files stay on this device',step1:'STEP 01',inputTitle:'Choose your input',
       clear:'Clear all',csvTab:'CSV table',jsonTab:'Two JSON files',csvHelp:'Use a table with a key column and one column per language. Choose the columns after reading the table.',
@@ -14,7 +14,7 @@
       preview:'First rows',jsonHelp:'Compare two flat JSON objects with string values. Nested objects and arrays are not supported.',
       chooseSource:'Choose source JSON',chooseTarget:'Choose target JSON',dropHint:'or drop a file here',sourceText:'Source JSON',targetText:'Target JSON',
       jsonSample:'Load JSON sample',localeName:'Target language label',options:'Check options',unchangedOption:'Flag text identical to the source as a review warning',
-      doubleOption:'Treat {{name}} as a placeholder',run:'Check translations',step2:'STEP 02',resultsTitle:'Review findings',export:'Download CSV report',
+      renpyOption:'Ren’Py mode for [name] and simple expressions. Complex expressions and text tags need manual review.',doubleOption:'Treat {{name}} as a placeholder (outside Ren’Py mode)',run:'Check translations',step2:'STEP 02',resultsTitle:'Review findings',export:'Download CSV report',
       errors:'Errors',warnings:'Warnings',findings:'Findings',filter:'Show',all:'All findings',search:'Search key or language',severity:'Severity',
       key:'Key',languageCol:'Language',line:'Line',issue:'Issue',prev:'Previous',next:'Next',howTitle:'What the checker looks for',
       check1:'Table integrity',desc1:'Missing, extra and duplicate keys, empty translations and whitespace around keys.',
@@ -31,12 +31,12 @@
       missing_key:'Key is missing from the target.',extra_key:'Key is not in the source.',empty_value:'Translation is empty.',
       source_empty:'Source text is empty. Review the reference.',unchanged:'Text matches the source. This may be intentional.',
       placeholders:'Placeholder counts or types differ.',broken_tags:'Unbalanced or incorrectly nested supported tags.',
-      rich_tags:'Supported rich-text tags differ.',rich_identity:'TextMesh Pro sprite or link identifiers differ. Check whether this is intentional.',manual_format:'Plural, select or mixed printf formatting needs manual review.',
+      rich_tags:'Supported rich-text tags differ.',rich_identity:'TextMesh Pro sprite or link identifiers differ. Check whether this is intentional.',manual_format:'Complex or mixed formatting needs manual review.',manual_renpy_tags:'Ren’Py text tags need manual review.',
       source_changed:'Source changed while the translation stayed the same. Review the translation.',previousSource:'Previous source',currentSource:'Current source',
       missing:'Missing',extra:'Extra',reportName:'localization-check-report.csv'
     },
     zh: {
-      guide:'工作流程指南',home:'首页',toolName:'本地化检查器',localBadge:'浏览器本地工具',title:'游戏本地化检查器',
+      reviewNextTitle:'可选项目复核',reviewNextHelp:'如需带说明的报告和一次复检，可查看试点范围与样例。参考价为 29 美元，适用于一份导出表、最多 2,000 个键和两种目标语言。范围及付款方式需另行确认。',reviewNextLink:'查看范围并申请复核 →',guide:'工作流程指南',home:'首页',toolName:'本地化检查器',localBadge:'浏览器本地工具',title:'游戏本地化检查器',
       lead:'在导入游戏前比较翻译表，找出缺失键、占位符不一致和损坏的富文本标签。',
       pill1:'CSV 与扁平 JSON',pill2:'多语言',pill3:'文件仅留在本机',step1:'步骤 01',inputTitle:'选择输入',
       clear:'全部清除',csvTab:'CSV 表格',jsonTab:'两个 JSON 文件',csvHelp:'使用包含键列和各语言列的表格，读取后选择对应列。',
@@ -47,7 +47,7 @@
       preview:'前几行',jsonHelp:'比较两个值为字符串的扁平 JSON 对象。暂不支持嵌套对象和数组。',
       chooseSource:'选择源 JSON',chooseTarget:'选择目标 JSON',dropHint:'或将文件拖到这里',sourceText:'源 JSON',targetText:'目标 JSON',
       jsonSample:'加载 JSON 示例',localeName:'目标语言名称',options:'检查选项',unchangedOption:'将与源文本相同的内容标为待复核',
-      doubleOption:'将 {{name}} 视为占位符',run:'检查翻译',step2:'步骤 02',resultsTitle:'检查结果',export:'下载 CSV 报告',
+      renpyOption:'Ren’Py 模式，检查 [name] 等简单表达式。复杂表达式和文本标签需手动复核。',doubleOption:'将 {{name}} 视为占位符（非 Ren’Py 模式）',run:'检查翻译',step2:'步骤 02',resultsTitle:'检查结果',export:'下载 CSV 报告',
       errors:'错误',warnings:'警告',findings:'问题数',filter:'显示',all:'全部问题',search:'搜索键或语言',severity:'级别',
       key:'键',languageCol:'语言',line:'行号',issue:'问题',prev:'上一页',next:'下一页',howTitle:'检查内容',
       check1:'表格完整性',desc1:'缺失、多余、重复的键，空翻译和键两端的空白。',
@@ -64,7 +64,7 @@
       missing_key:'目标中缺少此键。',extra_key:'源表中没有此键。',empty_value:'翻译为空。',
       source_empty:'源文本为空，请检查参考文本。',unchanged:'与源文本相同，可能是有意保留。',
       placeholders:'占位符数量或类型不一致。',broken_tags:'支持的标签未闭合或嵌套不正确。',
-      rich_tags:'支持的富文本标签不一致。',rich_identity:'TextMesh Pro 图标或链接标识不同，请确认是否有意修改。',manual_format:'复数、选择或混合 printf 格式需要手工复核。',
+      rich_tags:'支持的富文本标签不一致。',rich_identity:'TextMesh Pro 图标或链接标识不同，请确认是否有意修改。',manual_format:'复杂或混合格式需要手工复核。',manual_renpy_tags:'Ren’Py 文本标签需要手工复核。',
       source_changed:'源文已修改但译文未变，请复核译文。',previousSource:'上一版源文',currentSource:'当前源文',
       missing:'缺少',extra:'多出',reportName:'localization-check-report.csv'
     }
@@ -244,7 +244,7 @@
     invalidate();let input;
     try {input=state.mode==='csv'?csvInput():jsonInput();}catch(error){technicalError(error);return;}
     if(!input)return;
-    input.options={unchanged:$('unchanged').checked,doubleBraces:$('double').checked,previous:input.previous};
+    input.options={renpy:$('renpy').checked,unchanged:$('unchanged').checked,doubleBraces:$('double').checked,previous:input.previous};
     delete input.previous;
     status('checking');
     function finish(result) {
@@ -257,7 +257,7 @@
       setTimeout(()=>{try{finish(LocCheck.analyze(input.source,input.targets,input.options));}catch(_){status('workerError',true);}},0);
     }
     try {
-      const worker=new Worker('./worker.js?v=20261225-bbcode');state.worker=worker;
+      const worker=new Worker('./worker.js?v=20261230-renpy');state.worker=worker;
       worker.onmessage=e=>{if(e.data.result)finish(e.data.result);else{stopWorker();status('workerError',true,e.data.error);}};
       worker.onerror=e=>{e.preventDefault();fallback();};worker.postMessage(input);
     } catch(_){fallback();}
@@ -272,6 +272,7 @@
           (name===null?'':' name='+JSON.stringify(name))+(index===null?'':' index='+index)+'>';
       } catch (_) { return value; }
     }
+    if(parts[0]==='renpy')return '['+value.slice(6)+']';
     if(parts[0]==='brace')return '{'+parts[1]+'}';
     if(parts[0]==='double')return '{{'+parts[1]+'}}';
     if(parts[0]==='py')return '%('+parts[1]+')'+parts[2];

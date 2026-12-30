@@ -1,4 +1,4 @@
-importScripts('./engine.js?v=20261225-bbcode');
+importScripts('./engine.js?v=20261230-renpy');
 self.onmessage = function (event) {
   try {
     const x = event.data;

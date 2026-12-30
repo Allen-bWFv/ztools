@@ -4,6 +4,12 @@ Run a local structural check on game translation exports. The optional GitHub Ac
 
 Try the [browser version on GitHub Pages](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/). Files are processed locally in the browser. Run `node sync-web.cjs` after changing the CLI engine, then run the tests to verify both copies match.
 
+## Ren’Py interpolation
+
+For simple Ren’Py variables, enable the browser option or set `"options": {"renpy": true}` in the CLI project. The checker compares names, attributes, numeric indexes, conversion flags and format specs. It never evaluates Python. Complex expressions and Ren’Py text tags require manual review. Other placeholder formats are not checked in this mode.
+
+Run `node check.cjs check examples/renpy-project.json examples/renpy-baseline.json` to see two new errors, then use `examples/renpy-repaired.json` to verify the fixes. The sample baseline is from the repaired file.
+
 ## Try the examples
 
 Node.js 18 or newer is required for the CLI. The GitHub Action uses Node.js 24. From this directory:

@@ -39,3 +39,7 @@ CSV 项目可选填 `previousFile` 对比上一版。两版需使用相同且唯
 工作流输出只包含数量，详细问题请在本地检查。该步骤拒绝工作区以外的路径。TextMesh Pro 图标和链接标识变化会提示复核。工具无法判断译文质量、复数语义或游戏内排版，相关问题仍需人工核对。
 
 更多说明见 [英文文档](README.md)。需要定制报告与复检配置可查看 [EasyFunny 检查服务](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_ci&lang=zh#zh)，服务需先商定范围和价格。
+
+## Ren’Py 变量检查
+
+浏览器中勾选 Ren’Py 模式，或在 CLI 项目的 options 中设置 `"renpy": true`。检查简单变量、属性、数字下标、转换标志和格式。复杂表达式与文本标签需手工复核，工具不会执行 Python。此模式不检查其他占位符格式。

@@ -140,6 +140,38 @@
     if (!rows.length) throw new Error('JSON object is empty');
     return rows;
   }
+  // Inspect a conservative subset of Ren'Py interpolation without evaluating Python.
+  function renpyTokens(value) {
+    const list = []; let manual = false;
+    for (let i = 0; i < value.length; i++) {
+      if (value[i] !== '[') continue;
+      if (value[i + 1] === '[') { i++; continue; }
+      const start = i; let depth = 1, quote = '';
+      for (i++; i < value.length && depth; i++) {
+        const ch = value[i];
+        if (quote) {
+          if (ch === '\\') i++;
+          else if (ch === quote) quote = '';
+        } else if (ch === "'" || ch === '"') quote = ch;
+        else if (ch === '[') depth++;
+        else if (ch === ']') depth--;
+      }
+      if (depth) { manual = true; break; }
+      const raw = value.slice(start + 1, i - 1);
+      const m = raw.match(/^([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[\d+\])*)((?:![srtqifcul]+)*)(?::([^{}\[\]\r\n]*))?$/);
+      if (!m) manual = true;
+      else list.push('renpy:' + raw);
+      i--;
+    }
+    return { list: list.sort(), manual, mixed: false };
+  }
+  function hasRenpyTextTags(value) {
+    for (let i = 0; i < value.length; i++) {
+      if (value.startsWith('{{', i)) { i++; continue; }
+      if (value[i] === '{' && /^\{\/?[A-Za-z_][\w]*(?:=[^{}\r\n]*)?\}/.test(value.slice(i))) return true;
+    }
+    return false;
+  }
   function tokens(value, doubleBraces) {
     const named = [], formats = []; let position = 0, explicit = false, implicit = false;
     let manual = /\{\s*\w+\s*,\s*(?:plural|select|selectordinal)\s*,|:\s*plural\s*:/i.test(value);
@@ -192,12 +224,13 @@
     if (!Object.keys(attrs).length) return null;
     return 'sprite:' + JSON.stringify([attrs.asset ?? null, attrs.name ?? null, attrs.index ?? null]);
   }
-  function tags(value) {
+  function tags(value, options = {}) {
     const entries = [], identities = [], stack = []; let broken = false;
     const re = /<\/?[A-Za-z][\w-]*[^<>]*>|\[\/?[A-Za-z][\w-]*(?:=[^\]\n]*)?\]/g;
     for (const m of value.matchAll(re)) {
       const raw = m[0], kind = raw[0] === '<' ? 'angle' : 'square';
       // An escaped opening bracket is literal text, as in [[B] in libGDX.
+      if (kind === 'square' && options.renpy) continue;
       if (kind === 'square') {
         let preceding = 0;
         for (let i = m.index - 1; i >= 0 && value[i] === '['; i--) preceding++;
@@ -280,13 +313,16 @@
             { previousSource: preview(before.value), currentSource: preview(row.value) });
         if (options.unchanged !== false && row.value === other.value && /[\p{L}]/u.test(row.value))
           issue('warning', 'unchanged', key, target.name, other.line);
-        const a = tokens(row.value, !!options.doubleBraces), b = tokens(other.value, !!options.doubleBraces);
+        const scan = value => options.renpy ? renpyTokens(value) : tokens(value, !!options.doubleBraces);
+        const a = scan(row.value), b = scan(other.value);
+        if (options.renpy && (hasRenpyTextTags(row.value) || hasRenpyTextTags(other.value)))
+          issue('warning', 'manual_renpy_tags', key, target.name, other.line);
         if (a.manual || b.manual || a.mixed || b.mixed) issue('warning', 'manual_format', key, target.name, other.line);
         else {
           const d = difference(a.list, b.list);
           if (d.missing.length || d.extra.length) issue('error', 'placeholders', key, target.name, other.line, d);
         }
-        const at = tags(row.value), bt = tags(other.value);
+        const at = tags(row.value, options), bt = tags(other.value, options);
         if (at.broken || bt.broken) issue('error', 'broken_tags', key, target.name, other.line);
         else {
           const d = difference(at.list, bt.list);
@@ -307,5 +343,5 @@
     if (/^[\s\u0000-\u001f]*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
-  return { parseCSV, csvRows, previousCSV, parseJSON, analyze, csvCell, detectDelimiter, tokens, tags };
+  return { parseCSV, csvRows, previousCSV, parseJSON, analyze, csvCell, detectDelimiter, tokens, tags, renpyTokens };
 });

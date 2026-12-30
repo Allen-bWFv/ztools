@@ -1,0 +1,4 @@
+key,en,zh-CN
+hello,Hello [player.name!q],你好 [player.name!q]
+score,Score [points:.2f],得分 [points:.2f]
+text,{b}Welcome{/b},{b}欢迎{/b}

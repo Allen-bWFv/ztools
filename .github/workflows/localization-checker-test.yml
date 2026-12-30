@@ -34,6 +34,17 @@ jobs:
           NEW_ERRORS: ${{ steps.gate.outputs['new-errors'] }}
           RESOLVED: ${{ steps.gate.outputs['resolved-errors'] }}
         run: test "$NEW_ERRORS" = 0 && test "$RESOLVED" = 5
+      - name: Check the repaired RenPy example
+        id: renpy
+        uses: ./tools/game-localization-checker
+        with:
+          config: tools/game-localization-checker/examples/renpy-repaired.json
+          baseline: tools/game-localization-checker/examples/renpy-baseline.json
+      - name: Verify the RenPy action result
+        env:
+          NEW_ERRORS: ${{ steps.renpy.outputs['new-errors'] }}
+          WARNINGS: ${{ steps.renpy.outputs.warnings }}
+        run: test "$NEW_ERRORS" = 0 && test "$WARNINGS" = 1
       - name: Test the documented pinned action
         id: pinned
         uses: Allen-bWFv/ztools/tools/game-localization-checker@b14b39ed9901bc27cbc3e8469f05fba8f70fa818
