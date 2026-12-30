@@ -1,0 +1,81 @@
+(function () {
+  'use strict';
+  const core=MonthlySplit, $=id=>document.getElementById(id);
+  const demo='date,project,currency,amount_delivered\n2026-01-04,Moon Harbor,USD,100.01\n2026-01-20,Moon Harbor,USD,-10.00\n2026-02-07,Moon Harbor,USD,80.00\n2026-02-10,Paper Islands,EUR,20.00\n';
+  const agreement='project,effective_month,collaborator,percent\nMoon Harbor,2026-01,Writer,60\nMoon Harbor,2026-01,Artist,40\nMoon Harbor,2026-02,Writer,50\nMoon Harbor,2026-02,Artist,50\nPaper Islands,2026-01,Composer,100\n';
+  let sales=null, results=null, zh=false;
+  const names=['date','project','currency','amount'];
+  const labels={date:['Date','日期'],project:['Project','项目'],currency:['Currency','币种'],amount:['Signed net amount','带符号的净额']};
+  const aliases={date:['date','created_at','purchase_date','month'],project:['project','project_title','game','title'],
+    currency:['currency','currency_code'],amount:['amount_delivered','net','net_amount','amount']};
+  const t=(en,cn)=>zh?cn:en;
+  function invalidate() { results=null; $('results').hidden=true; $('status').textContent=''; }
+  function mapping(reset=false) {
+    const previous=Object.fromEntries(names.map(k=>[k,reset?undefined:$('map-'+k)?.value]));
+    const box=$('mapping'); box.replaceChildren();
+    if (!sales) return;
+    for (const k of names) {
+      const label=document.createElement('label'), select=document.createElement('select');
+      label.append(t(...labels[k])); select.id='map-'+k;
+      const empty=document.createElement('option'); empty.value=''; empty.textContent=t('Choose column','选择列'); select.append(empty);
+      sales.headers.forEach((h,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=h;select.append(o);});
+      const i=sales.headers.findIndex(h=>aliases[k].includes(h.toLowerCase()));
+      select.value=previous[k]!==undefined?previous[k]:i<0?'':String(i);
+      select.addEventListener('change',invalidate); label.append(select); box.append(label);
+    }
+  }
+  function load(text, name) {
+    const parsed=core.csv(text); sales=parsed; invalidate(); mapping(true);
+    $('source').textContent=name+' · '+sales.rows.length+' '+t('rows loaded. Verify column mapping.','行已载入，请核对列映射。');
+  }
+  function download(text, name) {
+    const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function draw(groups) {
+    const summary=$('summary'), target=$('table'); summary.replaceChildren();target.replaceChildren();
+    const table=document.createElement('table'), head=document.createElement('tr');
+    const headings=t(['Month','Project','Currency','Net','Rule','Collaborator','Allocation'],['月份','项目','币种','净额','生效月份','合作者','分配额']);
+    for (const h of headings) {const th=document.createElement('th'); th.textContent=h; th.scope='col';head.append(th);}
+    const thead=document.createElement('thead');thead.append(head);table.append(thead);
+    const body=document.createElement('tbody');table.append(body);
+    let count=0;
+    for (const g of groups) for (const p of g.parts) {
+      count++; if (count>200) continue;
+      const tr=document.createElement('tr');
+      for (const v of [g.period,g.project,g.currency,core.money(g.total),g.effective,p.name,core.money(p.amount)]) {
+        const td=document.createElement('td');td.textContent=v;tr.append(td);
+      }
+      body.append(tr);
+    }
+    const wrap=document.createElement('div');wrap.className='table-wrap';wrap.append(table);target.append(wrap);
+    summary.textContent=t(count+' allocation rows. Preview shows up to 200; export includes all.',count+' 行分账结果。预览最多显示 200 行，导出包含全部。');
+    $('results').hidden=false;
+  }
+  $('sales').addEventListener('change',async e=>{
+    const f=e.target.files[0]; if (!f) return;
+    try {
+      if (f.size>1000000) throw Error('CSV exceeds 1 MB.');
+      load(await f.text(),t('Sales CSV','销售 CSV'));
+    } catch (err) {sales=null;invalidate();mapping();$('source').textContent=err.message;}
+    finally {e.target.value='';}
+  });
+  $('sample').addEventListener('click',()=>{load(demo,t('Synthetic example','虚构示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  for (const id of ['rules','from','to']) $(id).addEventListener('input',invalidate);
+  $('template').addEventListener('click',()=>download(agreement,'creator-agreements-example.csv'));
+  $('calculate').addEventListener('click',()=>{
+    try {
+      invalidate(); if (!sales) throw Error('Load a sales CSV first.');
+      const map=Object.fromEntries(names.map(k=>{const v=$('map-'+k).value;return [k,v===''?-1:Number(v)];}));
+      results=core.calculate(sales,map,$('rules').value,$('from').value,$('to').value);
+      draw(results); $('status').textContent=t('Calculated. Review before exporting.','已计算，请核对后导出。');
+    } catch (err) {$('status').textContent=err.message;}
+  });
+  $('export').addEventListener('click',()=>{if(results)download(core.exportCSV(results),'monthly-creator-split.csv');});
+  $('language').addEventListener('click',()=>{
+    zh=!zh;document.documentElement.lang=zh?'zh-CN':'en';$('language').textContent=zh?'English':'简体中文';
+    for(const n of document.querySelectorAll('[data-en][data-zh]')) n.textContent=zh?n.dataset.zh:n.dataset.en;
+    mapping();if(results)draw(results);
+  });
+})();

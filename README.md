@@ -33,6 +33,8 @@ The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these r
 
 Allocate project proceeds by collaborator using the [local calculator](https://easyfunny.fun/creator-royalty-split/?utm_source=ztools_creator_royalty) and [synthetic CSV example](examples/creator-royalty-split/README.md).
 
+[Monthly creator split](tools/creator-monthly-split/README.md) applies dated agreements to signed sales and refunds. The [offline browser tool](https://allen-bwfv.github.io/ztools/tools/creator-monthly-split/) exports a monthly allocation CSV.
+
 [Offline creator settlement workbook](examples/creator-royalty-split/creator-settlement-template.xlsx) includes sales deductions, cost reimbursement and prior payments for one project and currency.
 
 ## Creator sales CSV reconciliation

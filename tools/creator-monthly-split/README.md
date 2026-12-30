@@ -1,0 +1,9 @@
+# Monthly creator revenue split
+
+Open [the browser tool](https://allen-bwfv.github.io/ztools/tools/creator-monthly-split/) or download `index.html` and open it offline. Sales and agreement data stay in the browser.
+
+Load a CSV with date, project, currency and signed net amount columns. Choose the matching columns explicitly. Enter a complete set of collaborators for each project and effective month in the agreement CSV. Each set must sum to 100%. The latest applicable agreement is used for each month.
+
+Refunds are counted in the month recorded and may need manual review if the contract requires the original sale's rate. Dates use the written ISO month without timezone conversion. Duplicate transactions are not removed. Separate currencies are never converted. No payment is sent.
+
+The example uses synthetic records. Run `node src/monthly-core.test.cjs` for calculation tests. Run `python build.py` to regenerate the self-contained HTML from `src/`.

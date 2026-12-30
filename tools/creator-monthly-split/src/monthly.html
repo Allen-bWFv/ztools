@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Creator Revenue Split · Historical Rates | EasyFunny</title>
+<meta name="description" content="Calculate monthly collaborator allocations from a sales CSV and dated split agreements. Review refunds, currency totals and export locally.">
+<link rel="canonical" href="https://easyfunny.fun/creator-royalty-split/monthly.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="monthly.css">
+<script defer src="monthly-core.js"></script>
+<script defer src="monthly-ui.js"></script>
+</head>
+<body>
+<header><a href="/">EasyFunny</a><a href="/creator-royalty-split/">Project split</a><button id="language" type="button">简体中文</button></header>
+<main>
+<p class="eyebrow" data-en="Creator tools · Local calculation" data-zh="创作者工具 · 本地计算">Creator tools · Local calculation</p>
+<h1 data-en="Monthly creator revenue split" data-zh="创作者月度分账">Monthly creator revenue split</h1>
+<p class="lead" data-en="Allocate monthly proceeds using the agreement in effect for each project and month." data-zh="按项目和月份适用的约定比例分配款项。">Allocate monthly proceeds using the agreement in effect for each project and month.</p>
+<section class="panel">
+<h2 data-en="1. Load sales" data-zh="1. 导入销售记录">1. Load sales</h2>
+<p data-en="Use a CSV with one row per transaction or non-overlapping statement line. Map the date, project, currency and signed net amount. Enter refunds as negative amounts. Files remain in this tab." data-zh="CSV 每行应为一笔交易或互不重叠的结算记录。选择日期、项目、币种和带符号的净额列。退款填写负数。文件仅在当前页面处理。">Use a CSV with one row per transaction or non-overlapping statement line. Map the date, project, currency and signed net amount. Enter refunds as negative amounts. Files remain in this tab.</p>
+<div class="actions">
+<label class="file"><span data-en="Open sales CSV" data-zh="打开销售 CSV">Open sales CSV</span><input id="sales" type="file" accept=".csv,text/csv"></label>
+<button id="sample" type="button" data-en="Load synthetic example" data-zh="载入虚构示例">Load synthetic example</button>
+</div>
+<p id="source" role="status"></p>
+<div id="mapping" class="fields"></div>
+<p class="muted" data-en="Dates use the month written in the ISO date, without timezone conversion. Confirm the platform’s date and net-amount columns before calculating. Duplicate transactions are not removed." data-zh="按 ISO 日期中写明的月份分组，不转换时区。计算前请核对平台日期和净额列。工具不会自动去重。">Dates use the month written in the ISO date, without timezone conversion. Confirm the platform’s date and net-amount columns before calculating. Duplicate transactions are not removed.</p>
+<div class="fields"><label><span data-en="From month (optional)" data-zh="起始月份（选填）">From month (optional)</span><input id="from" type="month"></label>
+<label><span data-en="Through month (optional)" data-zh="结束月份（选填）">Through month (optional)</span><input id="to" type="month"></label></div>
+</section>
+<section class="panel">
+<h2 data-en="2. Enter dated agreements" data-zh="2. 填写分账约定">2. Enter dated agreements</h2>
+<p data-en="Each project and effective month needs a complete set of collaborators totaling 100%. A rule applies until the next effective month. Project names must match the sales CSV exactly." data-zh="每个项目在每个生效月份须列出完整合作者，比例合计 100%。新约定从生效月份起替换旧约定。项目名须与销售 CSV 完全一致。">Each project and effective month needs a complete set of collaborators totaling 100%. A rule applies until the next effective month. Project names must match the sales CSV exactly.</p>
+<label><span data-en="Agreement CSV" data-zh="约定 CSV">Agreement CSV</span><textarea id="rules" rows="8" spellcheck="false" placeholder="project,effective_month,collaborator,percent"></textarea></label>
+<div class="actions"><button id="template" type="button" data-en="Download agreement example" data-zh="下载约定示例">Download agreement example</button></div>
+</section>
+<section class="panel">
+<h2 data-en="3. Review allocations" data-zh="3. 核对分账">3. Review allocations</h2>
+<p data-en="Monthly net amounts, including negative totals, are allocated using that month’s rule. A refund is assigned to its recorded month. Review your agreement if refunds must follow the original sale’s rate." data-zh="按当月约定分配净额，包括负数总额。退款按记录月份处理。若约定要求按原销售比例退款，请另行核对。">Monthly net amounts, including negative totals, are allocated using that month’s rule. A refund is assigned to its recorded month. Review your agreement if refunds must follow the original sale’s rate.</p>
+<button class="primary" id="calculate" type="button" data-en="Calculate monthly split" data-zh="计算月度分账">Calculate monthly split</button>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="results" hidden><div id="summary"></div><div id="table"></div>
+<button id="export" type="button" data-en="Export allocation CSV" data-zh="导出分账 CSV">Export allocation CSV</button></div>
+</section>
+<p class="muted" data-en="This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money." data-zh="本工具不验证付款、不判断税务或合同义务、不兑换币种，也不转账。">This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money.</p>
+</main>
+<footer><a href="/creator-royalty-split/">Project split</a><a href="/privacy-policy.html">Privacy</a></footer>
+</body>
+</html>
