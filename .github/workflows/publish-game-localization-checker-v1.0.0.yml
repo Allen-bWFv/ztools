@@ -1,0 +1,36 @@
+name: Publish Game Localization Checker 1.0.0
+
+on:
+  push:
+    tags:
+      - game-localization-checker-v1.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'Allen-bWFv/ztools'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify and package
+        run: |
+          set -euo pipefail
+          python3 tools/game-localization-checker/test_package.py
+          zip="$RUNNER_TEMP/game-localization-checker-1.0.0.zip"
+          python3 tools/game-localization-checker/package.py "$zip"
+          cd "$RUNNER_TEMP"
+          sha256sum game-localization-checker-1.0.0.zip > game-localization-checker-1.0.0.zip.sha256
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/game-localization-checker-1.0.0.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" --verify-tag --title "Game Localization Checker 1.0.0" --notes-file tools/game-localization-checker/release-1.0.0.md

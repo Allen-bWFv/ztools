@@ -23,6 +23,8 @@ jobs:
           node-version: 24
       - name: Run unit tests
         run: node --test tools/game-localization-checker/*.test.cjs
+      - name: Verify the offline bundle
+        run: python3 tools/game-localization-checker/test_package.py
       - name: Run the action on the repaired example
         id: gate
         uses: ./tools/game-localization-checker
