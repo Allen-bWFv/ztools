@@ -7,3 +7,5 @@ Open the [Creator CSV Reconciler](https://easyfunny.fun/creator-csv-reconciler/?
 The repeated A102 record is held for review. If it represents the same sale, choose **Keep first record**. The resulting summary contains USD 20.00 gross and USD 17.70 net, plus EUR 20.00 gross and EUR 18.00 net. Currency totals are separate.
 
 The tool reports the values supplied in the files. It does not verify a bank payout or determine tax obligations. Avoid posting real exports in issues or messages.
+
+For a local command-line walkthrough, see [the CLI](../../tools/creator-csv-reconciler/README.md).

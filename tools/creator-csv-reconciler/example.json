@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "sample-1.csv",
+      "source": "Store A",
+      "map": {"id":"id","gross":"gross","net":"net","currency":"currency","kind":"type","date":"date"}
+    },
+    {
+      "path": "sample-2.csv",
+      "source": "Store A",
+      "map": {"id":"id","gross":"gross","net":"net","currency":"currency","kind":"type","date":"date"}
+    }
+  ]
+}

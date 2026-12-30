@@ -1,0 +1,25 @@
+name: Test creator CSV reconciler
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/creator-csv-reconciler/**'
+      - '.github/workflows/creator-csv-test.yml'
+  pull_request:
+    paths:
+      - 'tools/creator-csv-reconciler/**'
+      - '.github/workflows/creator-csv-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba80525da76410c181273ba90b1b
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9f5ce
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test tools/creator-csv-reconciler/*.test.cjs

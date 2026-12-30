@@ -33,6 +33,8 @@ Allocate project proceeds by collaborator using the [local calculator](https://e
 
 ## Creator sales CSV reconciliation
 
+[Local CLI and synthetic fixtures](tools/creator-csv-reconciler/README.md) support one or two exports with explicit overlap review.
+
 Compare overlapping exports with [synthetic examples](examples/creator-csv-reconciliation/README.md). The [browser edition](https://easyfunny.fun/creator-csv-reconciler/?utm_source=ztools_creator_csv) processes up to two files locally. The separate offline edition is available by license inquiry.
 
 ## Godot 任务表检查器
