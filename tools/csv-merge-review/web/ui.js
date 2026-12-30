@@ -1,10 +1,10 @@
 (function () {
   'use strict';
   const el=id=>document.getElementById(id), C=CsvReview;
-  let files=null,result=null,choices=new Map(),page=0,revision=0;
+  let files=null,result=null,choices=new Map(),specific=new Map(),page=0,revision=0;
   const pageSize=15;
   function resetReview() {
-    result=null; choices=new Map(); page=0;
+    result=null; choices=new Map(); specific=new Map(); page=0;
     el('review-panel').hidden=true; el('download').disabled=true;
     el('error').textContent=''; el('export-status').textContent='';
   }
@@ -82,12 +82,42 @@
       showRows();
       const field=document.createElement('label'), select=document.createElement('select');
       field.append(document.createTextNode('Keep'),select);
-      for(const [value,text] of [['','Choose a rule'],['first','First row'],['last','Last row'],['all','All rows']]) {
+      for(const [value,text] of [['','Choose a rule'],['first','First row'],['last','Last row'],['all','All rows'],['specific','Specific row']]) {
         const option=document.createElement('option'); option.value=value; option.textContent=text; select.append(option);
       }
-      select.value=choices.get(g.key)||'';
-      select.onchange=()=>{if(select.value) choices.set(g.key,select.value); else choices.delete(g.key);update();};
-      section.append(field); container.append(section);
+      const rowField=document.createElement('label'), input=document.createElement('input'), preview=document.createElement('pre');
+      rowField.append(document.createTextNode('Row number within this group'),input);
+      input.type='number'; input.min='1'; input.max=String(g.records.length); input.step='1';
+      input.value=specific.get(g.key)||''; input.required=true;
+      preview.setAttribute('aria-live','polite');
+      function showSpecific() {
+        const raw=input.value, n=Number(raw);
+        const valid=/^[1-9]\d*$/.test(raw)&&Number.isSafeInteger(n)&&n<=g.records.length;
+        if(valid) {
+          choices.set(g.key,'row:'+n);
+          const r=g.records[n-1];
+          preview.textContent=r.source+' record '+r.number+'\n'+result.headers.map((h,i)=>h+': '+r.values[i]).join('\n');
+        } else {
+          choices.delete(g.key);
+          preview.textContent='Enter a whole row number from 1 to '+g.records.length+'.';
+        }
+        update();
+      }
+      function toggleSpecific() {
+        const active=select.value==='specific';
+        rowField.hidden=preview.hidden=!active;
+        if(active) showSpecific();
+      }
+      select.value=specific.has(g.key)?'specific':(choices.get(g.key)||'');
+      select.onchange=()=>{
+        if(select.value==='specific') {specific.set(g.key,input.value); toggleSpecific(); return;}
+        specific.delete(g.key); input.value='';
+        if(select.value) choices.set(g.key,select.value); else choices.delete(g.key);
+        toggleSpecific(); update();
+      };
+      input.oninput=()=>{specific.set(g.key,input.value); showSpecific();};
+      toggleSpecific();
+      section.append(field,rowField,preview); container.append(section);
     });
     el('pages').hidden=total<=pageSize;
     el('page-label').textContent='Page '+(page+1)+' of '+Math.max(1,Math.ceil(total/pageSize));
@@ -106,7 +136,7 @@
   el('apply').onclick=()=>{
     const choice=el('bulk-choice').value;
     if(!result||!choice) return;
-    result.duplicates.forEach(g=>choices.set(g.key,choice)); renderGroups();update();
+    result.duplicates.forEach(g=>choices.set(g.key,choice)); specific.clear(); renderGroups();update();
   };
   el('prev').onclick=()=>{if(page>0){page--;renderGroups();}};
   el('next').onclick=()=>{if(result&&(page+1)*pageSize<result.duplicates.length){page++;renderGroups();}};

@@ -65,6 +65,11 @@
       if (choice === 'first') rows.push(g.records[0].values);
       else if (choice === 'last') rows.push(g.records[g.records.length-1].values);
       else if (choice === 'all') { for (const r of g.records) rows.push(r.values); }
+      else if (typeof choice === 'string' && /^row:[1-9]\d*$/.test(choice)) {
+        const index=Number(choice.slice(4))-1;
+        if (!Number.isSafeInteger(index) || index>=g.records.length) throw Error('Choose a row within the repeated group.');
+        rows.push(g.records[index].values);
+      }
       else throw Error('Resolve every repeated key before exporting.');
     }
     return rows;

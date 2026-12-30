@@ -34,6 +34,14 @@ test('keep all and first preserve repeated rows in source order',()=>{
   assert.deepEqual(C.resolve(m,new Map([[key,'all']])),[['x','one'],['x','two'],['x','three']]);
   assert.deepEqual(C.resolve(m,new Map([[key,'first']])),[['x','one']]);
 });
+test('a specific row can be kept and invalid positions are rejected',()=>{
+  const a=C.parse('id,v\nx,one\nx,two'); const b=C.parse('id,v\nx,three');
+  const m=C.merge(a,b,['id']), key=m.duplicates[0].key;
+  assert.deepEqual(C.resolve(m,new Map([[key,'row:2']])),[['x','two']]);
+  assert.deepEqual(C.resolve(m,new Map([[key,'row:3']])),[['x','three']]);
+  for(const choice of ['row:0','row:4','row:-1','row:1.5','row:02','row:99999999999999999999'])
+    assert.throws(()=>C.resolve(m,new Map([[key,choice]])));
+});
 test('formula protection and CSV quoting are explicit',()=>{
   assert.equal(C.serialize(['id','v'],[['001','=1+1'],['002','-12'],['003','a,b']],true),
     "id,v\r\n001,'=1+1\r\n002,'-12\r\n003,\"a,b\"\r\n");

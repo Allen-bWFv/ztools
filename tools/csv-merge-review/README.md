@@ -1,6 +1,6 @@
 # CSV merge and duplicate review
 
-[Open the browser tool](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/web/). Select two UTF-8 CSV files and one or more shared key columns. Review repeated keys and keep the first, last or all rows before exporting. Files stay in the browser.
+[Open the browser tool](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/web/). Select two UTF-8 CSV files and one or more shared key columns. Review repeated keys and keep the first, last, all or a specific row before exporting. Files stay in the browser.
 
 Choose **Load synthetic example**, then **Review merged rows** to try it without your own data. A repeated key can represent a legitimate separate event. Review the underlying records before choosing a rule.
 
