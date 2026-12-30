@@ -297,6 +297,7 @@
   }
   function renderResults() {
     const r=state.result;if(!r)return;
+    $('review-next').hidden=r.total===0;
     $('stat-errors').textContent=r.errors.toLocaleString();$('stat-warnings').textContent=r.warnings.toLocaleString();
     $('stat-total').textContent=r.total.toLocaleString();$('limit-note').hidden=!r.truncated;$('limit-note').textContent=t('truncated');
     const list=filtered(), pages=Math.max(1,Math.ceil(list.length/100));state.page=Math.min(state.page,pages-1);

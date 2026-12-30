@@ -6,3 +6,5 @@
 @media(max-width:720px){.shell{width:min(100% - 24px,1100px)}.hero{grid-template-columns:1fr;padding:24px 20px}.hero-art{display:none}.header-inner{min-height:57px}.header-actions{gap:9px}.header-actions a{font-size:.8rem}.quiet{padding:6px 10px;min-height:35px}.fields,.json-grid,.explain-grid{grid-template-columns:1fr}.stats>div{padding:9px}.stats b{font-size:1.55rem}.workspace,.explain{padding:17px}.findings-table{min-width:650px}.filter-row{align-items:stretch}.filter-row label,.filter-row input,.filter-row select{width:100%}.breadcrumb{margin:13px 0 9px}.section-head{align-items:flex-start}}
 .feedback-link{margin-top:12px!important}.feedback-link a{font-weight:650}
 @media(prefers-reduced-motion:no-preference){button,a,.drop{transition:background-color .15s,border-color .15s,color .15s}}
+
+.review-next{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.review-next h3{margin:0 0 6px}.review-next p{margin:0 0 10px;color:var(--muted)}.review-next-links{display:flex;gap:14px;flex-wrap:wrap}.review-next-links a{font-weight:650}
