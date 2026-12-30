@@ -9,3 +9,7 @@ Refunds are counted in the month recorded and may need manual review if the cont
 The example uses synthetic records. Run `node src/monthly-core.test.cjs` for calculation tests. Run `python build.py` to regenerate the self-contained HTML from `src/`.
 
 [Optional paid setup inquiry](https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry) is a US$29 pilot reference for one project and one CSV format. Scope and payment require separate confirmation. No files are uploaded by this tool.
+
+## Offline release
+
+Extract the release ZIP and open `index.html`. Use `examples/sales.csv` and paste `examples/agreements.csv` into the agreement editor. `examples/expected.md` lists the expected allocations. Developers can verify the example with `node examples/check.cjs` and run the calculation tests with `node src/monthly-core.test.cjs`.
