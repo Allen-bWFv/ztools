@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7f7fb" />
+    <meta name="description" content="Estimate your itch.io game earnings after revenue share and payment processing fees, or calculate a list price for your target net per sale." />
+
+<meta property="og:title" content="itch.io Fee &amp; Revenue Calculator | Net Price Solver" />
+
+<meta property="og:url" content="https://easyfunny.fun/itchio-revenue-calculator/" />
+
+<title>itch.io Fee &amp; Revenue Calculator | Net Price Solver</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #20243a;
+        --muted: #61677d;
+        --paper: #f7f7fb;
+        --card: #fff;
+        --line: #e4e6ef;
+        --accent: #5b4be0;
+        --accent-dark: #4939c6;
+        --accent-soft: #f0efff;
+        --positive: #126b52;
+        --error: #a83232;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 85% 0, #eeedff 0, transparent 34rem),
+          var(--paper);
+        color: var(--ink);
+        font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      a { color: var(--accent-dark); }
+      a:focus-visible, button:focus-visible, input:focus-visible {
+        outline: 3px solid #9c92ff;
+        outline-offset: 3px;
+      }
+      .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+      .site-header { border-bottom: 1px solid rgba(32,36,58,.1); }
+      .header-inner {
+        min-height: 72px; display: flex; justify-content: space-between; align-items: center;
+        gap: 20px;
+      }
+      .brand { color: var(--ink); font-weight: 800; text-decoration: none; letter-spacing: -.03em; }
+      .brand span { color: var(--accent); }
+      .top-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+      .top-nav a { color: var(--muted); font-size: .94rem; text-decoration: none; }
+      .top-nav a:hover { color: var(--accent-dark); }
+      main { padding: 66px 0 80px; }
+      .hero { max-width: 760px; margin-bottom: 34px; }
+      .eyebrow {
+        margin: 0 0 12px; color: var(--accent-dark); font-size: .75rem;
+        font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 720px; margin-bottom: 16px; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.04; letter-spacing: -.055em; }
+      .hero-copy { max-width: 700px; color: var(--muted); font-size: 1.08rem; }
+      .beta-note {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 11px;
+        border: 1px solid #d8d5ff; border-radius: 999px; background: rgba(255,255,255,.7);
+        color: #5045be; font-size: .8rem; font-weight: 700;
+      }
+      .tool-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(320px,.85fr); gap: 22px; align-items: start; }
+      .card {
+        border: 1px solid var(--line); border-radius: 20px; background: var(--card);
+        box-shadow: 0 16px 44px rgba(40,42,81,.07);
+      }
+      .input-card { padding: clamp(22px, 4vw, 34px); }
+      .card-heading { margin-bottom: 24px; }
+      h2 { margin-bottom: 7px; font-size: 1.35rem; letter-spacing: -.025em; }
+      .card-heading p, .field-help { color: var(--muted); font-size: .91rem; }
+      .fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 19px 16px; }
+      .field { min-width: 0; }
+      .field label { display: block; margin-bottom: 7px; font-size: .91rem; font-weight: 750; }
+      .input-wrap { position: relative; }
+      .input-wrap input {
+        display: block; width: 100%; min-height: 50px; padding: 12px 42px 12px 14px;
+        border: 1px solid #d7d9e5; border-radius: 10px; background: #fff; color: var(--ink);
+        font: inherit; font-variant-numeric: tabular-nums;
+      }
+      .input-wrap input:hover { border-color: #a9a6ce; }
+      .input-wrap input:focus { border-color: var(--accent); outline: 3px solid #eeecff; }
+      .unit { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+      .field-help { min-height: 1.35em; margin: 6px 0 0; font-size: .78rem; }
+      .privacy-note { margin: 23px 0 0; color: var(--muted); font-size: .83rem; }
+      .privacy-note strong { color: var(--ink); }
+      .result-card { position: sticky; top: 18px; overflow: hidden; }
+      .result-top { padding: 28px 28px 24px; background: linear-gradient(135deg, #5143d5, #765bea); color: #fff; }
+      .result-top .eyebrow { color: #e5e1ff; }
+      .result-top h2 { margin-bottom: 4px; font-size: 1.15rem; }
+      .big-number { margin: 5px 0 3px; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .result-caption { margin: 0; color: #eeeaff; font-size: .9rem; }
+      .result-content { padding: 22px 28px 27px; }
+      .result-list { display: grid; gap: 12px; margin: 0; }
+      .result-row { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; color: var(--muted); }
+      .result-row strong { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+      .result-row.total { margin-top: 4px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 800; }
+      .result-row.total strong { color: var(--positive); font-size: 1.12rem; }
+      .result-error { min-height: 1.5em; margin: 13px 0 0; color: var(--error); font-size: .85rem; }
+      .target-box { margin-top: 25px; padding: 18px; border: 1px solid #dfdcff; border-radius: 14px; background: var(--accent-soft); }
+      .target-box h3 { margin-bottom: 7px; font-size: .98rem; }
+      .target-box p { margin-bottom: 0; color: var(--muted); font-size: .86rem; }
+      .target-answer { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; color: var(--ink); font-weight: 800; }
+      .target-answer strong { color: var(--accent-dark); font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+      .below-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; margin-top: 24px; }
+      .info-card { padding: 25px 27px; }
+      .info-card p:last-child, .info-card ul:last-child { margin-bottom: 0; }
+      .info-card p, .info-card li { color: var(--muted); }
+      .info-card ul { padding-left: 21px; }
+      .formula {
+        display: block; overflow-wrap: anywhere; margin: 15px 0; padding: 13px 15px;
+        border: 1px solid var(--line); border-radius: 10px; background: #fafaff;
+        color: #3d3d68; font: .9rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      .source-note { padding-left: 14px; border-left: 3px solid #dbd7ff; }
+      .source-note a { font-weight: 700; }
+      footer { padding: 24px 0 34px; border-top: 1px solid rgba(32,36,58,.1); color: var(--muted); font-size: .86rem; }
+      footer .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      footer a { color: var(--muted); }
+      @media (max-width: 760px) {
+        main { padding-top: 48px; }
+        .tool-grid, .below-grid { grid-template-columns: 1fr; }
+        .result-card { position: static; }
+      }
+      @media (max-width: 500px) {
+        .shell { width: min(100% - 28px, 1120px); }
+        .header-inner { min-height: 64px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 3px; padding: 12px 0; }
+        .top-nav { gap: 17px; }
+        main { padding: 39px 0 56px; }
+        .fields { grid-template-columns: 1fr; gap: 13px; }
+        .field-help { min-height: 0; }
+        .input-card { padding: 20px; }
+        .result-top { padding: 23px 21px 20px; }
+        .result-content { padding: 19px 21px 22px; }
+        .info-card { padding: 21px; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .card { animation: rise-in .35s ease-out both; }
+        .result-card { animation-delay: .06s; }
+        @keyframes rise-in { from { opacity: .4; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+      }
+
+      .compare-card { margin: 20px 0; padding: 22px; }
+      .compare-inputs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 16px 0; }
+      .compare-inputs input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+      .compare-table-wrap { overflow-x: auto; }
+      .compare-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; text-align: right; }
+      .compare-table th, .compare-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      .compare-table th:first-child, .compare-table td:first-child { text-align: left; }
+      .compare-export { margin-top: 14px; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+      .compare-export:disabled { opacity: .55; cursor: not-allowed; }
+      @media (max-width: 480px) { .compare-inputs { grid-template-columns: 1fr; } .compare-card { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+  <div class="shell header-inner"><span class="brand">Easy<span>Funny</span> / Price Planner</span>
+  <a href="https://easyfunny.fun/itchio-revenue-calculator/?utm_source=ztools_itchio_price" rel="noopener noreferrer" target="_blank">Open online version</a></div>
+</header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Free creator tool · USD estimates</p>
+        <h1 id="page-title">itch.io Revenue Calculator</h1>
+        <p class="hero-copy">Estimate what you keep from a sale after your chosen itch.io revenue share and typical payment processing fees. Set a net target to find the lowest list price that reaches it.</p>
+        <span class="beta-note">Unofficial estimate · Fee assumptions are editable</span>
+      </section>
+
+      <section class="tool-grid" aria-label="Revenue calculator">
+        <div class="card input-card">
+          <div class="card-heading">
+            <h2>Your sale assumptions</h2>
+            <p>Change any value to update both estimates instantly.</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="list-price">List price per sale</label>
+              <div class="input-wrap"><input id="list-price" name="list-price" type="text" inputmode="decimal" value="10.00" autocomplete="off" aria-describedby="price-help"><span class="unit">USD</span></div>
+              <p class="field-help" id="price-help">Your game's price before fees.</p>
+            </div>
+            <div class="field">
+              <label for="share-rate">itch.io revenue share</label>
+              <div class="input-wrap"><input id="share-rate" name="share-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="10"><span class="unit">%</span></div>
+              <p class="field-help">Your chosen share to itch.io.</p>
+            </div>
+            <div class="field">
+              <label for="processor-rate">Processor percentage fee</label>
+              <div class="input-wrap"><input id="processor-rate" name="processor-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2.9"><span class="unit">%</span></div>
+              <p class="field-help">Typical estimate; varies by payment method.</p>
+            </div>
+            <div class="field">
+              <label for="fixed-fee">Processor fixed fee per sale</label>
+              <div class="input-wrap"><input id="fixed-fee" name="fixed-fee" type="text" inputmode="decimal" value="0.30" autocomplete="off"><span class="unit">USD</span></div>
+              <p class="field-help">Applied once to every transaction.</p>
+            </div>
+            <div class="field">
+              <label for="sale-count">Number of sales</label>
+              <div class="input-wrap"><input id="sale-count" name="sale-count" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="unit">sales</span></div>
+              <p class="field-help">For the total estimate below.</p>
+            </div>
+            <div class="field">
+              <label for="target-net">Target net per sale</label>
+              <div class="input-wrap"><input id="target-net" name="target-net" type="text" inputmode="decimal" value="8.41" autocomplete="off"><span class="unit">USD</span></div>
+              <p class="field-help">The amount you want to keep from each sale.</p>
+            </div>
+          </div>
+          <p class="privacy-note"><strong>No account needed.</strong> This offline file calculates locally and does not submit or save your values.</p>
+        </div>
+
+        <aside class="card result-card" aria-labelledby="estimate-heading">
+          <div class="result-top">
+            <p class="eyebrow">Your estimate</p>
+            <h2 id="estimate-heading">Net per sale</h2>
+            <p class="big-number" id="net-per-sale" aria-live="polite" aria-atomic="true">$8.41</p>
+            <p class="result-caption">estimated after the fees below</p>
+          </div>
+          <div class="result-content">
+            <dl class="result-list">
+              <div class="result-row"><dt>List price</dt><dd><strong id="gross-per-sale">$10.00</strong></dd></div>
+              <div class="result-row"><dt>itch.io share</dt><dd><strong id="share-amount">−$1.00</strong></dd></div>
+              <div class="result-row"><dt>Processor percentage</dt><dd><strong id="processor-percentage-amount">−$0.29</strong></dd></div>
+              <div class="result-row"><dt>Processor fixed fee</dt><dd><strong id="fixed-fee-amount">−$0.30</strong></dd></div>
+              <div class="result-row"><dt>Sales counted</dt><dd><strong id="sales-summary">1</strong></dd></div>
+              <div class="result-row total"><dt>Estimated total net</dt><dd><strong id="total-net">$8.41</strong></dd></div>
+            </dl>
+            <p class="result-error" id="estimate-error" role="status" aria-live="polite"></p>
+            <section class="target-box" aria-labelledby="target-heading">
+              <h3 id="target-heading">Price to reach your target</h3>
+              <p>Lowest list price estimate, rounded up to a whole cent.</p>
+              <div class="target-answer"><span id="target-price">List price</span><strong id="target-price-value" aria-live="polite" aria-atomic="true">$10.00</strong></div>
+              <p id="target-net-summary">Estimated net at that price: $8.41</p>
+              <p class="result-error" id="target-error" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card compare-card" aria-labelledby="compare-heading">
+        <p class="eyebrow">Price planning</p>
+        <h2 id="compare-heading">Compare three list prices</h2>
+        <p>Use the fee rates and sales count above to compare up to three prices side by side. Each row is an independent scenario.</p>
+        <div class="compare-inputs">
+          <label for="compare-price-1">Price A (USD)<input id="compare-price-1" inputmode="decimal" value="5.00" autocomplete="off"></label>
+          <label for="compare-price-2">Price B (USD)<input id="compare-price-2" inputmode="decimal" value="10.00" autocomplete="off"></label>
+          <label for="compare-price-3">Price C (USD)<input id="compare-price-3" inputmode="decimal" value="15.00" autocomplete="off"></label>
+        </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <caption>Estimated USD proceeds by price</caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">List price</th><th scope="col">Fees / sale</th><th scope="col">Net / sale</th><th scope="col">Total net</th></tr></thead>
+            <tbody id="compare-rows"></tbody>
+          </table>
+        </div>
+        <p id="compare-error" class="result-error" role="status" aria-live="polite"></p>
+        <button id="compare-export" class="compare-export" type="button">Download comparison CSV</button>
+        <p class="source-note">The comparison is calculated in your browser. The CSV contains only the prices, fee assumptions and estimates you entered.</p>
+      </section>
+
+      <section class="below-grid" aria-label="Calculator details">
+        <article class="card info-card">
+          <p class="eyebrow">How it works</p>
+          <h2>Estimate each fee, then add up your sales</h2>
+          <code class="formula">Net per sale = price − share fee − processor % fee − fixed fee</code>
+          <p>Percentage fees are rounded to the nearest cent per sale. The fixed processor fee is applied to every sale before the total is calculated.</p>
+          <p>The price solver searches for the lowest whole-cent list price whose estimated net meets your target.</p>
+        </article>
+        <article class="card info-card">
+          <p class="eyebrow">Assumptions &amp; source</p>
+          <h2>Use this as a planning estimate</h2>
+          <p>The defaults use a 10% itch.io share and an example processing fee of 2.9% plus $0.30. You can edit all of them to match your situation.</p>
+          <p class="source-note">itch.io says the final amount can vary and is calculated when a payout is requested. Read the <a href="https://itch.io/docs/creators/payments" target="_blank" rel="noopener noreferrer">official payment documentation</a>.</p>
+          <p>Taxes, refunds, chargebacks, currency conversion, bundle splits, withholding, transfer fees and later payout adjustments are not included. This is not a payout statement or tax advice.</p>
+          <p class="source-note">This calculator estimates prices and fees; it does not reconcile account balances. For the difference between CSV delivered amounts and Pending Balance, read <a href="https://easyfunny.fun/itchio-pending-balance/">our itch.io balance guide</a>.</p>
+          <p class="source-note">Already have a purchase export? Use the <a href="https://easyfunny.fun/itchio-payout-csv-checker/">free browser-only CSV checker</a> to summarize supported columns by currency. Your file is not uploaded, and the checker does not predict your final payout.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer><div class="shell footer-inner">
+  <span>EasyFunny · Offline price planner</span>
+  <span>Estimates only. Check current platform and processor terms before pricing.</span>
+</div></footer>
+
+    <script type="module">
+      const MAX_SAFE_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
+
+function requireSafeInteger(value, label, minimum = 0) {
+  if (!Number.isSafeInteger(value) || value < minimum) {
+    throw new RangeError(label + " must be a safe whole number of cents.");
+  }
+  return value;
+}
+
+function decimalRational(value, label) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 100) {
+    throw new RangeError(label + " must be a number from 0 to 100.");
+  }
+
+  const match = String(value).toLowerCase().match(/^(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/);
+  if (!match) throw new RangeError(label + " is not a valid percentage.");
+
+  const fraction = match[2] ?? "";
+  const exponent = Number(match[3] ?? 0);
+  let numerator = BigInt(match[1] + fraction);
+  const decimalPlaces = fraction.length - exponent;
+  let denominator = 1n;
+
+  if (decimalPlaces > 0) {
+    denominator = 10n ** BigInt(decimalPlaces);
+  } else if (decimalPlaces < 0) {
+    numerator *= 10n ** BigInt(-decimalPlaces);
+  }
+
+  return { numerator, denominator };
+}
+
+function checkedRates(sharePercent, processorPercent) {
+  const share = decimalRational(sharePercent, "Revenue share");
+  const processor = decimalRational(processorPercent, "Processor fee");
+  return { share, processor };
+}
+
+function requirePositiveMargin(share, processor) {
+  const combinedNumerator =
+    share.numerator * processor.denominator +
+    processor.numerator * share.denominator;
+  const marginDenominator = 100n * share.denominator * processor.denominator;
+  const marginNumerator = marginDenominator - combinedNumerator;
+
+  if (marginNumerator <= 0n) {
+    throw new RangeError("Revenue share plus processor fee must be below 100%.");
+  }
+  return { marginNumerator, marginDenominator };
+}
+
+function roundedPercentageFee(cents, percent) {
+  const numerator = BigInt(cents) * percent.numerator;
+  const denominator = percent.denominator * 100n;
+  return (numerator * 2n + denominator) / (2n * denominator);
+}
+
+function toSafeNumber(value, label) {
+  if (value > MAX_SAFE_BIGINT || value < -MAX_SAFE_BIGINT) {
+    throw new RangeError(label + " is outside the safe calculator range.");
+  }
+  return Number(value);
+}
+
+function netAtPrice(priceCents, fixedFeeCents, share, processor) {
+  const gross = BigInt(priceCents);
+  const shareCents = roundedPercentageFee(priceCents, share);
+  const processorCents = roundedPercentageFee(priceCents, processor);
+  return gross - shareCents - processorCents - BigInt(fixedFeeCents);
+}
+
+// Sum floor((a * i + b) / modulus) for i = 0 .. count - 1.
+// All inputs are non-negative, so Euclidean reduction keeps this logarithmic.
+function floorSum(count, modulus, a, b) {
+  let sum = 0n;
+  while (true) {
+    if (a >= modulus) {
+      sum += (count - 1n) * count * (a / modulus) / 2n;
+      a %= modulus;
+    }
+    if (b >= modulus) {
+      sum += count * (b / modulus);
+      b %= modulus;
+    }
+    const maxValue = a * count + b;
+    if (maxValue < modulus) return sum;
+    count = maxValue / modulus;
+    b = maxValue % modulus;
+    [modulus, a] = [a, modulus];
+  }
+}
+
+function sumRoundedFeesBefore(count, percent) {
+  const denominator = percent.denominator * 100n;
+  return floorSum(count, 2n * denominator, 2n * percent.numerator, denominator);
+}
+
+function countQualifyingPrices(first, last, target, fixed, share, processor) {
+  const count = last - first + 1n;
+  const sumPrices = (first + last) * count / 2n;
+  const shareFees = sumRoundedFeesBefore(last + 1n, share) - sumRoundedFeesBefore(first, share);
+  const processorFees = sumRoundedFeesBefore(last + 1n, processor) - sumRoundedFeesBefore(first, processor);
+  const sumNets = sumPrices - shareFees - processorFees - count * fixed;
+  // In this interval the unrounded net is in (target - 1, target].
+  // Each rounded net is therefore either target - 1 or target, so its
+  // excess over target - 1 counts exactly the qualifying prices.
+  return sumNets - count * (target - 1n);
+}
+
+function calculateEstimate({
+  priceCents,
+  sharePercent,
+  processorPercent,
+  fixedFeeCents,
+  sales,
+}) {
+  requireSafeInteger(priceCents, "List price");
+  requireSafeInteger(fixedFeeCents, "Fixed processor fee");
+  requireSafeInteger(sales, "Sale count", 1);
+  const { share, processor } = checkedRates(sharePercent, processorPercent);
+
+  const shareCents = toSafeNumber(
+    roundedPercentageFee(priceCents, share),
+    "Revenue share fee",
+  );
+  const processorCents = toSafeNumber(
+    roundedPercentageFee(priceCents, processor),
+    "Processor percentage fee",
+  );
+  const netPerSale = netAtPrice(priceCents, fixedFeeCents, share, processor);
+  const grossTotal = BigInt(priceCents) * BigInt(sales);
+  const feesPerSale = BigInt(shareCents) + BigInt(processorCents) + BigInt(fixedFeeCents);
+
+  return {
+    shareCents,
+    processorCents,
+    netPerSaleCents: toSafeNumber(netPerSale, "Estimated net per sale"),
+    grossTotalCents: toSafeNumber(grossTotal, "Gross total"),
+    totalFeesCents: toSafeNumber(feesPerSale * BigInt(sales), "Total fees"),
+    totalNetCents: toSafeNumber(netPerSale * BigInt(sales), "Total estimated net"),
+  };
+}
+
+function calculateTargetPriceCents({
+  targetNetCents,
+  sharePercent,
+  processorPercent,
+  fixedFeeCents,
+}) {
+  try {
+    requireSafeInteger(targetNetCents, "Target net amount");
+    requireSafeInteger(fixedFeeCents, "Fixed processor fee");
+    const { share, processor } = checkedRates(sharePercent, processorPercent);
+    if (targetNetCents === 0 && fixedFeeCents === 0) {
+      return { priceCents: 0, netAtPriceCents: 0 };
+    }
+    const { marginNumerator, marginDenominator } = requirePositiveMargin(share, processor);
+    const target = BigInt(targetNetCents);
+    const fixed = BigInt(fixedFeeCents);
+    const combinedTarget = target + fixed;
+
+    // Below the first uncertain price rounding cannot reach the target;
+    // after the guaranteed price rounding cannot prevent reaching it.
+    const first = combinedTarget === 0n ? 0n :
+      (combinedTarget - 1n) * marginDenominator / marginNumerator + 1n;
+    const guaranteed = combinedTarget * marginDenominator / marginNumerator + 1n;
+    const last = guaranteed - 1n < MAX_SAFE_BIGINT ? guaranteed - 1n : MAX_SAFE_BIGINT;
+    let result;
+
+    if (first <= last && countQualifyingPrices(first, last, target, fixed, share, processor) > 0n) {
+      let low = first;
+      let high = last;
+      while (low < high) {
+        const middle = (low + high) / 2n;
+        if (countQualifyingPrices(first, middle, target, fixed, share, processor) > 0n) {
+          high = middle;
+        } else {
+          low = middle + 1n;
+        }
+      }
+      result = low;
+    } else if (guaranteed <= MAX_SAFE_BIGINT) {
+      result = guaranteed;
+    } else {
+      throw new RangeError("Target amount is outside the safe calculator range.");
+    }
+
+    const priceCents = toSafeNumber(result, "Target price");
+
+    return {
+      priceCents,
+      netAtPriceCents: toSafeNumber(
+        netAtPrice(priceCents, fixedFeeCents, share, processor),
+        "Estimated net at target price",
+      ),
+    };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Unable to calculate a target price." };
+  }
+}
+
+
+      const fields = {
+        price: document.querySelector("#list-price"),
+        share: document.querySelector("#share-rate"),
+        processor: document.querySelector("#processor-rate"),
+        fixed: document.querySelector("#fixed-fee"),
+        sales: document.querySelector("#sale-count"),
+        target: document.querySelector("#target-net"),
+      };
+      const wholeDollars = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+      const dollars = (cents) => {
+        const value = BigInt(cents);
+        const absolute = value < 0n ? -value : value;
+        const decimalDigits = String(absolute % 100n).padStart(2, "0");
+        return (value < 0n ? "-" : "") + "$" + wholeDollars.format(absolute / 100n) + "." + decimalDigits;
+      };
+
+      function decimalKey(text) {
+        const match = text.match(/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i);
+        if (!match) return null;
+        const decimalDigits = match[3] ?? match[4] ?? "";
+        let digits = ((match[2] ?? "0") + decimalDigits).replace(/^0+/, "");
+        if (digits === "") return "0";
+        let exponent = BigInt(match[5] ?? "0") - BigInt(decimalDigits.length);
+        const trailing = digits.match(/0+$/)?.[0].length ?? 0;
+        if (trailing) {
+          digits = digits.slice(0, -trailing);
+          exponent += BigInt(trailing);
+        }
+        return (match[1] === "-" ? "-" : "") + digits + "e" + exponent;
+      }
+
+      function readPercent(input, label) {
+        const text = input.value.trim();
+        const value = text === "" ? Number.NaN : Number(text);
+        if (!Number.isFinite(value) || value < 0 || value > 100) {
+          throw new RangeError(label + " must be a number from 0 to 100.");
+        }
+        if (text.length > 100 || decimalKey(text) !== decimalKey(String(value))) {
+          throw new RangeError(label + " has more precision than this calculator can use. Enter fewer digits.");
+        }
+        return value;
+      }
+
+      function readCents(input, label) {
+        const text = input.value.trim();
+        if (!/^\d+(?:\.\d{1,2})?$/.test(text)) {
+          throw new RangeError(label + " must be a non-negative USD amount with up to two decimal places.");
+        }
+        const parts = text.split(".");
+        const cents = Number(parts[0]) * 100 + Number((parts[1] ?? "").padEnd(2, "0"));
+        if (!Number.isSafeInteger(cents)) throw new RangeError(label + " is too large.");
+        return cents;
+      }
+
+      function readSales(input) {
+        const text = input.value.trim();
+        if (!/^\d+$/.test(text)) throw new RangeError("Sale count must be a positive whole number.");
+        const sales = Number(text);
+        if (!Number.isSafeInteger(sales) || sales < 1) {
+          throw new RangeError("Sale count must be a positive whole number.");
+        }
+        return sales;
+      }
+
+      function estimate() {
+        const error = document.querySelector("#estimate-error");
+        try {
+          const priceCents = readCents(fields.price, "List price");
+          const fixedFeeCents = readCents(fields.fixed, "Fixed processor fee");
+          const sales = readSales(fields.sales);
+          const sharePercent = readPercent(fields.share, "Revenue share");
+          const processorPercent = readPercent(fields.processor, "Processor fee");
+          const result = calculateEstimate({ priceCents, sharePercent, processorPercent, fixedFeeCents, sales });
+
+          document.querySelector("#gross-per-sale").textContent = dollars(priceCents);
+          document.querySelector("#net-per-sale").textContent = dollars(result.netPerSaleCents);
+          document.querySelector("#share-amount").textContent = "−" + dollars(result.shareCents);
+          document.querySelector("#processor-percentage-amount").textContent =
+            "−" + dollars(result.processorCents);
+          document.querySelector("#fixed-fee-amount").textContent = "−" + dollars(fixedFeeCents);
+          document.querySelector("#sales-summary").textContent = sales.toLocaleString("en-US");
+          document.querySelector("#total-net").textContent = dollars(result.totalNetCents);
+          error.textContent = "";
+        } catch (caught) {
+          for (const selector of ["#gross-per-sale", "#net-per-sale", "#share-amount",
+                                  "#processor-percentage-amount", "#fixed-fee-amount",
+                                  "#sales-summary", "#total-net"]) {
+            document.querySelector(selector).textContent = "—";
+          }
+          error.textContent = caught instanceof Error ? caught.message : "Check your values and try again.";
+        }
+
+        const targetError = document.querySelector("#target-error");
+        try {
+          const targetNetCents = readCents(fields.target, "Target net");
+          const fixedFeeCents = readCents(fields.fixed, "Fixed processor fee");
+          const result = calculateTargetPriceCents({
+            targetNetCents,
+            sharePercent: readPercent(fields.share, "Revenue share"),
+            processorPercent: readPercent(fields.processor, "Processor fee"),
+            fixedFeeCents,
+          });
+          if (result.error) throw new RangeError(result.error);
+
+          document.querySelector("#target-price-value").textContent = dollars(result.priceCents);
+          document.querySelector("#target-net-summary").textContent =
+            "Estimated net at that price: " + dollars(result.netAtPriceCents);
+          targetError.textContent = "";
+        } catch (caught) {
+          document.querySelector("#target-price-value").textContent = "—";
+          document.querySelector("#target-net-summary").textContent = "Enter valid assumptions to calculate.";
+          targetError.textContent = caught instanceof Error ? caught.message : "Check your values and try again.";
+        }
+      }
+
+      const compareInputs = [1, 2, 3].map((n) => document.querySelector("#compare-price-" + n));
+      const compareRows = document.querySelector("#compare-rows");
+      const compareError = document.querySelector("#compare-error");
+      const compareExport = document.querySelector("#compare-export");
+      let comparison = [];
+
+      function renderComparison() {
+        compareRows.replaceChildren();
+        comparison = [];
+        try {
+          const sharePercent = readPercent(fields.share, "Revenue share");
+          const processorPercent = readPercent(fields.processor, "Processor fee");
+          const fixedFeeCents = readCents(fields.fixed, "Fixed processor fee");
+          const sales = readSales(fields.sales);
+          const scenarios = compareInputs.map((input, index) => {
+            const priceCents = readCents(input, "Price " + "ABC"[index]);
+            const result = calculateEstimate({ priceCents, sharePercent, processorPercent, fixedFeeCents, sales });
+            return { label: "ABC"[index], priceCents, sharePercent, processorPercent, fixedFeeCents, sales, result };
+          });
+          for (const item of scenarios) {
+            const row = document.createElement("tr");
+            for (const value of [item.label, dollars(item.priceCents),
+              dollars(BigInt(item.result.shareCents) + BigInt(item.result.processorCents) + BigInt(item.fixedFeeCents)),
+              dollars(item.result.netPerSaleCents), dollars(item.result.totalNetCents)]) {
+              const cell = document.createElement("td");
+              cell.textContent = value;
+              row.append(cell);
+            }
+            compareRows.append(row);
+          }
+          comparison = scenarios;
+          compareError.textContent = "";
+          compareExport.disabled = false;
+        } catch (caught) {
+          compareError.textContent = caught instanceof Error ? caught.message : "Check your values and try again.";
+          compareExport.disabled = true;
+        }
+      }
+
+      function csvDollars(cents) {
+        const n = BigInt(cents);
+        const a = n < 0n ? -n : n;
+        return (n < 0n ? "-" : "") + (a / 100n) + "." + String(a % 100n).padStart(2, "0");
+      }
+
+      compareExport.addEventListener("click", () => {
+        if (!comparison.length) return;
+        const lines = ["scenario,list_price_usd,share_percent,processor_percent,fixed_fee_usd,sales,share_fee_usd,processor_fee_usd,net_per_sale_usd,total_net_usd"];
+        for (const item of comparison) {
+          lines.push([item.label, csvDollars(item.priceCents), item.sharePercent, item.processorPercent,
+            csvDollars(item.fixedFeeCents), item.sales, csvDollars(item.result.shareCents),
+            csvDollars(item.result.processorCents), csvDollars(item.result.netPerSaleCents),
+            csvDollars(item.result.totalNetCents)].join(","));
+        }
+        const url = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "itchio-price-comparison.csv";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      Object.values(fields).forEach((input) => input.addEventListener("input", () => { estimate(); renderComparison(); }));
+      compareInputs.forEach((input) => input.addEventListener("input", renderComparison));
+      estimate();
+      renderComparison();
+    </script>
+  </body>
+</html>

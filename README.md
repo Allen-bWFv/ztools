@@ -11,6 +11,10 @@ Free browser tools for game developers
 
 The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these resources. Review the individual tool documentation for limitations and usage.
 
+## itch.io price planning
+
+[Offline price planner](examples/itchio-price-planner/README.md) compares three prices and exports a local CSV. The [online version](https://easyfunny.fun/itchio-revenue-calculator/?utm_source=ztools_itchio_price) includes related guides.
+
 # ZTools
 
 日常地理、开发和数据处理工具导航。[打开在线导航](https://allen-bwfv.github.io/ztools/)。
