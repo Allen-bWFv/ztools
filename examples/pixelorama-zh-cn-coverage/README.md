@@ -2,6 +2,8 @@
 
 An independent, reproducible review of the English source identifiers and Simplified Chinese PO catalog in Pixelorama. This is a structural check of one pinned revision, with no affiliation with the Pixelorama project.
 
+[Read the web case study and review guide](https://easyfunny.fun/pixelorama-localization-case/).
+
 ## Result
 
 At [commit f6ea1d2](https://github.com/Orama-Interactive/Pixelorama/tree/f6ea1d2ec4a82f9d6c6f0835140dba0f165cb7fa/Translations), the template contains 1,178 active identifiers. The comparison found 1,176 nonempty matching entries, one empty translation, and one missing entry. There were no target-only identifiers in this comparison.
