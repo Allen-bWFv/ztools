@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const words = {
     en: {
-      reviewNextTitle:'Optional project review',reviewNextHelp:'For a reviewed report and one recheck, see the pilot scope and sample. Reference price US$29 for one export, up to 2,000 keys and two target languages. Scope and payment terms are agreed separately.',reviewNextLink:'View scope and request a review →',guide:'Workflow guide',home:'Home',toolName:'Localization checker',localBadge:'LOCAL BROWSER TOOL',title:'Game Localization Checker',
+      reviewNextTitle:'Optional project review',reviewNextHelp:'For a reviewed report and one recheck, see the pilot scope and sample. Reference price US$29 for one export, up to 2,000 keys and two target languages. Scope and payment terms are agreed separately. The inquiry link passes only format and counts to EasyFunny.',reviewNextLink:'View scope and request a review →',guide:'Workflow guide',home:'Home',toolName:'Localization checker',localBadge:'LOCAL BROWSER TOOL',title:'Game Localization Checker',
       lead:'Compare translation tables before importing them into your game. Find missing keys, placeholder mismatches and broken rich-text tags.',
       pill1:'CSV & flat JSON',pill2:'Multiple locales',pill3:'Files stay on this device',step1:'STEP 01',inputTitle:'Choose your input',
       clear:'Clear all',csvTab:'CSV table',jsonTab:'Two JSON files',csvHelp:'Use a table with a key column and one column per language. Choose the columns after reading the table.',
@@ -36,7 +36,7 @@
       missing:'Missing',extra:'Extra',reportName:'localization-check-report.csv'
     },
     zh: {
-      reviewNextTitle:'可选项目复核',reviewNextHelp:'如需带说明的报告和一次复检，可查看试点范围与样例。参考价为 29 美元，适用于一份导出表、最多 2,000 个键和两种目标语言。范围及付款方式需另行确认。',reviewNextLink:'查看范围并申请复核 →',guide:'工作流程指南',home:'首页',toolName:'本地化检查器',localBadge:'浏览器本地工具',title:'游戏本地化检查器',
+      reviewNextTitle:'可选项目复核',reviewNextHelp:'如需带说明的报告和一次复检，可查看试点范围与样例。参考价为 29 美元，适用于一份导出表、最多 2,000 个键和两种目标语言。范围及付款方式需另行确认。询价链接仅向 EasyFunny 传递格式和数量。',reviewNextLink:'查看范围并申请复核 →',guide:'工作流程指南',home:'首页',toolName:'本地化检查器',localBadge:'浏览器本地工具',title:'游戏本地化检查器',
       lead:'在导入游戏前比较翻译表，找出缺失键、占位符不一致和损坏的富文本标签。',
       pill1:'CSV 与扁平 JSON',pill2:'多语言',pill3:'文件仅留在本机',step1:'步骤 01',inputTitle:'选择输入',
       clear:'全部清除',csvTab:'CSV 表格',jsonTab:'两个 JSON 文件',csvHelp:'使用包含键列和各语言列的表格，读取后选择对应列。',
@@ -71,6 +71,13 @@
   };
   const state = { lang:'en',mode:'csv',raw:'',table:null,result:null,page:0,worker:null,loadId:0,previousLoadId:0,previousLoading:false,previousError:'',status:null };
   const t = key => words[state.lang][key] || key;
+  let reviewBrief=null;
+  const reviewLink=$('prepare-review'), reviewUrl=reviewLink.href;
+  reviewLink.addEventListener('click', () => {
+    const url=new URL(reviewUrl);
+    if(reviewBrief)url.hash='brief='+encodeURIComponent(JSON.stringify({...reviewBrief,lang:state.lang,created:Date.now()}));
+    reviewLink.href=url.href;
+  });
   function status(key, bad=false, detail='') {
     state.status = key ? {key,bad,detail} : null;
     $('status').classList.toggle('bad',bad);
@@ -87,7 +94,7 @@
   $('language').addEventListener('click',()=>setLanguage(state.lang==='en'?'zh':'en'));
   function stopWorker() { if(state.worker){state.worker.terminate();state.worker=null;} }
   function invalidate() {
-    stopWorker(); state.result=null; state.page=0; $('results').hidden=true;
+    stopWorker(); state.result=null; reviewBrief=null; state.page=0; $('results').hidden=true;
     $('export').disabled=true;
   }
   function changeMode(mode) {
@@ -248,7 +255,9 @@
     delete input.previous;
     status('checking');
     function finish(result) {
-      stopWorker();state.result=result;state.page=0;$('filter').value='all';$('search').value='';
+      stopWorker();state.result=result;state.page=0;
+      reviewBrief={format:state.mode==='json'?'Flat JSON':(state.table.separator==='\t'?'TSV':'CSV'),
+        rows:input.source.rows.length,targets:input.targets.length,errors:result.errors,warnings:result.warnings};$('filter').value='all';$('search').value='';
       $('results').hidden=false;$('export').disabled=false;status('done');renderResults();
       $('results').scrollIntoView({block:'start',behavior:'smooth'});
     }
