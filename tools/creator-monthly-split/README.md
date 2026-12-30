@@ -13,3 +13,5 @@ The example uses synthetic records. Run `node src/monthly-core.test.cjs` for cal
 ## Offline release
 
 Extract the release ZIP and open `index.html`. Use `examples/sales.csv` and paste `examples/agreements.csv` into the agreement editor. `examples/expected.md` lists the expected allocations. Developers can verify the example with `node examples/check.cjs` and run the calculation tests with `node src/monthly-core.test.cjs`.
+
+[Download Monthly Creator Split 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/creator-monthly-split-v1.0.0) includes a self-contained HTML file, synthetic examples and a SHA-256 checksum.
