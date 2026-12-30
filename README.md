@@ -1,5 +1,7 @@
 # Game localization tools
 
+[Pixelorama Chinese PO coverage case study](examples/pixelorama-zh-cn-coverage/README.md)
+
 Free browser tools for game developers
 
 - [CSV / JSON localization checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/) checks keys, placeholders and translation differences locally.
