@@ -6,4 +6,6 @@ Moon Harbor has 120.00 USD payable and 3.50 USD in additional fees. Its 116.50 U
 
 Enter only fees not already deducted from the platform amount. For fees shared across projects, allocate them first using your agreed method. Percentages must sum to 100 for each project and currency. Rounding uses largest remainders, with ties resolved in collaborator order.
 
+For a multi-currency worked example with adjustments and a downloadable practice script, see the [collaborator split guide](https://easyfunny.fun/itchio-collaborator-split-guide/?utm_source=ztools_creator_royalty).
+
 The worksheet does not verify a bank transfer, send money or determine taxes. Do not share real customer or payment exports in issues.
