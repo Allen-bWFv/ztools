@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict');
+const m=require('./monthly-core.js');
+const map={date:0,project:1,currency:2,amount:3};
+const sales=m.csv('date,project,currency,net\n2026-01,A,USD,100.01\n2026-02,A,USD,-10\n2026-03,A,EUR,4\n2026-04,A,USD,8\n2027-01,A,USD,2\n2026-01,B,USD,5');
+const rules='project,effective_month,collaborator,percent\nA,2026-01,One,60\nA,2026-01,Two,40\nA,2026-02,One,50\nA,2026-02,Two,50\nB,2026-01,One,100';
+const monthly=m.calculate(sales,map,rules);
+const rows=m.quarterly(monthly);
+const find=(q,p,c,n)=>rows.find(r=>r.quarter===q&&r.project===p&&r.currency===c&&r.name===n);
+assert.equal(find('2026-Q1','A','USD','One').amount,5501n);
+assert.equal(find('2026-Q1','A','USD','Two').amount,3500n);
+assert.equal(find('2026-Q1','A','USD','One').months.size,2);
+assert.equal(find('2026-Q1','A','EUR','One').amount,200n);
+assert.equal(find('2026-Q2','A','USD','One').amount,400n);
+assert.equal(find('2027-Q1','A','USD','One').amount,100n);
+assert.equal(find('2026-Q1','B','USD','One').amount,500n);
+const filtered=m.quarterly(m.calculate(sales,map,rules,'2026-02','2026-02'));
+assert.equal(filtered.length,2);
+assert.ok(filtered.every(r=>r.amount===-500n && r.months.size===1));
+for(const g of monthly) assert.equal(g.parts.reduce((a,p)=>a+p.amount,0n),g.total);
+assert.equal(rows.reduce((a,r)=>a+r.amount,0n),monthly.reduce((a,g)=>a+g.total,0n));
+const unsafe=m.quarterly(m.calculate(m.csv('date,project,currency,net\n2026-01,=A,USD,-1'),map,
+  'project,effective_month,collaborator,percent\n=A,2026-01,@One,100'));
+const csv=m.exportQuarterCSV(unsafe);
+assert.ok(csv.includes('"\'=A"') && csv.includes('"\'@One"') && csv.includes('"-1.00"'));
+assert.equal(m.quarterly([]).length,0);
+console.log('PASS: quarterly grouping, dates, rules, signed refunds, currencies, filtering, conservation and CSV safety');

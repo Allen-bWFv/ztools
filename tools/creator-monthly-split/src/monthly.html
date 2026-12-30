@@ -44,7 +44,11 @@
 <button class="primary" id="calculate" type="button" data-en="Calculate monthly split" data-zh="计算月度分账">Calculate monthly split</button>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="results" hidden><div id="summary"></div><div id="table"></div>
-<button id="export" type="button" data-en="Export allocation CSV" data-zh="导出分账 CSV">Export allocation CSV</button></div>
+<button id="export" type="button" data-en="Export allocation CSV" data-zh="导出分账 CSV">Export allocation CSV</button>
+<details id="quarter-details"><summary data-en="Quarterly summary (optional)" data-zh="季度汇总（可选）">Quarterly summary (optional)</summary>
+<p data-en="Sums the displayed monthly allocations by calendar quarter, project, currency and collaborator. Only included months are counted. Negative balances need review; this does not track or send payments." data-zh="按自然季度、项目、币种和合作者汇总本次月度分账。仅计入已导入月份。负数余额需核对，工具不记录或执行付款。">Sums the displayed monthly allocations by calendar quarter, project, currency and collaborator. Only included months are counted. Negative balances need review; this does not track or send payments.</p>
+<div id="quarter-table"></div><button id="quarter-export" type="button" data-en="Export quarterly CSV" data-zh="导出季度 CSV">Export quarterly CSV</button>
+</details></div>
 </section>
 <section class="panel" id="worked-example" aria-labelledby="worked-title">
 <h2 id="worked-title" data-en="Worked example: a refund and a new split" data-zh="分账算例：退款与比例变更">Worked example: a refund and a new split</h2>

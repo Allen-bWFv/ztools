@@ -138,5 +138,28 @@
       return '"'+s.replace(/"/g,'""')+'"';
     }).join(',')).join('\r\n')+'\r\n';
   }
-  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,exportCSV};
+  function quarterly(groups) {
+    const totals=new Map();
+    for (const g of groups) {
+      const q=g.period.slice(0,4)+'-Q'+Math.ceil(Number(g.period.slice(5,7))/3);
+      for (const p of g.parts) {
+        const key=JSON.stringify([q,g.project,g.currency,p.name]);
+        if (!totals.has(key)) totals.set(key,{quarter:q,project:g.project,currency:g.currency,
+          name:p.name,amount:0n,months:new Set()});
+        const row=totals.get(key); row.amount+=p.amount; row.months.add(g.period);
+      }
+    }
+    return [...totals.values()].sort((a,b)=>JSON.stringify([a.quarter,a.project,a.currency,a.name])
+      .localeCompare(JSON.stringify([b.quarter,b.project,b.currency,b.name])));
+  }
+  function exportQuarterCSV(rows) {
+    const data=[['quarter','project','currency','collaborator','months_included','allocation']];
+    for (const r of rows) data.push([r.quarter,r.project,r.currency,r.name,r.months.size,money(r.amount)]);
+    return data.map((r,i)=>r.map((v,j)=>{
+      let s=String(v);
+      if ((i===0 || j<4) && /^[\s]*[=+\-@\t\r]/.test(s)) s="'"+s;
+      return '"'+s.replace(/"/g,'""')+'"';
+    }).join(',')).join('\r\n')+'\r\n';
+  }
+  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,exportCSV,quarterly,exportQuarterCSV};
 });

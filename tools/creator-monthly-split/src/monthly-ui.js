@@ -33,7 +33,30 @@
     const a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+  function drawQuarter(groups) {
+    const rows=core.quarterly(groups), target=$('quarter-table');
+    target.replaceChildren();
+    const table=document.createElement('table'), head=document.createElement('thead'), hr=document.createElement('tr');
+    for (const h of t(['Quarter','Project','Currency','Collaborator','Months','Allocation'],
+                      ['季度','项目','币种','合作者','月份数','分配额'])) {
+      const th=document.createElement('th'); th.scope='col';th.textContent=h;hr.append(th);
+    }
+    head.append(hr);table.append(head);
+    const body=document.createElement('tbody');table.append(body);
+    for (const r of rows.slice(0,200)) {
+      const tr=document.createElement('tr');
+      for (const v of [r.quarter,r.project,r.currency,r.name,r.months.size,core.money(r.amount)]) {
+        const td=document.createElement('td');td.textContent=String(v);tr.append(td);
+      }
+      body.append(tr);
+    }
+    const wrap=document.createElement('div');wrap.className='table-wrap';wrap.append(table);target.append(wrap);
+    if (rows.length>200) {
+      const note=document.createElement('p');note.textContent=t('Preview limited to 200 rows.','预览最多 200 行。');target.append(note);
+    }
+  }
   function draw(groups) {
+    drawQuarter(groups);
     const summary=$('summary'), target=$('table'); summary.replaceChildren();target.replaceChildren();
     const table=document.createElement('table'), head=document.createElement('tr');
     const headings=t(['Month','Project','Currency','Net','Rule','Collaborator','Allocation'],['月份','项目','币种','净额','生效月份','合作者','分配额']);
@@ -73,6 +96,9 @@
     } catch (err) {$('status').textContent=err.message;}
   });
   $('export').addEventListener('click',()=>{if(results)download(core.exportCSV(results),'monthly-creator-split.csv');});
+  $('quarter-export').addEventListener('click',()=>{
+    if(results)download(core.exportQuarterCSV(core.quarterly(results)),'quarterly-creator-split.csv');
+  });
   $('language').addEventListener('click',()=>{
     zh=!zh;document.documentElement.lang=zh?'zh-CN':'en';$('language').textContent=zh?'English':'简体中文';
     for(const n of document.querySelectorAll('[data-en][data-zh]')) n.textContent=zh?n.dataset.zh:n.dataset.en;
