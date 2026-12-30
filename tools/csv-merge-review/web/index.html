@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV Merge &amp; Duplicate Review | EasyFunny</title>
+<meta name="description" content="Merge two CSV files locally by one or more key columns. Review repeated keys and conflicting rows before downloading a merged CSV.">
+<link rel="canonical" href="https://easyfunny.fun/csv-merge-review/">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./core.js"></script><script defer src="./ui.js"></script>
+</head>
+<body>
+<header><a href="https://allen-bwfv.github.io/ztools/">ZTools</a><a href="https://easyfunny.fun/go/ztools-csv-merge-guide">CSV merge guide</a></header>
+<main>
+<p class="eyebrow">Local data tools</p>
+<h1>CSV merge &amp; duplicate review</h1>
+<p class="lead">Combine two UTF-8 CSV files using a key you choose. Inspect repeated keys and decide which rows to keep before exporting.</p>
+<section class="panel">
+<h2>1. Choose files</h2>
+<div class="grid"><label>File A<input id="file-a" type="file" accept=".csv,text/csv"></label>
+<label>File B<input id="file-b" type="file" accept=".csv,text/csv"></label></div>
+<button id="example" type="button" class="secondary">Load synthetic example</button>
+<p id="files-status" role="status">CSV files with a header row, up to 5 MB and 50,000 data rows each.</p>
+</section>
+<section class="panel" id="key-panel" hidden>
+<h2>2. Choose the matching key</h2>
+<p>Select one or more columns shared by both files. Values are matched exactly, including spaces and leading zeros.</p>
+<fieldset id="keys"><legend>Key columns</legend></fieldset>
+<button id="review" type="button">Review merged rows</button>
+</section>
+<section class="panel" id="review-panel" hidden>
+<h2>3. Review repeated keys</h2>
+<p id="summary" role="status"></p>
+<p>Repeated keys can be legitimate separate records. Inspect the values and choose a rule for each group. Rows missing a key must be corrected in the source files.</p>
+<div id="bulk" hidden>
+<label>Apply to all repeated keys
+<select id="bulk-choice"><option value="">Choose a rule</option><option value="first">Keep first row</option><option value="last">Keep last row</option><option value="all">Keep all rows</option></select>
+</label>
+<button id="apply" type="button" class="secondary">Apply rule to all</button>
+</div>
+<div id="groups"></div>
+<nav id="pages" aria-label="Repeated key pages" hidden><button id="prev" class="secondary" type="button">Previous</button><span id="page-label"></span><button id="next" class="secondary" type="button">Next</button></nav>
+<label class="check"><input id="protect" type="checkbox" checked> Prefix spreadsheet formula-like cells with an apostrophe in the export</label>
+<p class="muted">This protection can change values such as negative numbers. Turn it off only if your destination safely treats cells as text.</p>
+<button id="download" type="button" disabled>Download merged CSV</button>
+<p id="export-status" role="status"></p>
+</section>
+<p id="error" role="alert"></p>
+<p class="muted">Files are processed in this browser tab. Nothing is uploaded or saved by this tool. Closing or refreshing clears the session.</p>
+<p><a href="https://easyfunny.fun/go/ztools-csv-merge-guide">Read the merge guide and worked example</a> · <a href="https://easyfunny.fun/creator-csv-reconciler/">Creator sales CSV tools</a></p>
+</main>
+<footer><a href="https://easyfunny.fun/privacy-policy.html">Privacy</a><a href="https://easyfunny.fun/go/ztools-csv-merge-guide">Guide</a></footer>
+</body></html>

@@ -27,7 +27,7 @@ The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these r
 
 ## CSV merge and duplicate review
 
-[Merge two CSV files locally](https://easyfunny.fun/csv-merge-review/) using one or more shared key columns. Review conflicting rows before export. The [worked guide](https://easyfunny.fun/csv-merge-review/guide.html) explains the process and spreadsheet safety options.
+[Merge two CSV files locally](tools/csv-merge-review/README.md) ([browser tool](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/web/)) using one or more shared key columns. Review conflicting rows before export. The [worked guide](https://easyfunny.fun/go/ztools-csv-merge-guide) explains the process and spreadsheet safety options.
 
 ## Creator royalty splitting
 
