@@ -25,6 +25,10 @@ The [tool directory](https://allen-bwfv.github.io/ztools/) also links to these r
 
 在本地预览导航时，可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000/`。
 
+## CSV merge and duplicate review
+
+[Merge two CSV files locally](https://easyfunny.fun/csv-merge-review/) using one or more shared key columns. Review conflicting rows before export. The [worked guide](https://easyfunny.fun/csv-merge-review/guide.html) explains the process and spreadsheet safety options.
+
 ## Creator royalty splitting
 
 Allocate project proceeds by collaborator using the [local calculator](https://easyfunny.fun/creator-royalty-split/?utm_source=ztools_creator_royalty) and [synthetic CSV example](examples/creator-royalty-split/README.md).
