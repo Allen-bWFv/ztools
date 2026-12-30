@@ -1,3 +1,19 @@
+# ZTools — game development and creator tools
+
+Free browser and offline tools for game localization, CSV review and creator revenue splits. The tools process data locally where noted in their individual documentation.
+
+## Creator sales and monthly splits · 创作者销售与月度分账
+
+- [Creator CSV Reconciler](https://easyfunny.fun/creator-csv-reconciler/) compares overlapping sales exports and flags conflicts.
+- [Monthly Creator Split](tools/creator-monthly-split/README.md) applies dated agreements to signed sales and refunds. [Open the free offline browser tool](https://allen-bwfv.github.io/ztools/tools/creator-monthly-split/).
+- [Worked example](https://easyfunny.fun/creator-royalty-split/monthly.html#worked-example) shows how a changed agreement affects allocation. [Optional setup inquiry](https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry) lists the US$29 pilot scope and terms for discussion. No payment is collected by the tool.
+
+## Game localization · 游戏本地化
+
+Start with the [localization CSV / JSON checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/), [PO / POT checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/po/) or [font coverage checker](https://allen-bwfv.github.io/ztools/tools/game-font-coverage/). Godot plugins, examples and limitations are listed below.
+
+Browse the [searchable ZTools directory](https://allen-bwfv.github.io/ztools/) for more tools.
+
 # Game localization tools
 
 [Pixelorama Chinese PO coverage case study](examples/pixelorama-zh-cn-coverage/README.md)
