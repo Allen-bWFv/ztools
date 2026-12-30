@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join CSV Columns by Key | EasyFunny</title>
+<meta name="description" content="Join two CSV files by shared key columns in your browser. Keep unmatched records and review conflicting values before exporting.">
+<link rel="canonical" href="https://easyfunny.fun/csv-merge-review/join.html">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./core.js?v=join-1"></script><script defer src="./join-core.js?v=join-1"></script><script defer src="./join-ui.js?v=join-1"></script>
+</head><body>
+<header><a href="https://allen-bwfv.github.io/ztools/">ZTools</a><a href="./">Review repeated rows</a></header>
+<main>
+<p class="eyebrow">Local data tools</p><h1>Join CSV columns by key</h1>
+<p class="lead">Combine fields from two CSV files using one or more shared key columns. Keep records found in either file and review conflicting values.</p>
+<section class="panel"><h2>1. Choose files</h2>
+<div class="grid"><label>File A<input id="file-a" type="file" accept=".csv,text/csv"></label>
+<label>File B<input id="file-b" type="file" accept=".csv,text/csv"></label></div>
+<button id="example" type="button" class="secondary">Load synthetic example</button>
+<p id="files-status" role="status">Use UTF-8 CSV files with headers, up to 5 MB and 50,000 data rows each.</p></section>
+<section class="panel" id="key-panel" hidden><h2>2. Choose the key</h2>
+<p>Choose shared columns that identify one record in each file. Matching is exact, including spaces and leading zeros. Empty or repeated keys in either file block the join.</p>
+<fieldset id="keys"><legend>Key columns</legend></fieldset><button id="review" type="button">Review joined columns</button></section>
+<section class="panel" id="review-panel" hidden><h2>3. Review the join</h2>
+<p id="summary" role="status"></p>
+<p>Shared non-key fields with different values need a decision, including empty values. Fields found in only one file are kept. Records found in only one file are retained. The join is limited to 2 million cells and 20,000 conflicting fields.</p>
+<div id="bulk" hidden><label>Apply to all conflicting fields
+<select id="bulk-choice"><option value="">Choose a side</option><option value="A">File A</option><option value="B">File B</option></select></label>
+<button id="apply" class="secondary" type="button">Apply to all conflicts</button></div>
+<div id="conflicts"></div>
+<nav id="pages" aria-label="Conflict pages" hidden><button id="prev" class="secondary" type="button">Previous</button><span id="page-label"></span><button id="next" class="secondary" type="button">Next</button></nav>
+<label class="check"><input id="protect" type="checkbox" checked> Prefix spreadsheet formula-like cells with an apostrophe</label>
+<p class="muted">This can change values such as negative numbers. Disable it only for a destination that safely treats cells as text.</p>
+<button id="download" type="button" disabled>Download joined CSV</button><p id="export-status" role="status"></p></section>
+<p id="error" role="alert"></p>
+<p class="muted">Files are processed in this browser tab. Nothing is uploaded or saved. Refreshing clears the session.</p>
+<p><a href="./">Review duplicate rows</a> · <a href="https://easyfunny.fun/go/ztools-csv-merge-guide">CSV merge guide</a></p>
+</main><footer><a href="https://easyfunny.fun/privacy-policy.html">Privacy</a><a href="./">CSV merge tool</a></footer>
+</body></html>
