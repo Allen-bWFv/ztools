@@ -9,3 +9,9 @@ Enter only fees not already deducted from the platform amount. For fees shared a
 For a multi-currency worked example with adjustments and a downloadable practice script, see the [collaborator split guide](https://easyfunny.fun/itchio-collaborator-split-guide/?utm_source=ztools_creator_royalty).
 
 The worksheet does not verify a bank transfer, send money or determine taxes. Do not share real customer or payment exports in issues.
+
+## Offline settlement workbook
+
+Download [creator-settlement-template.xlsx](creator-settlement-template.xlsx) to reconcile one project and currency per period. It supports up to 100 sales lines and five contributors, with platform fees, refunds, processing fees, one cost-reimbursement recipient and prior payments. Replace the fictional sample values and review any flagged rows. The workbook allocates cents by rounding cumulative shares in row order. It does not send payments or convert currencies.
+
+The [web calculator](https://easyfunny.fun/creator-royalty-split/?utm_source=ztools_creator_royalty) supports multiple projects and uses largest-remainder rounding. Check the agreed allocation method before using either result.
