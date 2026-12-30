@@ -33,3 +33,5 @@ The original catalogs belong to Orama Interactive and contributors under the [pr
 这是对 Pixelorama 指定提交的简体中文 PO 文件进行的独立结构检查。1,178 个有效标识中，1,176 个有非空对应译文，1 个译文为空，1 个条目缺失。请按上表核对是否属于有意留空或导出尚未同步。结果不能证明游戏内显示异常，也不能评判翻译质量。
 
 运行 `python reproduce.py` 可复现统计。脚本只读取公开文件，校验哈希后输出汇总，不修改文件。重复标识需使用其他完整校验工具检查。
+
+The [sample report and simulated recheck](https://easyfunny.fun/game-localization-checker/review/sample-report.html#po-example) show how the two findings are documented. The example edits are illustrative and have not been approved by the project.

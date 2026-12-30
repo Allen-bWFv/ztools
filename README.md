@@ -5,6 +5,7 @@
 Free browser tools for game developers
 
 - [CSV / JSON localization checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/) checks keys, placeholders and translation differences locally.
+- [Gettext PO / POT checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/po/) compares a source template and translation locally, with CSV export. [Sample review and recheck](https://easyfunny.fun/game-localization-checker/review/sample-report.html#po-example) show the report format.
 - [Sample localization QA report](https://easyfunny.fun/game-localization-checker/review/sample-report.html?utm_source=ztools_localization_sample) shows annotated findings. The [scoped review pilot](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_localization_review) lists the indicative price and inquiry process.
 - [Font glyph coverage](https://allen-bwfv.github.io/ztools/tools/game-font-coverage/) checks characters against font files in the browser.
 - [Godot Web font fallback demo](examples/godot-web-font-fallback/README.md) ([guide](https://easyfunny.fun/game-font-coverage/?utm_source=ztools_font_fallback#web-font-title)) compares explicit font chains with a runnable scene and headless checks.
