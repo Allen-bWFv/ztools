@@ -35,6 +35,8 @@ Allocate project proceeds by collaborator using the [local calculator](https://e
 
 [Monthly creator split](tools/creator-monthly-split/README.md) applies dated agreements to signed sales and refunds. The [offline browser tool](https://allen-bwfv.github.io/ztools/tools/creator-monthly-split/) exports a monthly allocation CSV.
 
+[Download the monthly split ZIP 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/creator-monthly-split-v1.0.0) for a self-contained HTML tool, synthetic CSV examples and a checksum. The [worked example](https://easyfunny.fun/creator-royalty-split/monthly.html#worked-example) shows how refunds and changed agreements affect the result.
+
 [Offline creator settlement workbook](examples/creator-royalty-split/creator-settlement-template.xlsx) includes sales deductions, cost reimbursement and prior payments for one project and currency.
 
 ## Creator sales CSV reconciliation
