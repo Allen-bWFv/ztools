@@ -4,6 +4,7 @@ Free browser tools for game developers
 
 - [CSV / JSON localization checker](https://allen-bwfv.github.io/ztools/tools/game-localization-checker/web/) checks keys, placeholders and translation differences locally.
 - [Font glyph coverage](https://allen-bwfv.github.io/ztools/tools/game-font-coverage/) checks characters against font files in the browser.
+- [Godot Web font fallback demo](examples/godot-web-font-fallback/README.md) compares explicit font chains with a runnable scene and headless checks.
 - [Godot localization QA plugin 1.0.1](https://github.com/Allen-bWFv/ztools/releases/tag/godot-localization-qa-v1.0.1) runs in the editor.
 - [Godot UI text audit 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/godot-ui-text-audit-v1.0.0) creates an offline review list from scenes and scripts.
 - [Godot CSV import guide and examples](https://easyfunny.fun/godot-csv-import-notes/) explains the tested import cases.
@@ -67,6 +68,7 @@ quest.reward,Found {count} coins.,找到金币。
 需要在项目构建时阻止新增错误，可以使用[离线命令行与 GitHub Action](tools/game-localization-checker/README.zh-CN.md)。示例包含已知问题基线、修复前后数据及测试。
 
 字体覆盖检查器可按主字体和备用字体定位翻译中的缺字，并导出键和行号。[在线使用](https://easyfunny.fun/game-font-coverage/) · [源码与测试](tools/game-font-coverage/README.zh-CN.md)。
+[Godot 网页字体回退示例](examples/godot-web-font-fallback/README.zh-CN.md)包含可运行场景、字体链与无头检查。
 
 ## 待完善
 
