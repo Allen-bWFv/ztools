@@ -2,6 +2,8 @@
 
 Compare one or two overlapping sales exports without uploading them. Requires Node.js 18 or later. No packages, account, network calls, or installation are needed.
 
+[Download the free 1.0.0 ZIP](https://github.com/Allen-bWFv/ztools/releases/tag/creator-csv-reconciler-v1.0.0) and verify its SHA-256 file, or use the source here. Extract the ZIP and open a terminal in the extracted folder.
+
 ## Try the synthetic example
 
 ```sh

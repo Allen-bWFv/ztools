@@ -37,6 +37,8 @@ Allocate project proceeds by collaborator using the [local calculator](https://e
 
 Compare overlapping exports with [synthetic examples](examples/creator-csv-reconciliation/README.md). The [browser edition](https://easyfunny.fun/creator-csv-reconciler/?utm_source=ztools_creator_csv) processes up to two files locally. The separate offline edition is available by license inquiry.
 
+[Download the free Creator CSV CLI 1.0.0](https://github.com/Allen-bWFv/ztools/releases/tag/creator-csv-reconciler-v1.0.0) with synthetic examples and a checksum.
+
 ## Gumroad CSV date ranges
 
 [Calculate the UTC export window](https://easyfunny.fun/gumroad-csv-date-range/) for a local sales period, including daylight saving changes. The guide explains how to compare sales and payouts.
