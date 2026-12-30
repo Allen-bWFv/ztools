@@ -21,7 +21,11 @@ test('Pages contains its local assets and a distinct review link', () => {
   const app=fs.readFileSync(path.join(web,'app.js'),'utf8');
   const worker=fs.readFileSync(path.join(web,'worker.js'),'utf8');
   assert.ok(html.includes('engine.js?v=20261230-renpy'));
-  assert.ok(html.includes('app.js?v=20261230-renpy'));
+  assert.ok(html.includes('app.js?v=20261230-review-result'));
+  assert.ok(html.includes('href="./po/"'));
+  for (const name of ['index.html', 'app.js', 'po.js', 'worker.js', 'style.css']) {
+    assert.ok(fs.statSync(path.join(web, 'po', name)).isFile(), name);
+  }
   assert.ok(html.includes('id="sample-release"'));
   assert.ok(html.includes('id="renpy"'));
   assert.ok(app.includes('worker.js?v=20261230-renpy'));

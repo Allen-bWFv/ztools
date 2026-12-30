@@ -61,3 +61,9 @@ The checker covers missing and duplicate keys, empty values, common placeholders
 If you need a pre-release review, [send a private inquiry to EasyFunny](https://easyfunny.fun/game-localization-checker/review/?utm_source=ztools_ci#inquiry). Include the export format, approximate number of source keys, and target languages. We agree on scope and price before work begins.
 
 中文说明见 [README.zh-CN.md](README.zh-CN.md)。
+
+## Gettext PO and POT files
+
+Open the [local PO/POT checker](web/po/) on the published Pages site or serve `web/` locally. Select a source template and a translated PO file. The browser compares contexts, missing and empty entries, fuzzy flags, plural slots, common placeholders and supported rich-text tags. Files stay on the device. CSV findings can be exported locally.
+
+Each UTF-8 file is limited to 3 MB and 10,000 active entries. The source `msgid` is treated as source text. Duplicate identifiers and unsupported syntax are rejected. Plural expressions are never executed. Different singular and plural source formats need manual review. The tool cannot assess translation quality or in-game layout.
