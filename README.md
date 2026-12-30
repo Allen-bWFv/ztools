@@ -37,6 +37,10 @@ Allocate project proceeds by collaborator using the [local calculator](https://e
 
 Compare overlapping exports with [synthetic examples](examples/creator-csv-reconciliation/README.md). The [browser edition](https://easyfunny.fun/creator-csv-reconciler/?utm_source=ztools_creator_csv) processes up to two files locally. The separate offline edition is available by license inquiry.
 
+## Gumroad CSV date ranges
+
+[Calculate the UTC export window](https://easyfunny.fun/gumroad-csv-date-range/) for a local sales period, including daylight saving changes. The guide explains how to compare sales and payouts.
+
 ## Godot 任务表检查器
 
 [离线任务表检查器](tools/godot-mission-catalog-check/README.md)检查 JSON 必填字段和重复 ID，附带示例及测试。独立工具采用 MIT 许可。

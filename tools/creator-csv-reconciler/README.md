@@ -22,6 +22,8 @@ Copy `example.json`, change each `path` relative to that config file, and set th
 
 The review contains transaction identifiers and amounts. Keep it private. The fingerprint binds decisions to the exact config and input bytes; changes require a new review. Existing output files are never overwritten. Invalid rows block summary export. Currency totals stay separate. This tool does not verify payouts, exchange currencies, calculate taxes, or send payments.
 
+For Gumroad exports, use the [UTC date-range guide](https://easyfunny.fun/gumroad-csv-date-range/) before comparing local sales dates. Verify column meanings and refunds separately; the CLI does not import payout reports.
+
 Run tests with `node --test reconcile.test.cjs`.
 
 The [browser edition](https://easyfunny.fun/creator-csv-reconciler/?utm_source=ztools_creator_csv) also works locally. A separate offline edition for up to 20 files is available through a license inquiry.
