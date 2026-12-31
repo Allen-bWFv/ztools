@@ -4,6 +4,8 @@ Free browser and offline tools for game localization, CSV review and creator rev
 
 ## Creator sales and monthly splits · 创作者销售与月度分账
 
+- [Creator Cost Recovery Planner](tools/creator-cost-recovery/README.md) models an upfront advance before splitting monthly net. [Open the planner](https://allen-bwfv.github.io/ztools/tools/creator-cost-recovery/).
+
 - [Creator CSV Reconciler](https://easyfunny.fun/creator-csv-reconciler/) compares overlapping sales exports and flags conflicts.
 - [Monthly Creator Split](tools/creator-monthly-split/README.md) applies dated agreements to signed sales and refunds. [Open the free offline browser tool](https://allen-bwfv.github.io/ztools/tools/creator-monthly-split/).
 - [Worked example](https://easyfunny.fun/creator-royalty-split/monthly.html#worked-example) shows how a changed agreement affects allocation. [Optional setup inquiry](https://easyfunny.fun/go/ztools-monthly-inquiry) lists the US$29 pilot scope and terms for discussion. No payment is collected by the tool.

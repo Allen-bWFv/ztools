@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Cost Recovery Planner | EasyFunny</title>
+<meta name="description" content="Plan how a creator team recovers one upfront advance before splitting monthly net proceeds. Calculate locally and export a review CSV.">
+<link rel="canonical" href="https://easyfunny.fun/creator-royalty-split/recoup.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="monthly.css">
+<script defer src="monthly-core.js"></script>
+<script defer src="recoup-core.js"></script>
+<script defer src="recoup-ui.js"></script>
+</head>
+<body>
+<header><a href="https://easyfunny.fun/">EasyFunny</a><a href="https://easyfunny.fun/creator-royalty-split/monthly.html">Monthly split</a><button type="button" id="language">简体中文</button></header>
+<main>
+<p class="eyebrow" data-en="Creator tools · Local calculation" data-zh="创作者工具 · 本地计算">Creator tools · Local calculation</p>
+<h1 data-en="Creator cost recovery planner" data-zh="创作者成本回收计划">Creator cost recovery planner</h1>
+<p class="lead" data-en="Model one upfront advance for one project and currency, then split the remaining monthly proceeds among collaborators." data-zh="为一个项目和币种模拟一笔期初垫资，再按比例分配每月剩余净额。">Model one upfront advance for one project and currency, then split the remaining monthly proceeds among collaborators.</p>
+<section class="panel">
+<h2 data-en="1. Set the recovery agreement" data-zh="1. 填写回收约定">1. Set the recovery agreement</h2>
+<div class="fields">
+<label><span data-en="Advance recipient" data-zh="垫资收款人">Advance recipient</span><input id="recipient" maxlength="100" placeholder="Producer"></label>
+<label><span data-en="Initial advance" data-zh="期初垫资金额">Initial advance</span><input id="advance" inputmode="decimal" placeholder="120.00"></label>
+<label><span data-en="Share of monthly net for recovery (%)" data-zh="每月净额用于回收的比例（%）">Share of monthly net for recovery (%)</span><input id="rate" inputmode="decimal" value="100"></label>
+<label><span data-en="Currency" data-zh="币种">Currency</span><select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>CNY</option><option>SGD</option><option>HKD</option><option>NZD</option></select></label>
+</div>
+<p class="muted" data-en="Recovery is capped at the outstanding advance. The percentage is fixed for all included months. Only one initial advance and recipient are supported." data-zh="回收额不超过未回收垫资。所填比例适用于所有月份。工具仅支持一笔期初垫资和一名收款人。">Recovery is capped at the outstanding advance. The percentage is fixed for all included months. Only one initial advance and recipient are supported.</p>
+</section>
+<section class="panel">
+<h2 data-en="2. Enter monthly net and shares" data-zh="2. 填写每月净额和比例">2. Enter monthly net and shares</h2>
+<button type="button" id="sample" data-en="Load synthetic example" data-zh="载入虚构示例">Load synthetic example</button>
+<label><span data-en="Monthly CSV · month,net" data-zh="月度 CSV · month,net">Monthly CSV · month,net</span><textarea id="months" rows="6" spellcheck="false" placeholder="month,net&#10;2026-01,100.00"></textarea></label>
+<p class="muted" data-en="Use YYYY-MM and nonnegative net after fees and refunds. Enter each month once. Only entered months are included, with the balance carried across gaps. Negative months require separate review." data-zh="使用 YYYY-MM 和扣除费用、退款后的非负净额。每月只填写一次。仅计算已填写月份，余额跨月结转。负数月份需另行核对。">Use YYYY-MM and nonnegative net after fees and refunds. Enter each month once. Only entered months are included, with the balance carried across gaps. Negative months require separate review.</p>
+<label><span data-en="Collaborator CSV · collaborator,percent" data-zh="合作者 CSV · collaborator,percent">Collaborator CSV · collaborator,percent</span><textarea id="shares" rows="5" spellcheck="false" placeholder="collaborator,percent&#10;Writer,60&#10;Artist,40"></textarea></label>
+<p class="muted" data-en="Shares apply to the remainder after recovery and must total 100%. Use a separate calculation if shares change." data-zh="比例用于回收后的余额，合计须为 100%。比例发生变化时请另行计算。">Shares apply to the remainder after recovery and must total 100%. Use a separate calculation if shares change.</p>
+<button class="primary" type="button" id="calculate" data-en="Calculate schedule" data-zh="计算计划">Calculate schedule</button>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" id="results" hidden>
+<h2 data-en="3. Review the schedule" data-zh="3. 核对计划">3. Review the schedule</h2>
+<div id="summary"></div>
+<div class="table-wrap" id="table"></div>
+<button type="button" id="export" data-en="Export review CSV" data-zh="导出核对 CSV">Export review CSV</button>
+</section>
+<section class="panel">
+<h2 data-en="Worked example" data-zh="算例">Worked example</h2>
+<p data-en="With a 120.00 advance, 50% recovery rate and monthly net of 100.00, 180.00 and 100.00, recovery is 50.00, 70.00 and 0.00. The amounts left to split are 50.00, 110.00 and 100.00." data-zh="期初垫资 120.00，回收比例 50%，三个月净额分别为 100.00、180.00、100.00。回收额为 50.00、70.00、0.00，剩余可分配金额为 50.00、110.00、100.00。">With a 120.00 advance, 50% recovery rate and monthly net of 100.00, 180.00 and 100.00, recovery is 50.00, 70.00 and 0.00. The amounts left to split are 50.00, 110.00 and 100.00.</p>
+<p data-en="Recovery is rounded down to the smallest currency unit before the cap. Remaining shares use largest-remainder rounding, with input order breaking ties. The schedule does not send payments or verify contracts. Review prior balances and refund treatment with your team." data-zh="回收额向下取整到分后再应用余额上限。剩余金额按最大余数法分配，余数相同时按输入顺序处理。工具不会付款或核验合同。请与团队核对期初余额和退款处理。">Recovery is rounded down to the smallest currency unit before the cap. Remaining shares use largest-remainder rounding, with input order breaking ties. The schedule does not send payments or verify contracts. Review prior balances and refund treatment with your team.</p>
+<p data-en="Inputs stay in this browser tab. No account is needed." data-zh="输入仅在当前浏览器页面处理，无需账户。">Inputs stay in this browser tab. No account is needed.</p>
+</section>
+<p><a href="https://easyfunny.fun/creator-royalty-split/monthly.html" data-en="Open the historical monthly split calculator" data-zh="打开历史月度分账计算器">Open the historical monthly split calculator</a></p>
+</main>
+<footer><a href="https://easyfunny.fun/privacy-policy.html">Privacy / 隐私</a></footer>
+</body>
+</html>
