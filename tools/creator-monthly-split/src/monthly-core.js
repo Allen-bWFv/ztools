@@ -5,6 +5,25 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
   const currencies = new Set(['USD','EUR','GBP','CAD','AUD','CNY','SGD','HKD','NZD']);
+  // Prefer explicit net columns over gross, regardless of CSV column order.
+  function suggestMapping(headers) {
+    const names=headers.map(h=>String(h).trim().toLowerCase());
+    const aliases={date:['date','created_at','purchase_date','month'],
+      project:['project','project_title','object_name','game','title'],
+      currency:['currency','currency_code'],amount:['amount_delivered','net_amount','net','amount']};
+    const itch=names.some(h=>['object_name','marketplace_fee','source_fee','amount_delivered'].includes(h));
+    const result={};
+    for (const [field,options] of Object.entries(aliases)) {
+      result[field]=-1;
+      for (const option of options) {
+        if (field==='amount' && option==='amount' && itch) continue;
+        const matches=names.flatMap((h,i)=>h===option?[i]:[]);
+        if (matches.length>1) break;
+        if (matches.length===1) {result[field]=matches[0];break;}
+      }
+    }
+    return result;
+  }
   function csv(text) {
     const s = String(text).replace(/^\uFEFF/, '');
     if (s.length > 1000000) throw Error('CSV exceeds 1 MB.');
@@ -161,5 +180,5 @@
       return '"'+s.replace(/"/g,'""')+'"';
     }).join(',')).join('\r\n')+'\r\n';
   }
-  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,exportCSV,quarterly,exportQuarterCSV};
+  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,exportCSV,quarterly,exportQuarterCSV,suggestMapping};
 });

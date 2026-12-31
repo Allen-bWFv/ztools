@@ -18,4 +18,12 @@ Extract the release ZIP and open `index.html`. Use `examples/sales.csv` and past
 
 ## Quarterly summary
 
-After calculating, expand Quarterly summary to export calendar-quarter totals by project, currency and collaborator. Only included months count. Refunds follow the recorded month. This is an allocation summary and does not track payments. The 1.0.0 ZIP predates this feature; the current browser page and source include it. Run `node src/quarterly.test.cjs` for the additional tests.
+After calculating, expand Quarterly summary to export calendar-quarter totals by project, currency and collaborator. Only included months count. Refunds follow the recorded month. This is an allocation summary and does not track payments. The 1.1.0 ZIP includes this feature. The 1.0.0 ZIP predates it. Run `node src/quarterly.test.cjs` for the additional tests.
+
+## itch.io-style CSV import
+
+The mapper recognizes `created_at`, `object_name`, `currency` and `amount_delivered`. It prefers the delivered amount over the gross `amount`. When an itch-style file lacks an explicit net column, choose a verified net column or prepare one before calculating. Check separately charged fees and avoid subtracting fees twice. Use the synthetic itch-style example to try the mapping.
+
+Run `node src/import.test.cjs` and `node src/quarterly.test.cjs` for the additional checks.
+
+[Download Monthly Creator Split 1.1.0](https://github.com/Allen-bWFv/ztools/releases/tag/creator-monthly-split-v1.1.0) includes quarterly summaries and the updated import.

@@ -2,24 +2,24 @@
   'use strict';
   const core=MonthlySplit, $=id=>document.getElementById(id);
   const demo='date,project,currency,amount_delivered\n2026-01-04,Moon Harbor,USD,100.01\n2026-01-20,Moon Harbor,USD,-10.00\n2026-02-07,Moon Harbor,USD,80.00\n2026-02-10,Paper Islands,EUR,20.00\n';
+  const itchDemo='created_at,object_name,currency,amount,source_fee,marketplace_fee,amount_delivered\n2026-01-04 12:00:00,Moon Harbor,USD,10.00,0.59,1.00,8.41\n2026-01-20 09:00:00,Moon Harbor,USD,-5.00,-0.15,-0.50,-4.35\n2026-02-10 10:00:00,Paper Islands,EUR,20.00,0.80,2.00,17.20\n';
   const agreement='project,effective_month,collaborator,percent\nMoon Harbor,2026-01,Writer,60\nMoon Harbor,2026-01,Artist,40\nMoon Harbor,2026-02,Writer,50\nMoon Harbor,2026-02,Artist,50\nPaper Islands,2026-01,Composer,100\n';
   let sales=null, results=null, zh=false;
   const names=['date','project','currency','amount'];
   const labels={date:['Date','日期'],project:['Project','项目'],currency:['Currency','币种'],amount:['Signed net amount','带符号的净额']};
-  const aliases={date:['date','created_at','purchase_date','month'],project:['project','project_title','game','title'],
-    currency:['currency','currency_code'],amount:['amount_delivered','net','net_amount','amount']};
   const t=(en,cn)=>zh?cn:en;
   function invalidate() { results=null; $('results').hidden=true; $('status').textContent=''; }
   function mapping(reset=false) {
     const previous=Object.fromEntries(names.map(k=>[k,reset?undefined:$('map-'+k)?.value]));
     const box=$('mapping'); box.replaceChildren();
     if (!sales) return;
+    const suggested=core.suggestMapping(sales.headers);
     for (const k of names) {
       const label=document.createElement('label'), select=document.createElement('select');
       label.append(t(...labels[k])); select.id='map-'+k;
       const empty=document.createElement('option'); empty.value=''; empty.textContent=t('Choose column','选择列'); select.append(empty);
       sales.headers.forEach((h,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=h;select.append(o);});
-      const i=sales.headers.findIndex(h=>aliases[k].includes(h.toLowerCase()));
+      const i=suggested[k];
       select.value=previous[k]!==undefined?previous[k]:i<0?'':String(i);
       select.addEventListener('change',invalidate); label.append(select); box.append(label);
     }
@@ -85,6 +85,7 @@
     finally {e.target.value='';}
   });
   $('sample').addEventListener('click',()=>{load(demo,t('Synthetic example','虚构示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('itch-sample').addEventListener('click',()=>{load(itchDemo,t('Synthetic itch-style example','虚构 itch 格式示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
   for (const id of ['rules','from','to']) $(id).addEventListener('input',invalidate);
   $('template').addEventListener('click',()=>download(agreement,'creator-agreements-example.csv'));
   $('calculate').addEventListener('click',()=>{
