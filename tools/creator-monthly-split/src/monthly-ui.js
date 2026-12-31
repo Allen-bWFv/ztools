@@ -3,18 +3,34 @@
   const core=MonthlySplit, $=id=>document.getElementById(id);
   const demo='date,project,currency,amount_delivered\n2026-01-04,Moon Harbor,USD,100.01\n2026-01-20,Moon Harbor,USD,-10.00\n2026-02-07,Moon Harbor,USD,80.00\n2026-02-10,Paper Islands,EUR,20.00\n';
   const itchDemo='created_at,object_name,currency,amount,source_fee,marketplace_fee,amount_delivered\n2026-01-04 12:00:00,Moon Harbor,USD,10.00,0.59,1.00,8.41\n2026-01-20 09:00:00,Moon Harbor,USD,-5.00,-0.15,-0.50,-4.35\n2026-02-10 10:00:00,Paper Islands,EUR,20.00,0.80,2.00,17.20\n';
+  const linkedDemo='date,project,currency,amount_delivered,transaction_id,original_transaction_id\n2026-01-04,Moon Harbor,USD,100.00,S1,\n2026-02-07,Moon Harbor,USD,80.00,S2,\n2026-02-10,Moon Harbor,USD,-20.00,R1,S1\n';
   const agreement='project,effective_month,collaborator,percent\nMoon Harbor,2026-01,Writer,60\nMoon Harbor,2026-01,Artist,40\nMoon Harbor,2026-02,Writer,50\nMoon Harbor,2026-02,Artist,50\nPaper Islands,2026-01,Composer,100\n';
-  let sales=null, results=null, zh=false;
+  let sales=null, results=null, zh=false, userFile=false;
+  function action(name) {
+    if (!userFile || location.origin!=='https://easyfunny.fun') return;
+    const paths={calculated:'/creator-royalty-split/__m/monthly-calculated',
+      exported:'/creator-royalty-split/__m/monthly-exported',
+      quarterly:'/creator-royalty-split/__m/quarterly-exported'};
+    if (!Object.hasOwn(paths,name)) return;
+    try {
+      fetch(paths[name],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+        cache:'no-store',keepalive:true}).catch(()=>{});
+    } catch (_) {}
+  }
   const names=['date','project','currency','amount'];
-  const labels={date:['Date','日期'],project:['Project','项目'],currency:['Currency','币种'],amount:['Signed net amount','带符号的净额']};
+  const labels={date:['Date','日期'],project:['Project','项目'],currency:['Currency','币种'],amount:['Signed net amount','带符号的净额'],
+    id:['Transaction ID','交易 ID'],original:['Original sale ID','原销售 ID']};
+  const activeNames=()=>$('linked').checked?[...names,'id','original']:names;
   const t=(en,cn)=>zh?cn:en;
   function invalidate() { results=null; $('results').hidden=true; $('status').textContent=''; }
   function mapping(reset=false) {
-    const previous=Object.fromEntries(names.map(k=>[k,reset?undefined:$('map-'+k)?.value]));
+    const previous=Object.fromEntries([...names,'id','original'].map(k=>[k,reset?undefined:$('map-'+k)?.value]));
     const box=$('mapping'); box.replaceChildren();
     if (!sales) return;
     const suggested=core.suggestMapping(sales.headers);
-    for (const k of names) {
+    suggested.id=sales.headers.findIndex(h=>h.toLowerCase()==='transaction_id');
+    suggested.original=sales.headers.findIndex(h=>h.toLowerCase()==='original_transaction_id');
+    for (const k of activeNames()) {
       const label=document.createElement('label'), select=document.createElement('select');
       label.append(t(...labels[k])); select.id='map-'+k;
       const empty=document.createElement('option'); empty.value=''; empty.textContent=t('Choose column','选择列'); select.append(empty);
@@ -24,8 +40,8 @@
       select.addEventListener('change',invalidate); label.append(select); box.append(label);
     }
   }
-  function load(text, name) {
-    const parsed=core.csv(text); sales=parsed; invalidate(); mapping(true);
+  function load(text, name, fromFile=false) {
+    const parsed=core.csv(text); sales=parsed; userFile=fromFile; invalidate(); mapping(true);
     $('source').textContent=name+' · '+sales.rows.length+' '+t('rows loaded. Verify column mapping.','行已载入，请核对列映射。');
   }
   function download(text, name) {
@@ -80,25 +96,28 @@
     const f=e.target.files[0]; if (!f) return;
     try {
       if (f.size>1000000) throw Error('CSV exceeds 1 MB.');
-      load(await f.text(),t('Sales CSV','销售 CSV'));
-    } catch (err) {sales=null;invalidate();mapping();$('source').textContent=err.message;}
+      load(await f.text(),t('Sales CSV','销售 CSV'),true);
+    } catch (err) {sales=null;userFile=false;invalidate();mapping();$('source').textContent=err.message;}
     finally {e.target.value='';}
   });
-  $('sample').addEventListener('click',()=>{load(demo,t('Synthetic example','虚构示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
-  $('itch-sample').addEventListener('click',()=>{load(itchDemo,t('Synthetic itch-style example','虚构 itch 格式示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('sample').addEventListener('click',()=>{$('linked').checked=false;load(demo,t('Synthetic example','虚构示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('itch-sample').addEventListener('click',()=>{$('linked').checked=false;load(itchDemo,t('Synthetic itch-style example','虚构 itch 格式示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('linked-sample').addEventListener('click',()=>{$('linked').checked=true;load(linkedDemo,t('Synthetic linked refund example','虚构原交易退款示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('linked').addEventListener('change',()=>{invalidate();mapping();});
   for (const id of ['rules','from','to']) $(id).addEventListener('input',invalidate);
   $('template').addEventListener('click',()=>download(agreement,'creator-agreements-example.csv'));
   $('calculate').addEventListener('click',()=>{
     try {
       invalidate(); if (!sales) throw Error('Load a sales CSV first.');
-      const map=Object.fromEntries(names.map(k=>{const v=$('map-'+k).value;return [k,v===''?-1:Number(v)];}));
-      results=core.calculate(sales,map,$('rules').value,$('from').value,$('to').value);
-      draw(results); $('status').textContent=t('Calculated. Review before exporting.','已计算，请核对后导出。');
+      const map=Object.fromEntries(activeNames().map(k=>{const v=$('map-'+k).value;return [k,v===''?-1:Number(v)];}));
+      const calculate=$('linked').checked?core.calculateLinked:core.calculate;
+      results=calculate(sales,map,$('rules').value,$('from').value,$('to').value);
+      draw(results); $('status').textContent=t('Calculated. Review before exporting.','已计算，请核对后导出。'); action('calculated');
     } catch (err) {$('status').textContent=err.message;}
   });
-  $('export').addEventListener('click',()=>{if(results)download(core.exportCSV(results),'monthly-creator-split.csv');});
+  $('export').addEventListener('click',()=>{if(results){download(core.exportCSV(results),'monthly-creator-split.csv');action('exported');}});
   $('quarter-export').addEventListener('click',()=>{
-    if(results)download(core.exportQuarterCSV(core.quarterly(results)),'quarterly-creator-split.csv');
+    if(results){download(core.exportQuarterCSV(core.quarterly(results)),'quarterly-creator-split.csv');action('quarterly');}
   });
   $('language').addEventListener('click',()=>{
     zh=!zh;document.documentElement.lang=zh?'zh-CN':'en';$('language').textContent=zh?'English':'简体中文';

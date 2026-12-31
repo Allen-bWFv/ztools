@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="monthly.css">
 <script defer src="monthly-core.js"></script>
 <script defer src="monthly-ui.js"></script>
-
 </head>
 <body>
 <header><a href="/">EasyFunny</a><a href="/creator-royalty-split/">Project split</a><button id="language" type="button">简体中文</button></header>
@@ -19,7 +18,7 @@
 <h1 data-en="Monthly creator revenue split" data-zh="创作者月度分账">Monthly creator revenue split</h1>
 <p class="lead" data-en="Allocate monthly proceeds using the agreement in effect for each project and month." data-zh="按项目和月份适用的约定比例分配款项。">Allocate monthly proceeds using the agreement in effect for each project and month.</p>
 
-<p class="muted"><a href="https://github.com/Allen-bWFv/ztools/releases/download/creator-monthly-split-v1.0.0/creator-monthly-split-1.0.0.zip" data-en="Download offline ZIP 1.0.0" data-zh="下载离线 ZIP 1.0.0">Download offline ZIP 1.0.0</a> · <a href="https://github.com/Allen-bWFv/ztools/releases/download/creator-monthly-split-v1.0.0/creator-monthly-split-1.0.0.zip.sha256">SHA-256</a></p>
+<p class="muted"><a href="https://easyfunny.fun/creator-royalty-split/recoup.html" data-en="Plan upfront cost recovery before splitting" data-zh="先回收期初垫资再分账">Plan upfront cost recovery before splitting</a></p>
 <p class="muted"><a href="https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry" data-en="Optional paid setup · US$29 pilot reference" data-zh="可选付费配置 · 试点参考价 29 美元">Optional paid setup · US$29 pilot reference</a></p>
 <section class="panel">
 <h2 data-en="1. Load sales" data-zh="1. 导入销售记录">1. Load sales</h2>
@@ -28,8 +27,11 @@
 <label class="file"><span data-en="Open sales CSV" data-zh="打开销售 CSV">Open sales CSV</span><input id="sales" type="file" accept=".csv,text/csv"></label>
 <button id="itch-sample" type="button" data-en="Load synthetic itch.io-style CSV" data-zh="载入虚构 itch.io 格式 CSV">Load synthetic itch.io-style CSV</button>
 <button id="sample" type="button" data-en="Load synthetic example" data-zh="载入虚构示例">Load synthetic example</button>
+<button id="linked-sample" type="button" data-en="Load linked refund example" data-zh="载入原交易退款示例">Load linked refund example</button>
 </div>
 <p id="source" role="status"></p>
+<label><input id="linked" type="checkbox"> <span data-en="Match refunds to original sales" data-zh="按原销售匹配退款">Match refunds to original sales</span></label>
+<p class="muted" data-en="Optional. Supply a unique transaction ID on every row and the original sale ID on each negative refund row. Include the original sales even if outside the selected months. Refunds use the original sale’s agreement and are booked in the refund month. IDs stay in this tab and are excluded from exports." data-zh="选填。每行须有唯一交易 ID，每笔负数退款须填写原销售 ID。即使原销售不在所选月份内，也须包含该行。退款按原销售约定分配，记入退款月份。ID 仅在本页处理，不会导出。">Optional. Supply a unique transaction ID on every row and the original sale ID on each negative refund row. Include the original sales even if outside the selected months. Refunds use the original sale’s agreement and are booked in the refund month. IDs stay in this tab and are excluded from exports.</p>
 <div id="mapping" class="fields"></div>
 <p class="muted" data-en="For itch.io-style exports, map object_name to Project and amount_delivered to Signed net amount. The historical itch.io definition subtracts source and marketplace fees from amount. Check your actual export and separately charged fees before allocating. Do not subtract a fee twice. If amount_delivered is missing, select a verified net column or prepare one yourself." data-zh="对于 itch.io 格式，项目对应 object_name，带符号的净额对应 amount_delivered。itch.io 曾将其定义为 amount 减去 source_fee 和 marketplace_fee。分账前请核对实际导出及另行收取的费用，避免重复扣费。缺少 amount_delivered 时，请选择已核实的净额列或自行整理。">For itch.io-style exports, map object_name to Project and amount_delivered to Signed net amount. The historical itch.io definition subtracts source and marketplace fees from amount. Check your actual export and separately charged fees before allocating. Do not subtract a fee twice. If amount_delivered is missing, select a verified net column or prepare one yourself.</p>
 <p class="muted"><a href="https://itch.io/t/29483/include-final-developer-cut-when-exporting-purchases-as-csv" data-en="Historical itch.io column explanation" data-zh="itch.io 历史列说明">Historical itch.io column explanation</a></p>
@@ -45,7 +47,7 @@
 </section>
 <section class="panel">
 <h2 data-en="3. Review allocations" data-zh="3. 核对分账">3. Review allocations</h2>
-<p data-en="Monthly net amounts, including negative totals, are allocated using that month’s rule. A refund is assigned to its recorded month. Review your agreement if refunds must follow the original sale’s rate." data-zh="按当月约定分配净额，包括负数总额。退款按记录月份处理。若约定要求按原销售比例退款，请另行核对。">Monthly net amounts, including negative totals, are allocated using that month’s rule. A refund is assigned to its recorded month. Review your agreement if refunds must follow the original sale’s rate.</p>
+<p data-en="By default, refunds use the recorded month’s agreement. With matching enabled, refunds use the original sale’s agreement and are shown in the refund month, in a separate row when the effective rule differs. Rounding is by month and effective rule; verify against your contract." data-zh="默认按退款入账月份的约定分配。启用匹配后，退款使用原销售约定，记入退款月份。生效约定不同时分行显示。金额按月份和生效约定舍入，请核对合同。">By default, refunds use the recorded month’s agreement. With matching enabled, refunds use the original sale’s agreement and are shown in the refund month, in a separate row when the effective rule differs. Rounding is by month and effective rule; verify against your contract.</p>
 <button class="primary" id="calculate" type="button" data-en="Calculate monthly split" data-zh="计算月度分账">Calculate monthly split</button>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="results" hidden><div id="summary"></div><div id="table"></div>
@@ -69,12 +71,12 @@
 <tr><td>2026-02</td><td>Paper Islands</td><td>EUR</td><td data-en="Composer" data-zh="作曲者">Composer</td><td>20.00</td></tr>
 </tbody></table></div>
 <p data-en="January totals USD 90.01. The extra cent goes to the writer after rounding, so the allocations still add up to 90.01. Paper Islands uses a separate EUR agreement. No exchange rate is applied." data-zh="一月净额为 90.01 美元。按分币舍入后，余下的一分分给作者，分配合计仍为 90.01。Paper Islands 使用独立的欧元约定，不进行汇率转换。">January totals USD 90.01. The extra cent goes to the writer after rounding, so the allocations still add up to 90.01. Paper Islands uses a separate EUR agreement. No exchange rate is applied.</p>
-<p data-en="If a refund arrives in a later month, the tool uses that later month's agreement. Review the contract manually if the refund must use the original sale's rate." data-zh="如果退款在之后的月份入账，工具使用入账月份的约定。若合同要求按原销售比例退款，请人工核对。">If a refund arrives in a later month, the tool uses that later month's agreement. Review the contract manually if the refund must use the original sale's rate.</p>
+<p data-en="For a later refund, the default uses the refund month’s agreement. Enable original-sale matching and include transaction references to use the original agreement instead. Use the linked refund example to compare both methods." data-zh="跨月退款默认使用退款月份的约定。启用原销售匹配并提供交易引用后，可使用原销售约定。载入原交易退款示例可比较两种计算方式。">For a later refund, the default uses the refund month’s agreement. Enable original-sale matching and include transaction references to use the original agreement instead. Use the linked refund example to compare both methods.</p>
 </section>
 
 <p class="muted" data-en="This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money." data-zh="本工具不验证付款、不判断税务或合同义务、不兑换币种，也不转账。">This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money.</p>
 
-<section class="panel"><h2 data-en="Optional paid setup" data-zh="可选付费配置">Optional paid setup</h2><p><a href="https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry" data-en="Open the hosted private inquiry form" data-zh="打开在线私密询价表单">Open the hosted private inquiry form</a></p></section>
+<section class="panel"><p><a href="https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry" data-en="Request optional setup on EasyFunny" data-zh="在 EasyFunny 询问可选配置">Request optional setup on EasyFunny</a></p></section>
 </main>
 <footer><a href="/creator-royalty-split/">Project split</a><a href="/privacy-policy.html">Privacy</a></footer>
 </body>

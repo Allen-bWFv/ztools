@@ -157,6 +157,54 @@
       return '"'+s.replace(/"/g,'""')+'"';
     }).join(',')).join('\r\n')+'\r\n';
   }
+  // Explicit opt-in. A refund is booked in its recorded month using the rule
+  // effective on the referenced sale date. IDs never appear in exported rows.
+  function calculateLinked(sales, mapping, ruleText, from='', to='') {
+    if (from) month(from); if (to) month(to);
+    if (from && to && from>to) throw Error('Start month must not follow end month.');
+    const indices=['date','project','currency','amount','id','original'].map(k=>mapping[k]);
+    if (indices.some(i=>!Number.isInteger(i) || i<0 || i>=sales.headers.length) ||
+        new Set(indices).size!==6) throw Error('Choose six distinct source columns.');
+    const byProject=rules(ruleText), records=new Map(), entries=[];
+    for (let i=0;i<sales.rows.length;i++) {
+      try {
+        const [d,p,c,a,id,original]=indices.map(j=>sales.rows[i][j].trim());
+        const period=dateMonth(d), day=d.slice(0,10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error('Linked refunds require full ISO dates.');
+        const project=label(p,'project'), currency=c.toUpperCase(), amount=cents(a);
+        if (!currencies.has(currency)) throw Error('Unsupported currency.');
+        if (!id || id.length>200 || original.length>200 || /[\x00-\x1f\x7f]/.test(id+original)) throw Error('Invalid transaction ID.');
+        if (records.has(id)) throw Error('Duplicate transaction ID.');
+        if (amount<0n && !original) throw Error('Refund needs an original transaction ID.');
+        if (amount>=0n && original) throw Error('Only refunds may reference an original transaction.');
+        const entry={period,day,project,currency,amount,id,original,row:i+2,refunded:0n};
+        records.set(id,entry); entries.push(entry);
+      } catch(e) { throw Error('Sales row '+(i+2)+': '+e.message); }
+    }
+    for (const entry of entries) if (entry.amount<0n) {
+      const sale=records.get(entry.original);
+      if (!sale || sale.amount<=0n) throw Error('Sales row '+entry.row+': Original positive sale not found.');
+      if (sale.project!==entry.project || sale.currency!==entry.currency) throw Error('Sales row '+entry.row+': Original project or currency differs.');
+      if (sale.day>entry.day) throw Error('Sales row '+entry.row+': Refund precedes the original sale.');
+      sale.refunded-=entry.amount;
+      if (sale.refunded>sale.amount) throw Error('Sales row '+entry.row+': Refunds exceed the original net amount.');
+    }
+    const groups=new Map();
+    for (const entry of entries) {
+      const {period,project,currency,amount}=entry;
+      if ((from && period<from) || (to && period>to)) continue;
+      const rateMonth=amount<0n?records.get(entry.original).period:period;
+      const versions=byProject.get(project);
+      const eligible=versions?[...versions.keys()].filter(m=>m<=rateMonth).sort():[];
+      if (!eligible.length) throw Error('No effective rule for '+project+' in '+rateMonth+'.');
+      const effective=eligible[eligible.length-1], key=JSON.stringify([period,project,currency,effective]);
+      if (!groups.has(key)) groups.set(key,{period,project,currency,effective,total:0n,rows:0});
+      const g=groups.get(key); g.total+=amount; g.rows++;
+    }
+    if (!groups.size) throw Error('No sales rows in the selected period.');
+    return [...groups.values()].map(g=>({...g,parts:allocate(g.total,byProject.get(g.project).get(g.effective))}))
+      .sort((a,b)=>JSON.stringify([a.period,a.project,a.currency,a.effective]).localeCompare(JSON.stringify([b.period,b.project,b.currency,b.effective])));
+  }
   function quarterly(groups) {
     const totals=new Map();
     for (const g of groups) {
@@ -180,5 +228,5 @@
       return '"'+s.replace(/"/g,'""')+'"';
     }).join(',')).join('\r\n')+'\r\n';
   }
-  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,exportCSV,quarterly,exportQuarterCSV,suggestMapping};
+  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,calculateLinked,exportCSV,quarterly,exportQuarterCSV,suggestMapping};
 });

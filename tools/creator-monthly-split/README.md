@@ -27,3 +27,11 @@ The mapper recognizes `created_at`, `object_name`, `currency` and `amount_delive
 Run `node src/import.test.cjs` and `node src/quarterly.test.cjs` for the additional checks.
 
 [Download Monthly Creator Split 1.1.0](https://github.com/Allen-bWFv/ztools/releases/tag/creator-monthly-split-v1.1.0) includes quarterly summaries and the updated import.
+
+## Original-sale refund matching
+
+Enable **Match refunds to original sales** when the agreement requires the original sale's rate. Map unique transaction IDs and original sale IDs. Include original sales outside the selected months. Negative rows must reference a positive sale in the same project and currency; cumulative refunds may not exceed its net amount. Use full ISO dates.
+
+Refunds are booked in the refund month using the original effective agreement. Different effective agreements appear on separate rows. Rounding is by month and effective rule. IDs stay in the browser and are excluded from exports. The default remains recorded-month allocation. Check the agreement and source amounts before using the results.
+
+Run `node --test src/linked-refunds.test.cjs` for the linked-refund tests.

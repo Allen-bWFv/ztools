@@ -30,7 +30,6 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
 </style>
 
 
-
 </head>
 <body>
 <header><a href="https://easyfunny.fun/">EasyFunny</a><a href="https://easyfunny.fun/creator-royalty-split/">Project split</a><button id="language" type="button">简体中文</button></header>
@@ -39,7 +38,7 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
 <h1 data-en="Monthly creator revenue split" data-zh="创作者月度分账">Monthly creator revenue split</h1>
 <p class="lead" data-en="Allocate monthly proceeds using the agreement in effect for each project and month." data-zh="按项目和月份适用的约定比例分配款项。">Allocate monthly proceeds using the agreement in effect for each project and month.</p>
 
-<p class="muted"><a href="https://github.com/Allen-bWFv/ztools/releases/download/creator-monthly-split-v1.0.0/creator-monthly-split-1.0.0.zip" data-en="Download offline ZIP 1.0.0" data-zh="下载离线 ZIP 1.0.0">Download offline ZIP 1.0.0</a> · <a href="https://github.com/Allen-bWFv/ztools/releases/download/creator-monthly-split-v1.0.0/creator-monthly-split-1.0.0.zip.sha256">SHA-256</a></p>
+<p class="muted"><a href="https://easyfunny.fun/creator-royalty-split/recoup.html" data-en="Plan upfront cost recovery before splitting" data-zh="先回收期初垫资再分账">Plan upfront cost recovery before splitting</a></p>
 <p class="muted"><a href="https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry" data-en="Optional paid setup · US$29 pilot reference" data-zh="可选付费配置 · 试点参考价 29 美元">Optional paid setup · US$29 pilot reference</a></p>
 <section class="panel">
 <h2 data-en="1. Load sales" data-zh="1. 导入销售记录">1. Load sales</h2>
@@ -48,8 +47,11 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
 <label class="file"><span data-en="Open sales CSV" data-zh="打开销售 CSV">Open sales CSV</span><input id="sales" type="file" accept=".csv,text/csv"></label>
 <button id="itch-sample" type="button" data-en="Load synthetic itch.io-style CSV" data-zh="载入虚构 itch.io 格式 CSV">Load synthetic itch.io-style CSV</button>
 <button id="sample" type="button" data-en="Load synthetic example" data-zh="载入虚构示例">Load synthetic example</button>
+<button id="linked-sample" type="button" data-en="Load linked refund example" data-zh="载入原交易退款示例">Load linked refund example</button>
 </div>
 <p id="source" role="status"></p>
+<label><input id="linked" type="checkbox"> <span data-en="Match refunds to original sales" data-zh="按原销售匹配退款">Match refunds to original sales</span></label>
+<p class="muted" data-en="Optional. Supply a unique transaction ID on every row and the original sale ID on each negative refund row. Include the original sales even if outside the selected months. Refunds use the original sale’s agreement and are booked in the refund month. IDs stay in this tab and are excluded from exports." data-zh="选填。每行须有唯一交易 ID，每笔负数退款须填写原销售 ID。即使原销售不在所选月份内，也须包含该行。退款按原销售约定分配，记入退款月份。ID 仅在本页处理，不会导出。">Optional. Supply a unique transaction ID on every row and the original sale ID on each negative refund row. Include the original sales even if outside the selected months. Refunds use the original sale’s agreement and are booked in the refund month. IDs stay in this tab and are excluded from exports.</p>
 <div id="mapping" class="fields"></div>
 <p class="muted" data-en="For itch.io-style exports, map object_name to Project and amount_delivered to Signed net amount. The historical itch.io definition subtracts source and marketplace fees from amount. Check your actual export and separately charged fees before allocating. Do not subtract a fee twice. If amount_delivered is missing, select a verified net column or prepare one yourself." data-zh="对于 itch.io 格式，项目对应 object_name，带符号的净额对应 amount_delivered。itch.io 曾将其定义为 amount 减去 source_fee 和 marketplace_fee。分账前请核对实际导出及另行收取的费用，避免重复扣费。缺少 amount_delivered 时，请选择已核实的净额列或自行整理。">For itch.io-style exports, map object_name to Project and amount_delivered to Signed net amount. The historical itch.io definition subtracts source and marketplace fees from amount. Check your actual export and separately charged fees before allocating. Do not subtract a fee twice. If amount_delivered is missing, select a verified net column or prepare one yourself.</p>
 <p class="muted"><a href="https://itch.io/t/29483/include-final-developer-cut-when-exporting-purchases-as-csv" data-en="Historical itch.io column explanation" data-zh="itch.io 历史列说明">Historical itch.io column explanation</a></p>
@@ -65,7 +67,7 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
 </section>
 <section class="panel">
 <h2 data-en="3. Review allocations" data-zh="3. 核对分账">3. Review allocations</h2>
-<p data-en="Monthly net amounts, including negative totals, are allocated using that month’s rule. A refund is assigned to its recorded month. Review your agreement if refunds must follow the original sale’s rate." data-zh="按当月约定分配净额，包括负数总额。退款按记录月份处理。若约定要求按原销售比例退款，请另行核对。">Monthly net amounts, including negative totals, are allocated using that month’s rule. A refund is assigned to its recorded month. Review your agreement if refunds must follow the original sale’s rate.</p>
+<p data-en="By default, refunds use the recorded month’s agreement. With matching enabled, refunds use the original sale’s agreement and are shown in the refund month, in a separate row when the effective rule differs. Rounding is by month and effective rule; verify against your contract." data-zh="默认按退款入账月份的约定分配。启用匹配后，退款使用原销售约定，记入退款月份。生效约定不同时分行显示。金额按月份和生效约定舍入，请核对合同。">By default, refunds use the recorded month’s agreement. With matching enabled, refunds use the original sale’s agreement and are shown in the refund month, in a separate row when the effective rule differs. Rounding is by month and effective rule; verify against your contract.</p>
 <button class="primary" id="calculate" type="button" data-en="Calculate monthly split" data-zh="计算月度分账">Calculate monthly split</button>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="results" hidden><div id="summary"></div><div id="table"></div>
@@ -89,12 +91,12 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
 <tr><td>2026-02</td><td>Paper Islands</td><td>EUR</td><td data-en="Composer" data-zh="作曲者">Composer</td><td>20.00</td></tr>
 </tbody></table></div>
 <p data-en="January totals USD 90.01. The extra cent goes to the writer after rounding, so the allocations still add up to 90.01. Paper Islands uses a separate EUR agreement. No exchange rate is applied." data-zh="一月净额为 90.01 美元。按分币舍入后，余下的一分分给作者，分配合计仍为 90.01。Paper Islands 使用独立的欧元约定，不进行汇率转换。">January totals USD 90.01. The extra cent goes to the writer after rounding, so the allocations still add up to 90.01. Paper Islands uses a separate EUR agreement. No exchange rate is applied.</p>
-<p data-en="If a refund arrives in a later month, the tool uses that later month's agreement. Review the contract manually if the refund must use the original sale's rate." data-zh="如果退款在之后的月份入账，工具使用入账月份的约定。若合同要求按原销售比例退款，请人工核对。">If a refund arrives in a later month, the tool uses that later month's agreement. Review the contract manually if the refund must use the original sale's rate.</p>
+<p data-en="For a later refund, the default uses the refund month’s agreement. Enable original-sale matching and include transaction references to use the original agreement instead. Use the linked refund example to compare both methods." data-zh="跨月退款默认使用退款月份的约定。启用原销售匹配并提供交易引用后，可使用原销售约定。载入原交易退款示例可比较两种计算方式。">For a later refund, the default uses the refund month’s agreement. Enable original-sale matching and include transaction references to use the original agreement instead. Use the linked refund example to compare both methods.</p>
 </section>
 
 <p class="muted" data-en="This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money." data-zh="本工具不验证付款、不判断税务或合同义务、不兑换币种，也不转账。">This calculator does not verify payments, determine tax or contract obligations, convert currencies, or transfer money.</p>
 
-<section class="panel"><h2 data-en="Optional paid setup" data-zh="可选付费配置">Optional paid setup</h2><p><a href="https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry" data-en="Open the hosted private inquiry form" data-zh="打开在线私密询价表单">Open the hosted private inquiry form</a></p></section>
+<section class="panel"><p><a href="https://easyfunny.fun/creator-royalty-split/monthly.html#monthly-inquiry" data-en="Request optional setup on EasyFunny" data-zh="在 EasyFunny 询问可选配置">Request optional setup on EasyFunny</a></p></section>
 </main>
 <footer><a href="https://easyfunny.fun/creator-royalty-split/">Project split</a><a href="https://easyfunny.fun/privacy-policy.html">Privacy</a></footer>
 <script>
@@ -257,6 +259,54 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
       return '"'+s.replace(/"/g,'""')+'"';
     }).join(',')).join('\r\n')+'\r\n';
   }
+  // Explicit opt-in. A refund is booked in its recorded month using the rule
+  // effective on the referenced sale date. IDs never appear in exported rows.
+  function calculateLinked(sales, mapping, ruleText, from='', to='') {
+    if (from) month(from); if (to) month(to);
+    if (from && to && from>to) throw Error('Start month must not follow end month.');
+    const indices=['date','project','currency','amount','id','original'].map(k=>mapping[k]);
+    if (indices.some(i=>!Number.isInteger(i) || i<0 || i>=sales.headers.length) ||
+        new Set(indices).size!==6) throw Error('Choose six distinct source columns.');
+    const byProject=rules(ruleText), records=new Map(), entries=[];
+    for (let i=0;i<sales.rows.length;i++) {
+      try {
+        const [d,p,c,a,id,original]=indices.map(j=>sales.rows[i][j].trim());
+        const period=dateMonth(d), day=d.slice(0,10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error('Linked refunds require full ISO dates.');
+        const project=label(p,'project'), currency=c.toUpperCase(), amount=cents(a);
+        if (!currencies.has(currency)) throw Error('Unsupported currency.');
+        if (!id || id.length>200 || original.length>200 || /[\x00-\x1f\x7f]/.test(id+original)) throw Error('Invalid transaction ID.');
+        if (records.has(id)) throw Error('Duplicate transaction ID.');
+        if (amount<0n && !original) throw Error('Refund needs an original transaction ID.');
+        if (amount>=0n && original) throw Error('Only refunds may reference an original transaction.');
+        const entry={period,day,project,currency,amount,id,original,row:i+2,refunded:0n};
+        records.set(id,entry); entries.push(entry);
+      } catch(e) { throw Error('Sales row '+(i+2)+': '+e.message); }
+    }
+    for (const entry of entries) if (entry.amount<0n) {
+      const sale=records.get(entry.original);
+      if (!sale || sale.amount<=0n) throw Error('Sales row '+entry.row+': Original positive sale not found.');
+      if (sale.project!==entry.project || sale.currency!==entry.currency) throw Error('Sales row '+entry.row+': Original project or currency differs.');
+      if (sale.day>entry.day) throw Error('Sales row '+entry.row+': Refund precedes the original sale.');
+      sale.refunded-=entry.amount;
+      if (sale.refunded>sale.amount) throw Error('Sales row '+entry.row+': Refunds exceed the original net amount.');
+    }
+    const groups=new Map();
+    for (const entry of entries) {
+      const {period,project,currency,amount}=entry;
+      if ((from && period<from) || (to && period>to)) continue;
+      const rateMonth=amount<0n?records.get(entry.original).period:period;
+      const versions=byProject.get(project);
+      const eligible=versions?[...versions.keys()].filter(m=>m<=rateMonth).sort():[];
+      if (!eligible.length) throw Error('No effective rule for '+project+' in '+rateMonth+'.');
+      const effective=eligible[eligible.length-1], key=JSON.stringify([period,project,currency,effective]);
+      if (!groups.has(key)) groups.set(key,{period,project,currency,effective,total:0n,rows:0});
+      const g=groups.get(key); g.total+=amount; g.rows++;
+    }
+    if (!groups.size) throw Error('No sales rows in the selected period.');
+    return [...groups.values()].map(g=>({...g,parts:allocate(g.total,byProject.get(g.project).get(g.effective))}))
+      .sort((a,b)=>JSON.stringify([a.period,a.project,a.currency,a.effective]).localeCompare(JSON.stringify([b.period,b.project,b.currency,b.effective])));
+  }
   function quarterly(groups) {
     const totals=new Map();
     for (const g of groups) {
@@ -280,7 +330,7 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
       return '"'+s.replace(/"/g,'""')+'"';
     }).join(',')).join('\r\n')+'\r\n';
   }
-  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,exportCSV,quarterly,exportQuarterCSV,suggestMapping};
+  return {csv,cents,money,month,dateMonth,rules,allocate,calculate,calculateLinked,exportCSV,quarterly,exportQuarterCSV,suggestMapping};
 });
 
 </script>
@@ -290,18 +340,34 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
   const core=MonthlySplit, $=id=>document.getElementById(id);
   const demo='date,project,currency,amount_delivered\n2026-01-04,Moon Harbor,USD,100.01\n2026-01-20,Moon Harbor,USD,-10.00\n2026-02-07,Moon Harbor,USD,80.00\n2026-02-10,Paper Islands,EUR,20.00\n';
   const itchDemo='created_at,object_name,currency,amount,source_fee,marketplace_fee,amount_delivered\n2026-01-04 12:00:00,Moon Harbor,USD,10.00,0.59,1.00,8.41\n2026-01-20 09:00:00,Moon Harbor,USD,-5.00,-0.15,-0.50,-4.35\n2026-02-10 10:00:00,Paper Islands,EUR,20.00,0.80,2.00,17.20\n';
+  const linkedDemo='date,project,currency,amount_delivered,transaction_id,original_transaction_id\n2026-01-04,Moon Harbor,USD,100.00,S1,\n2026-02-07,Moon Harbor,USD,80.00,S2,\n2026-02-10,Moon Harbor,USD,-20.00,R1,S1\n';
   const agreement='project,effective_month,collaborator,percent\nMoon Harbor,2026-01,Writer,60\nMoon Harbor,2026-01,Artist,40\nMoon Harbor,2026-02,Writer,50\nMoon Harbor,2026-02,Artist,50\nPaper Islands,2026-01,Composer,100\n';
-  let sales=null, results=null, zh=false;
+  let sales=null, results=null, zh=false, userFile=false;
+  function action(name) {
+    if (!userFile || location.origin!=='https://easyfunny.fun') return;
+    const paths={calculated:'/creator-royalty-split/__m/monthly-calculated',
+      exported:'/creator-royalty-split/__m/monthly-exported',
+      quarterly:'/creator-royalty-split/__m/quarterly-exported'};
+    if (!Object.hasOwn(paths,name)) return;
+    try {
+      fetch(paths[name],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+        cache:'no-store',keepalive:true}).catch(()=>{});
+    } catch (_) {}
+  }
   const names=['date','project','currency','amount'];
-  const labels={date:['Date','日期'],project:['Project','项目'],currency:['Currency','币种'],amount:['Signed net amount','带符号的净额']};
+  const labels={date:['Date','日期'],project:['Project','项目'],currency:['Currency','币种'],amount:['Signed net amount','带符号的净额'],
+    id:['Transaction ID','交易 ID'],original:['Original sale ID','原销售 ID']};
+  const activeNames=()=>$('linked').checked?[...names,'id','original']:names;
   const t=(en,cn)=>zh?cn:en;
   function invalidate() { results=null; $('results').hidden=true; $('status').textContent=''; }
   function mapping(reset=false) {
-    const previous=Object.fromEntries(names.map(k=>[k,reset?undefined:$('map-'+k)?.value]));
+    const previous=Object.fromEntries([...names,'id','original'].map(k=>[k,reset?undefined:$('map-'+k)?.value]));
     const box=$('mapping'); box.replaceChildren();
     if (!sales) return;
     const suggested=core.suggestMapping(sales.headers);
-    for (const k of names) {
+    suggested.id=sales.headers.findIndex(h=>h.toLowerCase()==='transaction_id');
+    suggested.original=sales.headers.findIndex(h=>h.toLowerCase()==='original_transaction_id');
+    for (const k of activeNames()) {
       const label=document.createElement('label'), select=document.createElement('select');
       label.append(t(...labels[k])); select.id='map-'+k;
       const empty=document.createElement('option'); empty.value=''; empty.textContent=t('Choose column','选择列'); select.append(empty);
@@ -311,8 +377,8 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
       select.addEventListener('change',invalidate); label.append(select); box.append(label);
     }
   }
-  function load(text, name) {
-    const parsed=core.csv(text); sales=parsed; invalidate(); mapping(true);
+  function load(text, name, fromFile=false) {
+    const parsed=core.csv(text); sales=parsed; userFile=fromFile; invalidate(); mapping(true);
     $('source').textContent=name+' · '+sales.rows.length+' '+t('rows loaded. Verify column mapping.','行已载入，请核对列映射。');
   }
   function download(text, name) {
@@ -367,25 +433,28 @@ textarea{display:block;width:100%;margin:.5rem 0 1rem;padding:.75rem;font:15px/1
     const f=e.target.files[0]; if (!f) return;
     try {
       if (f.size>1000000) throw Error('CSV exceeds 1 MB.');
-      load(await f.text(),t('Sales CSV','销售 CSV'));
-    } catch (err) {sales=null;invalidate();mapping();$('source').textContent=err.message;}
+      load(await f.text(),t('Sales CSV','销售 CSV'),true);
+    } catch (err) {sales=null;userFile=false;invalidate();mapping();$('source').textContent=err.message;}
     finally {e.target.value='';}
   });
-  $('sample').addEventListener('click',()=>{load(demo,t('Synthetic example','虚构示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
-  $('itch-sample').addEventListener('click',()=>{load(itchDemo,t('Synthetic itch-style example','虚构 itch 格式示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('sample').addEventListener('click',()=>{$('linked').checked=false;load(demo,t('Synthetic example','虚构示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('itch-sample').addEventListener('click',()=>{$('linked').checked=false;load(itchDemo,t('Synthetic itch-style example','虚构 itch 格式示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('linked-sample').addEventListener('click',()=>{$('linked').checked=true;load(linkedDemo,t('Synthetic linked refund example','虚构原交易退款示例'));$('rules').value=agreement;$('from').value='';$('to').value='';});
+  $('linked').addEventListener('change',()=>{invalidate();mapping();});
   for (const id of ['rules','from','to']) $(id).addEventListener('input',invalidate);
   $('template').addEventListener('click',()=>download(agreement,'creator-agreements-example.csv'));
   $('calculate').addEventListener('click',()=>{
     try {
       invalidate(); if (!sales) throw Error('Load a sales CSV first.');
-      const map=Object.fromEntries(names.map(k=>{const v=$('map-'+k).value;return [k,v===''?-1:Number(v)];}));
-      results=core.calculate(sales,map,$('rules').value,$('from').value,$('to').value);
-      draw(results); $('status').textContent=t('Calculated. Review before exporting.','已计算，请核对后导出。');
+      const map=Object.fromEntries(activeNames().map(k=>{const v=$('map-'+k).value;return [k,v===''?-1:Number(v)];}));
+      const calculate=$('linked').checked?core.calculateLinked:core.calculate;
+      results=calculate(sales,map,$('rules').value,$('from').value,$('to').value);
+      draw(results); $('status').textContent=t('Calculated. Review before exporting.','已计算，请核对后导出。'); action('calculated');
     } catch (err) {$('status').textContent=err.message;}
   });
-  $('export').addEventListener('click',()=>{if(results)download(core.exportCSV(results),'monthly-creator-split.csv');});
+  $('export').addEventListener('click',()=>{if(results){download(core.exportCSV(results),'monthly-creator-split.csv');action('exported');}});
   $('quarter-export').addEventListener('click',()=>{
-    if(results)download(core.exportQuarterCSV(core.quarterly(results)),'quarterly-creator-split.csv');
+    if(results){download(core.exportQuarterCSV(core.quarterly(results)),'quarterly-creator-split.csv');action('quarterly');}
   });
   $('language').addEventListener('click',()=>{
     zh=!zh;document.documentElement.lang=zh?'zh-CN':'en';$('language').textContent=zh?'English':'简体中文';
