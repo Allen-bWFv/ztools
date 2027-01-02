@@ -8,6 +8,7 @@ Free browser and offline tools for game localization, CSV review and creator rev
 
 - [Creator CSV Reconciler](https://easyfunny.fun/creator-csv-reconciler/) compares overlapping sales exports and flags conflicts.
 - [Monthly Creator Split](tools/creator-monthly-split/README.md) applies dated agreements to signed sales and refunds. [Open the free offline browser tool](https://allen-bwfv.github.io/ztools/tools/creator-monthly-split/).
+- [Creator Payout Batch Allocator](tools/creator-payout-batch/README.md) splits a pooled deposit across project-months and exports monthly split input.
 - [Worked example](https://easyfunny.fun/creator-royalty-split/monthly.html#worked-example) shows how a changed agreement affects allocation. [Optional setup inquiry](https://easyfunny.fun/go/ztools-monthly-inquiry) lists the US$29 pilot scope and terms for discussion. No payment is collected by the tool.
 
 ## Game localization · 游戏本地化
