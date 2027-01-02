@@ -1,5 +1,7 @@
 # CSV merge and duplicate review
 
+For multiple CSV and Excel files, the [offline folder merger](offline/README.md) maps headers, retains source locations and reports exact duplicates. It runs locally with Python and does not upload files.
+
 [Open the browser tool](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/web/). Select two UTF-8 CSV files and one or more shared key columns. Review repeated keys and keep the first, last, all or a specific row before exporting. Files stay in the browser.
 
 [Join CSV columns by key](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/web/join.html) to combine fields from matching records. The join retains unmatched records and requires unique keys within each file. Conflicting shared fields require a choice.
