@@ -4,6 +4,8 @@ Free browser and offline tools for game localization, CSV review and creator rev
 
 [Offline CSV and Excel folder merger](tools/csv-merge-review/offline/README.md) combines multiple exports with column mapping, exact duplicate reporting and row provenance.
 
+[Open the browser CSV and Excel folder merger](https://easyfunny.fun/go/ztools-browser-folder) to merge files locally and export an XLSX or review report. The [GitHub Pages mirror](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/browser-folder/) is also available.
+
 ## Creator sales and monthly splits · 创作者销售与月度分账
 
 - [Creator Cost Recovery Planner](tools/creator-cost-recovery/README.md) models an upfront advance before splitting monthly net. [Open the planner](https://allen-bwfv.github.io/ztools/tools/creator-cost-recovery/).
