@@ -1,5 +1,7 @@
 # CSV merge and duplicate review
 
+[Open the local CSV and Excel folder merger](https://easyfunny.fun/csv-merge-review/folder-merge/). It maps headers, retains source locations and exports an XLSX workbook and audit report without uploading files. See the [source and limits](browser-folder/README.md).
+
 For multiple CSV and Excel files, the [offline folder merger](offline/README.md) maps headers, retains source locations and reports exact duplicates. It runs locally with Python and does not upload files.
 
 [Open the browser tool](https://allen-bwfv.github.io/ztools/tools/csv-merge-review/web/). Select two UTF-8 CSV files and one or more shared key columns. Review repeated keys and keep the first, last, all or a specific row before exporting. Files stay in the browser.
