@@ -15,6 +15,8 @@ python -m unittest -v
 
 The example produces `example-output/merged.xlsx` and `example-output/report.json`. Both input and output example folders must be new. For your own files, use `python merge.py INPUT_FOLDER NEW_OUTPUT_FOLDER --mapping mapping.json`. The mapping is optional.
 
+The [synthetic example report](example-report.json) shows one duplicate and an unmapped column.
+
 ## Mapping and duplicate rules
 
 The mapping is a JSON object from an input column name to its canonical name. Matching ignores surrounding whitespace and letter case in headers. Canonical names are also recognized. Unmapped columns are retained and reported when a mapping is provided. Two columns in the same sheet cannot map to one name. Mapping chains are rejected.
@@ -30,3 +32,9 @@ Rows are considered exact duplicates after header mapping and conversion to text
 - Files stay on the machine. The report contains filenames and row locations, so review it before sharing.
 
 For a two-file, key-based browser workflow, see [CSV merge and duplicate review](../README.md).
+
+## Optional setup help
+
+EasyFunny can discuss a small fixed-scope setup using sanitized samples. The reference price is US$15 for one agreed mapping, up to five files and 5,000 rows, with one in-scope revision. Scope and payment are confirmed separately before work starts. The tool itself remains free.
+
+[Email a setup inquiry](mailto:allen95bwfv@gmail.com?subject=CSV%20folder%20merge%20setup%20inquiry). Describe the file count, column names and expected output. Do not email private records, credentials or identifiers.

@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "file": "february.xlsx",
+      "sheet": "February",
+      "rows": 2
+    },
+    {
+      "file": "january.csv",
+      "sheet": "",
+      "rows": 2
+    }
+  ],
+  "warnings": [
+    "february.xlsx February: unmapped column Region"
+  ],
+  "duplicates": [
+    {
+      "source": [
+        "january.csv",
+        "",
+        2
+      ],
+      "first": [
+        "february.xlsx",
+        "February",
+        2
+      ]
+    }
+  ],
+  "input_rows": 4,
+  "formula_like_values": 0,
+  "deduplication": true,
+  "output_rows": 3,
+  "columns": [
+    "Customer",
+    "Amount",
+    "Region",
+    "_source_file",
+    "_source_sheet",
+    "_source_row"
+  ]
+}
