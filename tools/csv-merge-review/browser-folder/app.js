@@ -19,8 +19,8 @@
   }
   function select(next){
     if(busy)return;
-    if(next.length>C.MAX.files||next.some(f=>f.size>C.MAX.file||! /\.(csv|xlsx)$/i.test(f.name))||
-       next.reduce((n,f)=>n+f.size,0)>C.MAX.total){status('Choose up to 20 CSV/XLSX files, 10 MB each and 20 MB total.',true);return;}
+    if(next.length>C.MAX.files||next.some(f=>f.size>C.MAX.file||! /\.(csv|tsv|xlsx)$/i.test(f.name))||
+       next.reduce((n,f)=>n+f.size,0)>C.MAX.total){status('Choose up to 20 CSV/TSV/XLSX files, 10 MB each and 20 MB total.',true);return;}
     const names=next.map(f=>f.name.toLowerCase());
     if(new Set(names).size!==names.length){status('File names must be unique. Rename duplicate files first.',true);return;}
     files=next;clearResult();renderFiles();status(files.length+' file(s) ready.');
@@ -55,8 +55,8 @@
   folderButton.addEventListener('click',()=>folder.click());
   folder.addEventListener('change',()=>{
     const all=Array.from(folder.files);
-    const direct=all.filter(f=>f.webkitRelativePath.split('/').length===2&&/\.(csv|xlsx)$/i.test(f.name));
-    if(!direct.length)status('No CSV or XLSX files directly inside that folder.',true);
+    const direct=all.filter(f=>f.webkitRelativePath.split('/').length===2&&/\.(csv|tsv|xlsx)$/i.test(f.name));
+    if(!direct.length)status('No CSV, TSV or XLSX files directly inside that folder.',true);
     else {select(direct);if(files===direct&&all.length>direct.length)status(direct.length+' file(s) ready. Nested or unsupported files were skipped.');}
     folder.value='';
   });
@@ -75,18 +75,19 @@
     $('#mapping').value=JSON.stringify({'Order ID':'Order ID','OrderID':'Order ID','Customer':'Customer','Amount':'Amount'},null,2);
     $('#dedupe').checked=true;select([csv,xlsx]);
   });
-  for(const id of ['#mapping','#dedupe'])$(id).addEventListener('input',()=>{clearResult();status('Settings changed. Merge again to update results.');});
+  for(const id of ['#mapping','#dedupe','#delimiter'])$(id).addEventListener('input',()=>{clearResult();status('Settings changed. Merge again to update results.');});
   $('#merge').addEventListener('click',async()=>{
     if(busy||!files.length)return;
     busy=true;clearResult();renderFiles();$('#sample').disabled=true;$('#files').disabled=true;folderButton.disabled=true;
-    $('#mapping').disabled=true;$('#dedupe').disabled=true;status('Processing locally…');
+    $('#mapping').disabled=true;$('#dedupe').disabled=true;$('#delimiter').disabled=true;status('Processing locally…');
     try{
       const mapping=JSON.parse($('#mapping').value||'{}');
-      const merged=await C.mergeFiles(files,mapping,$('#dedupe').checked);
+      const delimiter=$('#delimiter').value;
+      const merged=await C.mergeFiles(files,mapping,$('#dedupe').checked,delimiter==='tab'?'\t':delimiter);
       const xlsx=C.writeXlsx(merged);
       result=merged;workbook=xlsx;renderResult(result);status('Merge ready. Review the preview and warnings before downloading.');
     }catch(e){status(e.message||'Could not merge these files.',true);}
-    finally{busy=false;$('#sample').disabled=false;$('#files').disabled=false;folderButton.disabled=false;$('#mapping').disabled=false;$('#dedupe').disabled=false;renderFiles();}
+    finally{busy=false;$('#sample').disabled=false;$('#files').disabled=false;folderButton.disabled=false;$('#mapping').disabled=false;$('#dedupe').disabled=false;$('#delimiter').disabled=false;renderFiles();}
   });
   $('#xlsx').addEventListener('click',()=>{if(workbook)save(workbook,'merged.xlsx');});
   $('#report').addEventListener('click',()=>{if(result)save(new Blob([JSON.stringify(result.report,null,2)+'\n'],{type:'application/json'}),'merge-report.json');});

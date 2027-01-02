@@ -46,6 +46,12 @@ with sync_playwright() as pw:
             page.locator('#files').set_input_files([{'name':'test.xlsx', 'mimeType':'application/octet-stream', 'buffer':buf.getvalue()}])
             page.locator('#merge').click(); page.locator('#results').wait_for()
             assert '=SUM(1,2)' in page.locator('#preview').inner_text()
+            page.locator('#files').set_input_files([
+                {'name':'a.csv','mimeType':'text/csv','buffer':b'id;name\n001;Mira'},
+                {'name':'b.tsv','mimeType':'text/tab-separated-values','buffer':b'id\tname\n002\tJon'}])
+            page.locator('#merge').click();page.locator('#results').wait_for()
+            assert page.locator('#output-count').inner_text()=='2'
+            assert '001' in page.locator('#preview').inner_text()
             assert not errors and not network, (errors, network)
             results.append({'engine':engine, 'width':width, 'passed':True})
             page.close()

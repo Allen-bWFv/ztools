@@ -18,23 +18,32 @@
       <p class="kicker">DATA WORKBENCH / 01</p>
       <h1>CSV &amp; Excel<br>Folder Merger</h1>
       <p class="lead">Combine exports into one workbook. Align column names, find exact duplicates and keep the source of every row.</p>
+      <p><a href="./csv-excel-offline-kit.zip" download>Download the offline kit</a> · HTML tool, sample files and instructions</p>
     </div>
     <div class="workspace">
       <section class="panel input-panel" aria-labelledby="input-title">
         <div class="section-head"><span class="step">01</span><div><p class="eyebrow">INPUT</p><h2 id="input-title">Choose your files</h2></div></div>
         <div id="drop" class="drop">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h13l4 5h15v19H8z"/><path d="M24 32V21m-5 5 5-5 5 5"/></svg>
-          <strong>Drop CSV or XLSX files here</strong>
+          <strong>Drop CSV, TSV or XLSX files here</strong>
           <span>Up to 20 files · 20 MB total</span>
           <div class="pickers"><label class="button primary" for="files">Browse files</label>
             <button id="folder-button" class="button secondary" type="button" hidden>Browse folder</button></div>
-          <input id="files" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple>
+          <input id="files" type="file" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple>
           <input id="folder-files" type="file" webkitdirectory multiple hidden>
         </div>
         <div class="sample"><div><strong>Try a safe example</strong><small>Three synthetic rows and an unmapped column.</small></div><button id="sample" class="button secondary" type="button">Load sample</button></div>
         <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
         <details class="settings" open>
           <summary>Column mapping <span>Optional</span></summary>
+          <label for="delimiter">CSV delimiter</label>
+          <select id="delimiter">
+            <option value="auto">Detect automatically</option>
+            <option value=",">Comma</option>
+            <option value=";">Semicolon</option>
+            <option value="tab">Tab</option>
+          </select>
+          <p>TSV files always use tabs. If detection is ambiguous, select the delimiter used by your CSV files.</p>
           <p>Map source headers to a common name using JSON. Unmapped columns are kept and flagged.</p>
           <label for="mapping">Header mapping</label>
           <textarea id="mapping" spellcheck="false" rows="4">{}</textarea>
@@ -61,9 +70,9 @@
         <div class="note"><strong>How matching works</strong><p>Rows match after header mapping when all data values are identical. Source fields do not affect matching. Empty and missing cells are equivalent.</p></div>
       </section>
     </div>
-    <section class="details"><h2>Before you merge</h2><p>Files stay in your browser. CSV supports UTF-8 and BOM-marked UTF-16. XLSX reads visible worksheets and preserves formulas as text without evaluating them. Dates stored as Excel serial numbers remain numbers as text. Styles are not copied.</p>
-      <p>Folder selection reads only CSV and XLSX files directly inside the chosen folder. Limits are 30,000 data rows, 128 columns, 300,000 cells and 20 million text characters. Large, encrypted, ZIP64 or unsupported workbooks are rejected. Shared formulas without a definition are unsupported. Review the report before sharing it because it contains filenames and row locations.</p>
-      <p>Need help configuring a mapping? <a href="mailto:allen95bwfv@gmail.com?subject=CSV%20folder%20merge%20setup%20inquiry">Ask about scoped setup help</a>. Reference price US$15 for one mapping, up to five files and 5,000 rows. Scope and payment are agreed separately. Do not send private data.</p>
+    <section class="details"><h2>Before you merge</h2><p>Files stay in your browser. CSV and TSV support UTF-8 and BOM-marked UTF-16. CSV can use commas, semicolons or tabs. XLSX reads visible worksheets and preserves formulas as text without evaluating them. Dates stored as Excel serial numbers remain numbers as text. Styles are not copied.</p>
+      <p>Folder selection reads only CSV, TSV and XLSX files directly inside the chosen folder. Limits are 30,000 data rows, 128 columns, 300,000 cells and 20 million text characters. Large, encrypted, ZIP64 or unsupported workbooks are rejected. Shared formulas without a definition are unsupported. Review the report before sharing it because it contains filenames and row locations.</p>
+      <p>Need help configuring a mapping? <a href="/go/csv-folder-setup">Review scoped setup help</a> or <a href="mailto:allen95bwfv@gmail.com?subject=CSV%20folder%20merge%20setup%20inquiry">email directly</a>. Reference price US$15 for one mapping, up to five files and 5,000 rows. Scope and payment are agreed separately. Do not send private data.</p>
       <p><a href="https://easyfunny.fun/csv-merge-review/guide.html#offline-folder-merge">Read the worked guide</a> · <a href="https://github.com/Allen-bWFv/ztools/tree/main/tools/csv-merge-review/offline">Offline Python alternative</a></p>
     </section>
   </main>

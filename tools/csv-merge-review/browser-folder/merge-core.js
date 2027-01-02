@@ -21,7 +21,8 @@
     if(b[0]===0xfe&&b[1]===0xff)return new TextDecoder('utf-16be',{fatal:true}).decode(b);
     return dec.decode(b);
   }
-  function parseCsv(text){
+  function parseCsv(text,delimiter=',',limit=Infinity){
+    if(![',',';','\t'].includes(delimiter))fail('Unsupported text delimiter.');
     const rows=[];let row=[],field='',quoted=false,after=false,started=false;
     const pushField=()=>{row.push(field);field='';after=false;if(row.length>MAX.cols)fail('Too many columns.');};
     const pushRow=()=>{pushField();rows.push(row);row=[];started=false;if(rows.length>MAX.rows+1)fail('Too many rows.');};
@@ -30,8 +31,8 @@
       if(quoted){
         if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;after=true;}}
         else field+=c;
-      }else if(c===','){pushField();}
-      else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;pushRow();}
+      }else if(c===delimiter){pushField();}
+      else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;pushRow();if(rows.length>=limit)return rows;}
       else if(c==='"'&&!field&&!after){quoted=true;}
       else if(after||c==='"')fail('Malformed CSV quoting.');
       else field+=c;
@@ -39,6 +40,17 @@
     if(quoted)fail('Unclosed CSV quote.');
     if(started||row.length||field)pushRow();
     return rows;
+  }
+  function detectDelimiter(text){
+    const possible=[];
+    for(const delimiter of [',',';','\t']){
+      try{
+        const rows=parseCsv(text,delimiter,1).filter(row=>row.some(value=>value!==''));
+        if(rows.length&&rows[0].length>1)possible.push(delimiter);
+      }catch(_){ /* A different delimiter may make the quoting valid. */ }
+    }
+    if(possible.length>1)fail('Ambiguous text delimiter. Choose comma, semicolon or tab in the settings.');
+    return possible[0]??',';
   }
   function zipIndex(input){
     const b=input instanceof Uint8Array?input:new Uint8Array(input),v=new DataView(b.buffer,b.byteOffset,b.byteLength);
@@ -169,7 +181,7 @@
     }
     return {map,canonical,reserved};
   }
-  async function mergeFiles(files,rawMapping={},dedupe=true){
+  async function mergeFiles(files,rawMapping={},dedupe=true,textDelimiter='auto'){
     if(!files.length||files.length>MAX.files)fail('Choose 1–20 CSV or XLSX files.');
     if(files.some(f=>f.size>MAX.file)||files.reduce((a,f)=>a+f.size,0)>MAX.total)fail('Input size limit exceeded.');
     const {map,canonical,reserved}=mappingObject(rawMapping);
@@ -180,9 +192,12 @@
     for(const file of sorted){
       const ext=file.name.split('.').pop().toLowerCase(),bytes=new Uint8Array(await file.arrayBuffer());
       let sheets;
-      if(ext==='csv')sheets=[{name:'',rows:parseCsv(decodeText(bytes)).map((values,i)=>({number:i+1,values}))}];
+      if(ext==='csv'||ext==='tsv'){
+        const text=decodeText(bytes),delimiter=ext==='tsv'?'\t':textDelimiter==='auto'?detectDelimiter(text):textDelimiter;
+        sheets=[{name:'',rows:parseCsv(text,delimiter).map((values,i)=>({number:i+1,values}))}];
+      }
       else if(ext==='xlsx')sheets=await readXlsx(bytes);
-      else fail(file.name+': only CSV and XLSX are supported.');
+      else fail(file.name+': only CSV, TSV and XLSX are supported.');
       for(const sheet of sheets){
         if(!sheet.rows){report.warnings.push(file.name+': skipped hidden sheet '+sheet.name);continue;}
         if(!sheet.rows.length){report.warnings.push(file.name+': empty sheet '+sheet.name);continue;}
@@ -270,5 +285,5 @@
       'xl/worksheets/sheet1.xml':'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="'+ns+'"><sheetData>'+lines.join('')+'</sheetData></worksheet>'
     });
   }
-  return {MAX,crc32,decodeText,parseCsv,zipIndex,readXlsx,mergeFiles,writeXlsx,makeZip};
+  return {MAX,crc32,decodeText,parseCsv,detectDelimiter,zipIndex,readXlsx,mergeFiles,writeXlsx,makeZip};
 });
